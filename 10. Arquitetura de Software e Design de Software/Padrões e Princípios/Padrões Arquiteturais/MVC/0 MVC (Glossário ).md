@@ -10,7 +10,7 @@
 
 ### 1.1 Origem e Motivação
 - **1.1.1. Origem do MVC**
-  - [ ] 1.1.1.1. Origem do MVC — Smalltalk, Trygve Reenskaug e a separação de responsabilidades
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/1. Fundamentos e Contexto Histórico/1.1 Origem e Motivação/1.1.1. Origem do MVC/1.1.1.1. Origem do MVC — Smalltalk, Trygve Reenskaug e a separação de responsabilidades|1.1.1.1. Origem do MVC — Smalltalk, Trygve Reenskaug e a separação de responsabilidades]]
 
 ### 1.2 Os Três Papéis
 - **1.2.1. Model, View e Controller**
