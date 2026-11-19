@@ -26,7 +26,7 @@
 - **2.1.2. View**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/2. Anatomia e Fluxo do MVC/2.1 Os Componentes/2.1.2. View/2.1.2.1. View — apresentação sem lógica de negócio|2.1.2.1. View — apresentação sem lógica de negócio]]
 - **2.1.3. Controller**
-  - [ ] 2.1.3.1. Controller — entrada do usuário e coordenação
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/2. Anatomia e Fluxo do MVC/2.1 Os Componentes/2.1.3. Controller/2.1.3.1. Controller — entrada do usuário e coordenação|2.1.3.1. Controller — entrada do usuário e coordenação]]
 
 ### 2.2 O Fluxo de Interação
 - **2.2.1. Ciclo de uma Interação**
