@@ -30,7 +30,7 @@
 
 ### 2.2 O Fluxo de Interação
 - **2.2.1. Ciclo de uma Interação**
-  - [ ] 2.2.1.1. O fluxo completo de uma interação no MVC
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/2. Anatomia e Fluxo do MVC/2.2 O Fluxo de Interação/2.2.1. Ciclo de uma Interação/2.2.1.1. O fluxo completo de uma interação no MVC|2.2.1.1. O fluxo completo de uma interação no MVC]]
 
 ---
 
