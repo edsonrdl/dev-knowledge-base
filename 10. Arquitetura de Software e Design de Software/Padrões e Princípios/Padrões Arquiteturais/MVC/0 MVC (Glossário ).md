@@ -14,7 +14,7 @@
 
 ### 1.2 Os Três Papéis
 - **1.2.1. Model, View e Controller**
-  - [ ] 1.2.1.1. Model, View e Controller — papéis e responsabilidades
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/1. Fundamentos e Contexto Histórico/1.2 Os Três Papéis/1.2.1. Model, View e Controller/1.2.1.1. Model, View e Controller — papéis e responsabilidades|1.2.1.1. Model, View e Controller — papéis e responsabilidades]]
 
 ---
 
