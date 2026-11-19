@@ -89,7 +89,7 @@
 - **5.1.2. DDD vs Clean Architecture**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/5. Relacionamento com Outros Padrões e Exemplos/5.1 Relacionamento com Arquiteturas Modernas/5.1.2. DDD vs Clean Architecture/5.1.2.1. DDD e Clean Architecture — camadas para o design tático|5.1.2.1. DDD e Clean Architecture — camadas para o design tático]]
 - **5.1.3. DDD e Microsserviços**
-  - [ ] 5.1.3.1. Bounded Contexts como fronteira de microsserviços
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/5. Relacionamento com Outros Padrões e Exemplos/5.1 Relacionamento com Arquiteturas Modernas/5.1.3. DDD e Microsserviços/5.1.3.1. Bounded Contexts como fronteira de microsserviços|5.1.3.1. Bounded Contexts como fronteira de microsserviços]]
 
 ### 5.2 Exemplos Práticos de Modelagem
 - **5.2.1. Modelagem Multi-Contexto (Produto)**
