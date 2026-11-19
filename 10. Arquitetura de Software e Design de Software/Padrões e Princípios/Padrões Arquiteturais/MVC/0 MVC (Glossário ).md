@@ -46,7 +46,7 @@
 - **3.2.1. MVC e APIs REST**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/3. MVC na Web e em Frameworks/3.2 MVC em APIs e Camadas/3.2.1. MVC e APIs REST/3.2.1.1. MVC em APIs REST — a View como representação JSON|3.2.1.1. MVC em APIs REST — a View como representação JSON]]
 - **3.2.2. Controller, Service e Repository**
-  - [ ] 3.2.2.1. Controller, Service e Repository — o MVC em camadas e o modelo anêmico
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/3. MVC na Web e em Frameworks/3.2 MVC em APIs e Camadas/3.2.2. Controller, Service e Repository/3.2.2.1. Controller, Service e Repository — o MVC em camadas e o modelo anêmico|3.2.2.1. Controller, Service e Repository — o MVC em camadas e o modelo anêmico]]
 
 ---
 
