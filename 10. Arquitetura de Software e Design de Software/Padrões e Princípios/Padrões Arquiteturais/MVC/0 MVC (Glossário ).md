@@ -56,7 +56,7 @@
 - **4.1.1. MVP**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/4. Variações e Evolução/4.1 Derivados do MVC/4.1.1. MVP/4.1.1.1. MVP — o Presenter e a View passiva|4.1.1.1. MVP — o Presenter e a View passiva]]
 - **4.1.2. MVVM**
-  - [ ] 4.1.2.1. MVVM — ViewModel e data binding
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/4. Variações e Evolução/4.1 Derivados do MVC/4.1.2. MVVM/4.1.2.1. MVVM — ViewModel e data binding|4.1.2.1. MVVM — ViewModel e data binding]]
 - **4.1.3. MVC no Front-End**
   - [ ] 4.1.3.1. MVC no front-end e o fluxo unidirecional (Flux e Redux)
 
