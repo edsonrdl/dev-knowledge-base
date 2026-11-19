@@ -71,7 +71,7 @@
 - **4.1.1. Otimizações e Ganhos**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/4. Decisões Arquiteturais e Trade-offs/4.1 Vantagens e Desvantagens/4.1.1. Otimizações e Ganhos/4.1.1.1. Manutenibilidade e alinhamento com o negócio|4.1.1.1. Manutenibilidade e alinhamento com o negócio]]
 - **4.1.2. Custos Computacionais e Operacionais**
-  - [ ] 4.1.2.1. Curva de aprendizado e complexidade inicial
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/4. Decisões Arquiteturais e Trade-offs/4.1 Vantagens e Desvantagens/4.1.2. Custos Computacionais e Operacionais/4.1.2.1. Curva de aprendizado e complexidade inicial|4.1.2.1. Curva de aprendizado e complexidade inicial]]
 
 ### 4.2 Critérios de Adoção
 - **4.2.1. Quando Usar**
