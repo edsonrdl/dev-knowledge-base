@@ -35,7 +35,6 @@
 - [ ] API
 - [ ] SOAP — Simple Object Access Protocol
 - [ ] API RESTful — Representational State Transfer
-- [ ] WebSockets — Comunicação bidirecional
 - [ ] gRPC — Google Remote Procedure Call
 - [ ] GraphQL
 
