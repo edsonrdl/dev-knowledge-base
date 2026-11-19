@@ -10,7 +10,7 @@
 
 ### 1.1 Conceitos Básicos
 - **1.1.1. O que é estado**
-  - [ ] 1.1.1.1. O que é estado — sessão, contexto e onde ele vive
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Stateful vs Stateless/1. Fundamentos/1.1 Conceitos Básicos/1.1.1. O que é estado/1.1.1.1. O que é estado — sessão, contexto e onde ele vive|1.1.1.1. O que é estado — sessão, contexto e onde ele vive]]
 - **1.1.2. Stateless vs Stateful**
   - [ ] 1.1.2.1. Stateless vs Stateful — a diferença e o modelo mental
 
