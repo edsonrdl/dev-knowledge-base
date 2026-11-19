@@ -28,7 +28,7 @@
 - **2.1.4. Builder**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/2. Padrões Criacionais/2.1 Criação de Objetos/2.1.4. Builder/2.1.4.1. Builder — construção passo a passo|2.1.4.1. Builder — construção passo a passo]]
 - **2.1.5. Prototype**
-  - [ ] 2.1.5.1. Prototype — criar por clonagem
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/2. Padrões Criacionais/2.1 Criação de Objetos/2.1.5. Prototype/2.1.5.1. Prototype — criar por clonagem|2.1.5.1. Prototype — criar por clonagem]]
 
 ---
 
