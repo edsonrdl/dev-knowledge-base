@@ -62,7 +62,7 @@
 - **4.1.2. State**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.1 Variação de Comportamento/4.1.2. State/4.1.2.1. State — comportamento que muda com o estado|4.1.2.1. State — comportamento que muda com o estado]]
 - **4.1.3. Template Method**
-  - [ ] 4.1.3.1. Template Method — esqueleto de algoritmo com ganchos
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.1 Variação de Comportamento/4.1.3. Template Method/4.1.3.1. Template Method — esqueleto de algoritmo com ganchos|4.1.3.1. Template Method — esqueleto de algoritmo com ganchos]]
 - **4.1.4. Command**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.1 Variação de Comportamento/4.1.4. Command/4.1.4.1. Command — a requisição como objeto|4.1.4.1. Command — a requisição como objeto]]
 
