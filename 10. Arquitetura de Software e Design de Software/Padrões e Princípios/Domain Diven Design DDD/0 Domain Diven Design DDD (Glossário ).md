@@ -77,7 +77,7 @@
 - **4.2.1. Quando Usar**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/4. Decisões Arquiteturais e Trade-offs/4.2 Critérios de Adoção/4.2.1. Quando Usar/4.2.1.1. Domínios complexos e base para microsserviços|4.2.1.1. Domínios complexos e base para microsserviços]]
 - **4.2.2. Quando Evitar**
-  - [ ] 4.2.2.1. Aplicações CRUD e sistemas data-driven
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/4. Decisões Arquiteturais e Trade-offs/4.2 Critérios de Adoção/4.2.2. Quando Evitar/4.2.2.1. Aplicações CRUD e sistemas data-driven|4.2.2.1. Aplicações CRUD e sistemas data-driven]]
 
 ---
 
