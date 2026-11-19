@@ -87,7 +87,7 @@
 - **5.1.1. DDD vs Arquitetura Hexagonal (Ports and Adapters)**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/5. Relacionamento com Outros Padrões e Exemplos/5.1 Relacionamento com Arquiteturas Modernas/5.1.1. DDD vs Arquitetura Hexagonal/5.1.1.1. DDD e Hexagonal — o modelo rico blindado por portas|5.1.1.1. DDD e Hexagonal — o modelo rico blindado por portas]]
 - **5.1.2. DDD vs Clean Architecture**
-  - [ ] 5.1.2.1. DDD e Clean Architecture — camadas para o design tático
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/5. Relacionamento com Outros Padrões e Exemplos/5.1 Relacionamento com Arquiteturas Modernas/5.1.2. DDD vs Clean Architecture/5.1.2.1. DDD e Clean Architecture — camadas para o design tático|5.1.2.1. DDD e Clean Architecture — camadas para o design tático]]
 - **5.1.3. DDD e Microsserviços**
   - [ ] 5.1.3.1. Bounded Contexts como fronteira de microsserviços
 
