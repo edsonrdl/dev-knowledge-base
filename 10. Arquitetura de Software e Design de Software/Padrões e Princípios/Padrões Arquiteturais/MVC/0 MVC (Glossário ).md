@@ -24,7 +24,7 @@
 - **2.1.1. Model**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/2. Anatomia e Fluxo do MVC/2.1 Os Componentes/2.1.1. Model/2.1.1.1. Model — estado, regras de negócio e notificação|2.1.1.1. Model — estado, regras de negócio e notificação]]
 - **2.1.2. View**
-  - [ ] 2.1.2.1. View — apresentação sem lógica de negócio
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/2. Anatomia e Fluxo do MVC/2.1 Os Componentes/2.1.2. View/2.1.2.1. View — apresentação sem lógica de negócio|2.1.2.1. View — apresentação sem lógica de negócio]]
 - **2.1.3. Controller**
   - [ ] 2.1.3.1. Controller — entrada do usuário e coordenação
 
