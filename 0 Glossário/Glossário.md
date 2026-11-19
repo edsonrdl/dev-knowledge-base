@@ -347,7 +347,7 @@
 
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Driven Design DDD/0 Domain Driven Design DDD (Glossário )|Domain-Driven Design (DDD)]]
 - [ ] Design Patterns
-- [ ] Princípios SOLID
+- [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Princípios SOLID/0 Princípios SOLID (Glossário )|Princípios SOLID]]
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Hexagonal/0 Hexagonal (Glossário )|Hexagonal]]
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Microservices/0 Microservices (Glossário )|Microservices]]
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Clean architecture/0 Clean Architecture (Glossário )|Clean Architecture]]

@@ -115,5 +115,5 @@
 > **Links Relacionados:**
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Hexagonal/0 Hexagonal (Glossário )|Arquitetura Hexagonal]]
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Driven Design DDD/0 Domain Driven Design DDD (Glossário )|Domain-Driven Design (DDD)]]
-> [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/SOLID|Princípios SOLID]]
+> [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Princípios SOLID/0 Princípios SOLID (Glossário )|Princípios SOLID]]
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Monolítico Modular vs Microsserviços|Monolítico Modular vs Microsserviços]]

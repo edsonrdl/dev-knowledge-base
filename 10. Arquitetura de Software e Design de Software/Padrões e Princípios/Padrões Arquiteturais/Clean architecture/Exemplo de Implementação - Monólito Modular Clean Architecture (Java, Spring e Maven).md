@@ -623,7 +623,7 @@ Quando VALE muito a pena:
 
 Este template é a materialização física de vários princípios:
 
-- **[[10. Arquitetura de Software e Design de Software/Padrões e Princípios/SOLID|SOLID]]** — especialmente o **D** (Dependency Inversion): módulos de alto nível (domínio) não dependem de baixo nível (banco); ambos dependem de abstrações (as portas).
+- **[[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Princípios SOLID/0 Princípios SOLID (Glossário )|SOLID]]** — especialmente o **D** (Dependency Inversion): módulos de alto nível (domínio) não dependem de baixo nível (banco); ambos dependem de abstrações (as portas).
 - **Clean Architecture (Uncle Bob)** — os círculos concêntricos com a regra de dependência apontando para dentro.
 - **Ports & Adapters (Arquitetura Hexagonal)** — as "portas" (`gateways/`) e os "adapters" (`infrastructure/`) são exatamente os mesmos conceitos.
 - **Domain-Driven Design (DDD)** — Aggregate Roots, Value Objects, Domain Events, Bounded Contexts, Ubiquitous Language.

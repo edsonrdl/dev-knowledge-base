@@ -1043,7 +1043,7 @@ Como a `application` de `pedidos` só conhece a porta `CatalogoPort`, a migraç�
 
 ## 14. Relação com outros conceitos
 
-- **[[10. Arquitetura de Software e Design de Software/Padrões e Princípios/SOLID|SOLID]]:** o **D** (Inversão de Dependência) é a base das portas; o **I** (Segregação de Interfaces) pede portas de entrada pequenas e coesas (um `UseCase` por intenção, em vez de um `SistemaService` gigante).
+- **[[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Princípios SOLID/0 Princípios SOLID (Glossário )|SOLID]]:** o **D** (Inversão de Dependência) é a base das portas; o **I** (Segregação de Interfaces) pede portas de entrada pequenas e coesas (um `UseCase` por intenção, em vez de um `SistemaService` gigante).
 - **Ports & Adapters (Cockburn):** é a base do template: portas de entrada e saída, adapters nas bordas.
 - **Domain-Driven Design:** aggregates, value objects, domain events, specifications, **bounded contexts** (cada módulo) e **Anti-Corruption Layer** (o adapter que traduz outro contexto).
 - **Clean Architecture:** mesma regra de dependência; ver a seção 13.
