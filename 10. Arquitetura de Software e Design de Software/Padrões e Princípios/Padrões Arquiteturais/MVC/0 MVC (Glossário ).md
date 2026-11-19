@@ -66,7 +66,7 @@
 
 ### 5.1 Vantagens e Custos
 - **5.1.1. Ganhos**
-  - [ ] 5.1.1.1. Separação de responsabilidades, testabilidade e trabalho em paralelo
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/5. Trade-offs e Relação com Outras Arquiteturas/5.1 Vantagens e Custos/5.1.1. Ganhos/5.1.1.1. Separação de responsabilidades, testabilidade e trabalho em paralelo|5.1.1.1. Separação de responsabilidades, testabilidade e trabalho em paralelo]]
 - **5.1.2. Custos**
   - [ ] 5.1.2.1. Controller gordo, acoplamento entre View e Model e armadilhas comuns
 
