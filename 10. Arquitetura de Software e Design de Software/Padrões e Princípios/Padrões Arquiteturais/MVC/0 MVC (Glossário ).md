@@ -72,7 +72,7 @@
 
 ### 5.2 Relação com Outras Arquiteturas
 - **5.2.1. MVC vs Hexagonal, Clean e DDD**
-  - [ ] 5.2.1.1. MVC vs Hexagonal e Clean — padrão de apresentação e arquitetura de sistema
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/5. Trade-offs e Relação com Outras Arquiteturas/5.2 Relação com Outras Arquiteturas/5.2.1. MVC vs Hexagonal, Clean e DDD/5.2.1.1. MVC vs Hexagonal e Clean — padrão de apresentação e arquitetura de sistema|5.2.1.1. MVC vs Hexagonal e Clean — padrão de apresentação e arquitetura de sistema]]
 
 ---
 
