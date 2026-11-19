@@ -352,7 +352,7 @@
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Microservices/0 Microservices (Glossário )|Microservices]]
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Clean architecture/0 Clean Architecture (Glossário )|Clean Architecture]]
 - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/0 MVC (Glossário )|MVC]]
-- [ ] Stateful vs Stateless
+- [ ] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Stateful vs Stateless/0 Stateful vs Stateless (Glossário )|Stateful vs Stateless]]
 - [ ] Database per Service
 - [ ] Strangler Fig
 - [ ] Monolítico Modular
