@@ -58,7 +58,7 @@
 
 ### 3.3 Serviços e Eventos
 - **3.3.1. Serviços de Domínio (Domain Services)**
-  - [ ] 3.3.1.1. Domain Services — lógica que não pertence a uma entidade
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/3. Design Tático/3.3 Serviços e Eventos/3.3.1. Serviços de Domínio/3.3.1.1. Domain Services — lógica que não pertence a uma entidade|3.3.1.1. Domain Services — lógica que não pertence a uma entidade]]
 - **3.3.2. Eventos de Domínio**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/3. Design Tático/3.3 Serviços e Eventos/3.3.2. Eventos de Domínio/3.3.2.1. Domain Events — conceito e implementação|3.3.2.1. Domain Events — conceito e implementação]]
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/3. Design Tático/3.3 Serviços e Eventos/3.3.2. Eventos de Domínio/3.3.2.2. Publicando e reagindo a Domain Events (Spring, Kafka e Outbox)|3.3.2.2. Publicando e reagindo a Domain Events (Spring, Kafka e Outbox)]]
