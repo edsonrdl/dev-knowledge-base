@@ -95,7 +95,7 @@
 - **5.2.1. Modelagem Multi-Contexto (Produto)**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/5. Relacionamento com Outros Padrões e Exemplos/5.2 Exemplos Práticos de Modelagem/5.2.1. Modelagem Multi-Contexto/5.2.1.1. Produto em Vendas vs Produto em Estoque e Logística|5.2.1.1. Produto em Vendas vs Produto em Estoque e Logística]]
 - **5.2.2. Organização Típica de Pastas**
-  - [ ] 5.2.2.1. Agrupar por negócio e não por camada técnica
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/5. Relacionamento com Outros Padrões e Exemplos/5.2 Exemplos Práticos de Modelagem/5.2.2. Organização Típica de Pastas/5.2.2.1. Agrupar por negócio e não por camada técnica|5.2.2.1. Agrupar por negócio e não por camada técnica]]
 
 ---
 
