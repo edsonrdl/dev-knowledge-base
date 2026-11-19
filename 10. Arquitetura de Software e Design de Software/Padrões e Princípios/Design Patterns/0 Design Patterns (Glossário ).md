@@ -68,7 +68,7 @@
 
 ### 4.2 Comunicação entre Objetos
 - **4.2.1. Observer**
-  - [ ] 4.2.1.1. Observer — notificar dependentes de uma mudança
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.2 Comunicação entre Objetos/4.2.1. Observer/4.2.1.1. Observer — notificar dependentes de uma mudança|4.2.1.1. Observer — notificar dependentes de uma mudança]]
 - **4.2.2. Mediator**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.2 Comunicação entre Objetos/4.2.2. Mediator/4.2.2.1. Mediator — centralizar a comunicação entre objetos|4.2.2.1. Mediator — centralizar a comunicação entre objetos]]
 - **4.2.3. Chain of Responsibility**
