@@ -22,7 +22,7 @@
 - **2.1.1. Singleton**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/2. Padrões Criacionais/2.1 Criação de Objetos/2.1.1. Singleton/2.1.1.1. Singleton — instância única e seus riscos|2.1.1.1. Singleton — instância única e seus riscos]]
 - **2.1.2. Factory Method**
-  - [ ] 2.1.2.1. Factory Method — delegar a criação às subclasses
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/2. Padrões Criacionais/2.1 Criação de Objetos/2.1.2. Factory Method/2.1.2.1. Factory Method — delegar a criação às subclasses|2.1.2.1. Factory Method — delegar a criação às subclasses]]
 - **2.1.3. Abstract Factory**
   - [ ] 2.1.3.1. Abstract Factory — famílias de objetos relacionados
 - **2.1.4. Builder**
