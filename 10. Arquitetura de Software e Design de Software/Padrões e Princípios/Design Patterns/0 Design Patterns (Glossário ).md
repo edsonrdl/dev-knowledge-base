@@ -82,7 +82,7 @@
 - **4.3.3. Visitor**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.3 Percurso, Estado e Operações/4.3.3. Visitor/4.3.3.1. Visitor — novas operações sem alterar as classes|4.3.3.1. Visitor — novas operações sem alterar as classes]]
 - **4.3.4. Interpreter**
-  - [ ] 4.3.4.1. Interpreter — gramática como objetos
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Design Patterns/4. Padrões Comportamentais/4.3 Percurso, Estado e Operações/4.3.4. Interpreter/4.3.4.1. Interpreter — gramática como objetos|4.3.4.1. Interpreter — gramática como objetos]]
 
 ---
 
