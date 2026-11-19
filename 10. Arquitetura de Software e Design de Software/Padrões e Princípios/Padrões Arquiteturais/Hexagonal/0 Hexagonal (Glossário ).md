@@ -107,5 +107,5 @@
 >
 > **Links Relacionados:**
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/🏛️ Clean Architecture vs Hexagonal Architecture - Análise Completa|Clean Architecture vs Hexagonal Architecture]]
-> [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/0 Domain Diven Design DDD (Glossário )|Domain-Driven Design (DDD)]]
+> [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Driven Design DDD/0 Domain Driven Design DDD (Glossário )|Domain-Driven Design (DDD)]]
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Clean architecture/0 Clean Architecture (Glossário )|Clean Architecture]]

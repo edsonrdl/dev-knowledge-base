@@ -1078,4 +1078,4 @@ Como a `application` de `pedidos` só conhece a porta `CatalogoPort`, a migraç�
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Hexagonal/Plano - Template Monolítico Modular Hexagonal|Plano deste template]]
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Clean architecture/Exemplo de Implementação - Monólito Modular Clean Architecture (Java, Spring e Maven)|Exemplo de Implementação - Monólito Modular Clean Architecture]]
 > [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/Monolítico Modular vs Microsserviços|Monolítico Modular vs Microsserviços]]
-> [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Diven Design DDD/0 Domain Diven Design DDD (Glossário )|Domain-Driven Design (DDD)]]
+> [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Domain Driven Design DDD/0 Domain Driven Design DDD (Glossário )|Domain-Driven Design (DDD)]]
