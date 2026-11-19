@@ -40,7 +40,7 @@
 - **3.1.1. Spring MVC**
   - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/3. MVC na Web e em Frameworks/3.1 MVC no Servidor/3.1.1. Spring MVC/3.1.1.1. Spring MVC — DispatcherServlet, Controller, Model e View|3.1.1.1. Spring MVC — DispatcherServlet, Controller, Model e View]]
 - **3.1.2. ASP.NET Core MVC**
-  - [ ] 3.1.2.1. ASP.NET Core MVC — controllers, views Razor e model binding
+  - [x] [[10. Arquitetura de Software e Design de Software/Padrões e Princípios/Padrões Arquiteturais/MVC/3. MVC na Web e em Frameworks/3.1 MVC no Servidor/3.1.2. ASP.NET Core MVC/3.1.2.1. ASP.NET Core MVC — controllers, views Razor e model binding|3.1.2.1. ASP.NET Core MVC — controllers, views Razor e model binding]]
 
 ### 3.2 MVC em APIs e Camadas
 - **3.2.1. MVC e APIs REST**
