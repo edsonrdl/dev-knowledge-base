@@ -1,0 +1,26 @@
+{
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":640,"height":140,"text":"# 🧭 D2 · Onde rodar?\nResponda as perguntas **na ordem**. A primeira resposta **Sim** decide.","color":"6"},
+		{"id":"q1","type":"text","x":0,"y":220,"width":640,"height":180,"text":"## ① O processamento ou o dado precisa ficar **no meu prédio**?","color":"5"},
+		{"id":"o1","type":"text","x":860,"y":220,"width":760,"height":180,"text":"### 🏭 AWS Outposts\nHardware AWS on-premises.\n**Limite:** subconjunto de serviços, precisa do Service Link, você cuida de espaço, energia e conectividade.\n**Distrator:** *VPC + Direct Connect* — o dado ainda vai até a Região.","color":"3"},
+		{"id":"q2","type":"text","x":0,"y":510,"width":640,"height":160,"text":"## ② O usuário está em **rede móvel 5G** e precisa de latência ultrabaixa?","color":"5"},
+		{"id":"o2","type":"text","x":860,"y":510,"width":760,"height":160,"text":"### 📶 Wavelength Zone\n**Limite:** poucas operadoras e cidades; só ajuda quem está naquela rede. No Wi-Fi não há o mesmo ganho.\n**Distrator:** *Local Zone*.","color":"3"},
+		{"id":"q3","type":"text","x":0,"y":780,"width":640,"height":160,"text":"## ③ Preciso de **computação própria** com latência de milissegundos em **uma metrópole**?","color":"5"},
+		{"id":"o3","type":"text","x":860,"y":780,"width":760,"height":160,"text":"### 🏙️ Local Zone\n**Limite:** precisa ser habilitada; tipos de instância e serviços variam por zona — confira antes.\n**Distrator:** *Edge Location* — lá você não sobe EC2.","color":"3"},
+		{"id":"q4","type":"text","x":0,"y":1050,"width":640,"height":180,"text":"## ④ O problema é **entregar conteúdo** ou **acelerar o tráfego** para o mundo?","color":"5"},
+		{"id":"o4","type":"text","x":860,"y":1050,"width":760,"height":180,"text":"### ⚡ Borda\n**HTTP com cache** → CloudFront\n**TCP/UDP** ou **IP fixo** → Global Accelerator\n**Só DNS** → Route 53\n**Limite:** cache segue o TTL; não é onde fica o banco.","color":"2"},
+		{"id":"fim","type":"text","x":0,"y":1340,"width":640,"height":140,"text":"## 🗺️ Região + várias AZs\nO caminho **padrão**, e o certo na maioria dos casos.\nQual Região: **lei → latência → serviços → preço**.","color":"4"},
+		{"id":"cen","type":"text","x":860,"y":1340,"width":760,"height":300,"text":"## 🎯 Treine (responda antes de olhar o caminho)\n1. Loja com leitores no mundo todo, site estático → ?\n2. Hospital: imagem não pode sair do prédio → ?\n3. Jogo em celular 5G de operadora parceira → ?\n4. Estúdio em uma cidade longe da Região editando vídeo ao vivo → ?\n5. API interna usada só no Brasil → ?\n\n> [!success]- Ver respostas\n> 1 CloudFront · 2 Outposts · 3 Wavelength · 4 Local Zone, se houver na cidade · 5 sa-east-1 com várias AZs","color":"6"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"t","fromSide":"bottom","toNode":"q1","toSide":"top"},
+		{"id":"e1","fromNode":"q1","fromSide":"right","toNode":"o1","toSide":"left","label":"Sim","color":"4"},
+		{"id":"e2","fromNode":"q1","fromSide":"bottom","toNode":"q2","toSide":"top","label":"Não"},
+		{"id":"e3","fromNode":"q2","fromSide":"right","toNode":"o2","toSide":"left","label":"Sim","color":"4"},
+		{"id":"e4","fromNode":"q2","fromSide":"bottom","toNode":"q3","toSide":"top","label":"Não"},
+		{"id":"e5","fromNode":"q3","fromSide":"right","toNode":"o3","toSide":"left","label":"Sim","color":"4"},
+		{"id":"e6","fromNode":"q3","fromSide":"bottom","toNode":"q4","toSide":"top","label":"Não"},
+		{"id":"e7","fromNode":"q4","fromSide":"right","toNode":"o4","toSide":"left","label":"Sim","color":"4"},
+		{"id":"e8","fromNode":"q4","fromSide":"bottom","toNode":"fim","toSide":"top","label":"Não"}
+	]
+}

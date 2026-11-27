@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"g0","type":"group","x":-30,"y":430,"width":1880,"height":260,"label":"Os dois usam a borda. A diferença é cache × caminho","color":"2"},
+		{"id":"g1","type":"group","x":-30,"y":760,"width":1879,"height":240,"label":"Route 53 · qual política? (o DNS só escolhe o destino, o tráfego não passa por ele)","color":"5"},
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":120,"text":"# 🚀 D4 · Baixa latência: o caminho da requisição\nDistância tem custo físico. Há três saídas: **aproximar o dado**, **guardar uma cópia perto** ou **usar um caminho melhor**.","color":"6"},
+		{"id":"u","type":"text","x":0,"y":240,"width":400,"height":100,"text":"## 👤 Usuário\nLonge da origem."},
+		{"id":"e","type":"text","x":473,"y":240,"width":400,"height":100,"text":"## ⚡ Edge Location\n**Cache HIT** → responde daqui.","color":"2"},
+		{"id":"rc","type":"text","x":946,"y":240,"width":400,"height":100,"text":"## 🗄️ Regional Edge Cache\n2º nível de cache do CloudFront.","color":"2"},
+		{"id":"o","type":"text","x":1419,"y":240,"width":400,"height":100,"text":"## 🗺️ Origem na Região\nS3, ALB, API Gateway…","color":"5"},
+		{"id":"cf","type":"text","x":0,"y":480,"width":890,"height":180,"text":"## CloudFront\n- **HTTP/HTTPS**, com cache de conteúdo\n- Também ajuda conteúdo dinâmico (TLS na borda + rede AWS)\n- Integra com WAF\n🧠 *Estático, vídeo, download, site global*","color":"2"},
+		{"id":"ga","type":"text","x":930,"y":480,"width":890,"height":180,"text":"## Global Accelerator\n- **TCP e UDP**, **sem cache**\n- **IPs anycast estáticos**\n- Failover entre endpoints sem depender de TTL de DNS\n🧠 *Jogo, VoIP, IP fixo para liberar em firewall*","color":"6"},
+		{"id":"r1","type":"text","x":0,"y":810,"width":430,"height":160,"text":"### 🏁 Latency-based\nVai para a Região com **menor latência**, segundo medições que a AWS mantém.","color":"4"},
+		{"id":"r2","type":"text","x":463,"y":810,"width":430,"height":160,"text":"### 🌍 Geolocation\nDecide pela **localização** do usuário. Para regra: idioma, licença, lei.\n⚠️ Crie o registro **Default**.","color":"3"},
+		{"id":"r3","type":"text","x":926,"y":810,"width":430,"height":160,"text":"### 🧲 Geoproximity\nPela distância, com **bias** para puxar ou empurrar tráfego.","color":"3"},
+		{"id":"r4","type":"text","x":1389,"y":810,"width":430,"height":160,"text":"### 🔁 Failover\nPrimário e secundário, com **health check**.\n⚠️ O TTL do DNS atrasa a troca.","color":"1"},
+		{"id":"p1","type":"text","x":0,"y":1120,"width":890,"height":200,"text":"## ⚠️ Pegadinhas\n- **CloudFront não replica seu banco.** Escrita ainda vai à origem.\n- **S3 Transfer Acceleration** é para transferir ao S3 de longe, não é CDN.\n- Geolocation **não** significa menor latência.\n- Média esconde problema: olhe **p95 / p99**.\n- Cópia em cache pode ficar fora do país: avalie a lei.","color":"1"},
+		{"id":"p2","type":"text","x":930,"y":1120,"width":890,"height":200,"text":"## 🧱 Dentro da Região\n- Cache de dados: **ElastiCache**; para DynamoDB, **DAX**\n- Conexões de banco: **RDS Proxy**\n- Instâncias muito falantes: **cluster placement group** (uma AZ: ganha latência, perde resiliência)\n- Meça antes de otimizar: **X-Ray** e CloudWatch","color":"4"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"u","fromSide":"right","toNode":"e","toSide":"left","label":"pede"},
+		{"id":"e1","fromNode":"e","fromSide":"right","toNode":"rc","toSide":"left","label":"MISS"},
+		{"id":"e2","fromNode":"rc","fromSide":"right","toNode":"o","toSide":"left","label":"MISS"}
+	]
+}

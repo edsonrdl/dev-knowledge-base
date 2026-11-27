@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"g0","type":"group","x":-30,"y":1190,"width":1880,"height":240,"label":"Pegadinha nº 1 de prova: três coisas parecidas","color":"1"},
+		{"id":"g1","type":"group","x":-30,"y":1490,"width":1880,"height":240,"label":"SLA é contrato com crédito, não promessa de funcionamento","color":"5"},
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":120,"text":"# 🛡️ D3 · Cenário: a AZ-a caiu. O que acontece?\nArquitetura web clássica em duas AZs. Siga as setas e, depois, veja o que muda se algo estiver em **uma AZ só**.","color":"6"},
+		{"id":"u","type":"text","x":640,"y":220,"width":540,"height":100,"text":"## 👤 Usuário\n↓ Route 53 → CloudFront (opcional)"},
+		{"id":"alb","type":"text","x":640,"y":420,"width":540,"height":100,"text":"## ⚖️ Application Load Balancer\nNós em várias AZs. *Health check* tira alvos doentes.","color":"5"},
+		{"id":"ea","type":"text","x":0,"y":660,"width":540,"height":140,"text":"## ❌ AZ-a\n**EC2 / ECS** param de responder.\nALB deixa de enviar tráfego.","color":"1"},
+		{"id":"eb","type":"text","x":1280,"y":660,"width":540,"height":140,"text":"## ✅ AZ-b\n**EC2 / ECS** assumem a carga.\nO Auto Scaling Group repõe a capacidade aqui.","color":"4"},
+		{"id":"da","type":"text","x":0,"y":920,"width":540,"height":100,"text":"## ❌ RDS primário\nEstava na AZ-a.","color":"1"},
+		{"id":"db","type":"text","x":1280,"y":920,"width":540,"height":140,"text":"## ⬆️ Standby vira primário\nO **mesmo endpoint DNS** passa a apontar para ele.\nA aplicação precisa **reconectar**.","color":"4"},
+		{"id":"p1","type":"text","x":0,"y":1240,"width":580,"height":160,"text":"### ⚠️ Multi-AZ **DB instance**\n1 standby, replicação síncrona.\n🚫 O standby **não atende leitura**.\nFailover típico: cerca de 1 a 2 min *(ordem de grandeza)*.","color":"1"},
+		{"id":"p2","type":"text","x":620,"y":1240,"width":580,"height":160,"text":"### ⚠️ Multi-AZ **DB cluster**\n1 escritora + **2 leitoras** em 3 AZs.\n✅ Aqui as reservas **atendem leitura**.\nFailover costuma ser mais rápido.","color":"2"},
+		{"id":"p3","type":"text","x":1240,"y":1240,"width":580,"height":160,"text":"### ⚠️ Read Replica\nServe para **escalar leitura**.\nReplicação **assíncrona**; promover é, em regra, ação sua (Aurora trata réplicas como alvo de failover).","color":"2"},
+		{"id":"s1","type":"text","x":0,"y":1540,"width":580,"height":160,"text":"### 📜 SLA de EC2\nVárias AZs (nível Região): **99,99%**\n**Instância única: 99,5%**","color":"5"},
+		{"id":"s2","type":"text","x":620,"y":1540,"width":580,"height":160,"text":"### 📜 SLA de RDS\nMulti-AZ: **99,95%**\nSingle-AZ: **99,5%**","color":"5"},
+		{"id":"s3","type":"text","x":1240,"y":1540,"width":580,"height":160,"text":"### 📜 S3 Standard e CloudFront\nSLA: **99,9%**\nNo S3, 99,99% é a meta **de projeto**, e 11 noves é **durabilidade**.","color":"5"},
+		{"id":"c1","type":"text","x":0,"y":1840,"width":890,"height":200,"text":"## 🧮 Em série, a disponibilidade **cai**\n```\nEC2 única 99,5% × RDS Single-AZ 99,5% ≈ 99,0%\n```\nCada dependência obrigatória multiplica.","color":"2"},
+		{"id":"c2","type":"text","x":930,"y":1840,"width":890,"height":200,"text":"## 🧠 O que o diagrama exige para funcionar\n- Capacidade sobrando na AZ que fica (*estabilidade estática*)\n- Sessão **fora** da instância\n- Retry com backoff na reconexão\n- *Health check* que reflita a aplicação\n- NAT por AZ, se houver saída para a internet","color":"4"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"u","fromSide":"bottom","toNode":"alb","toSide":"top"},
+		{"id":"e1","fromNode":"alb","fromSide":"left","toNode":"ea","toSide":"top","label":"para de enviar","color":"1"},
+		{"id":"e2","fromNode":"alb","fromSide":"right","toNode":"eb","toSide":"top","label":"envia tudo","color":"4"},
+		{"id":"e3","fromNode":"ea","fromSide":"bottom","toNode":"da","toSide":"top"},
+		{"id":"e4","fromNode":"eb","fromSide":"bottom","toNode":"db","toSide":"top"},
+		{"id":"e5","fromNode":"da","fromSide":"right","toNode":"db","toSide":"left","label":"failover automático","color":"2"}
+	]
+}

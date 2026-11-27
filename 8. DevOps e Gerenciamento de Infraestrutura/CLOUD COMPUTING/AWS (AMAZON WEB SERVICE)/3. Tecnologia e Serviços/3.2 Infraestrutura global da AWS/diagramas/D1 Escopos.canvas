@@ -1,0 +1,20 @@
+{
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":120,"text":"# 🔭 D1 · Qual é o escopo de cada coisa?\nA maioria das pegadinhas deste tópico é **errar o escopo**: achar que algo é global quando é regional, ou regional quando mora em uma AZ.","color":"6"},
+		{"id":"g1","type":"text","x":0,"y":240,"width":560,"height":180,"text":"## 🌐 Globais\n**IAM** · usuários, roles e políticas\n**Route 53** · DNS\n**CloudFront** · CDN\n**Organizations** · contas e SCPs","color":"6"},
+		{"id":"g2","type":"text","x":0,"y":450,"width":560,"height":180,"text":"### ⚠️ Pegadinha: global com endereço\nCertificado **ACM para CloudFront** precisa estar em **us-east-1**.\nWeb ACL do **WAF** para CloudFront também é criada em us-east-1.","color":"1"},
+		{"id":"r1","type":"text","x":640,"y":240,"width":560,"height":180,"text":"## 🗺️ Regionais\n**VPC** e Security Groups\n**S3** (o bucket vive em uma Região)\n**DynamoDB**, **SQS**, **SNS**, **Lambda**\n**AMI** e chaves KMS comuns","color":"5"},
+		{"id":"r2","type":"text","x":640,"y":450,"width":560,"height":180,"text":"### ⚠️ Pegadinha: nome global ≠ dado global\nO **nome** do bucket S3 é único no mundo, mas os **objetos** ficam na Região escolhida.","color":"1"},
+		{"id":"r3","type":"text","x":640,"y":660,"width":560,"height":180,"text":"### ⚠️ Pegadinha: AMI não atravessa Região\nAMI de us-east-1 não aparece em sa-east-1. É preciso **copiar** (`aws ec2 copy-image`).","color":"1"},
+		{"id":"a1","type":"text","x":1280,"y":240,"width":540,"height":180,"text":"## 🏢 Presos a uma AZ\n**Subnet**\n**Instância EC2**\n**Volume EBS**\n**NAT Gateway** zonal","color":"4"},
+		{"id":"a2","type":"text","x":1280,"y":450,"width":540,"height":140,"text":"### ⚠️ Pegadinha: EBS não muda de AZ\nPara mover: **snapshot** → novo volume na outra AZ.\nSnapshot é regional e pode ser copiado para outra Região.","color":"1"},
+		{"id":"a3","type":"text","x":1280,"y":620,"width":540,"height":140,"text":"### ⚠️ Pegadinha: um NAT só\nUm NAT Gateway zonal para várias AZs vira **ponto único de falha** e gera tráfego entre AZs.","color":"1"},
+		{"id":"id1","type":"text","x":0,"y":970,"width":890,"height":260,"text":"## 🪪 AZ name × AZ ID\n```\nConta A: us-east-1a  →  use1-az1\nConta B: us-east-1a  →  use1-az4   (exemplo)\n```\nEm Regiões como us-east-1, a **letra** pode apontar para locais físicos diferentes em cada conta. O **AZ ID** é o mesmo em todas.\n🧠 Comparar entre contas → **AZ ID**.","color":"2"},
+		{"id":"id2","type":"text","x":930,"y":970,"width":890,"height":260,"text":"## 🔐 Prender dados em Regiões\nUse **SCP** com a condição `aws:RequestedRegion`.\n⚠️ Um `Deny` em `*` também atinge serviços **globais**. O padrão recomendado usa `NotAction` para deixá-los de fora.\n⚠️ SCP **não concede** permissão, só limita.","color":"2"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"t","fromSide":"bottom","toNode":"g1","toSide":"top"},
+		{"id":"e1","fromNode":"t","fromSide":"bottom","toNode":"r1","toSide":"top"},
+		{"id":"e2","fromNode":"t","fromSide":"bottom","toNode":"a1","toSide":"top"}
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"nodes":[
+		{"id":"g0","type":"group","x":-30,"y":1170,"width":1880,"height":260,"label":"Replicação de dados: o que cada uma realmente garante","color":"5"},
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":120,"text":"# 🔥 D5 · Recuperação de desastres\n**RPO** = quanto **dado** posso perder (olha para trás). **RTO** = quanto **tempo** posso ficar parado (olha para frente).","color":"6"},
+		{"id":"lt","type":"text","x":0,"y":220,"width":1820,"height":120,"text":"```\n  último backup/cópia ◄──── RPO ────► 💥 DESASTRE ◄──── RTO ────► ✅ serviço de volta\n```"},
+		{"id":"a","type":"text","x":0,"y":420,"width":430,"height":240,"text":"## 💾 Backup & Restore\n**Na Região B:** só backups.\n**No desastre:** criar tudo com IaC e restaurar.\n⏱️ **horas**\n💲","color":"4"},
+		{"id":"b","type":"text","x":463,"y":420,"width":430,"height":240,"text":"## 🕯️ Pilot Light\n**Na Região B:** dados replicando; computação **desligada**.\n**No desastre:** ligar, escalar, promover dados.\n⏱️ **dezenas de minutos**\n💲💲","color":"3"},
+		{"id":"c","type":"text","x":926,"y":420,"width":430,"height":240,"text":"## 🌡️ Warm Standby\n**Na Região B:** ambiente completo em **tamanho reduzido**, já funcionando.\n**No desastre:** escalar e redirecionar.\n⏱️ **minutos**\n💲💲💲","color":"2"},
+		{"id":"d","type":"text","x":1389,"y":420,"width":430,"height":240,"text":"## ♻️ Active/Active\n**Na Região B:** produção recebendo tráfego.\n**No desastre:** redirecionar.\n⏱️ **quase zero**\n💲💲💲💲","color":"1"},
+		{"id":"esc","type":"text","x":0,"y":720,"width":1820,"height":100,"text":"➡️ **Menor RPO/RTO, maior custo e complexidade.** Os tempos são **ordem de grandeza**, não garantia: o whitepaper da AWS descreve as estratégias de forma qualitativa, e o seu número real só aparece em **teste**.","color":"5"},
+		{"id":"q1","type":"text","x":0,"y":920,"width":580,"height":160,"text":"### 🕯️ × 🌡️ Como não confundir\n**Pilot Light** não atende requisição até você ligar a computação.\n**Warm Standby** já atende, só que pequeno.","color":"1"},
+		{"id":"q2","type":"text","x":620,"y":920,"width":580,"height":160,"text":"### 🏢 Multi-AZ não é DR regional\nMulti-AZ cobre falha de AZ.\nPerda da **Região** pede outra Região.","color":"1"},
+		{"id":"q3","type":"text","x":1240,"y":920,"width":580,"height":160,"text":"### 🧨 Réplica não é backup\nDelete errado ou corrupção **também replica**. Mantenha backup com **point-in-time** / versionamento, de preferência em outra conta.","color":"1"},
+		{"id":"s1","type":"text","x":0,"y":1220,"width":580,"height":180,"text":"### Aurora Global Database\n**Switchover** (planejado): `switchover-global-cluster`, **RPO 0**.\n**Failover** (desastre): `failover-global-cluster --allow-data-loss`, RPO em **segundos**, RTO típico em **minutos**.","color":"5"},
+		{"id":"s2","type":"text","x":620,"y":1220,"width":580,"height":180,"text":"### DynamoDB Global Tables\n**MREC** (padrão): assíncrono, RPO de segundos, conflito = **última escrita vence**.\n⚠️ Escrita condicional **não** evita conflito entre Regiões.\n**MRSC**: **RPO 0**, 3 Regiões, sem transações nem TTL.","color":"5"},
+		{"id":"s3","type":"text","x":1240,"y":1220,"width":580,"height":180,"text":"### S3 Cross-Region Replication\n**Assíncrona** e exige **versionamento**.\n⚠️ Não copia sozinha o que já existia: use **S3 Batch Replication**.\n**RTC** dá meta de tempo (15 min).","color":"5"},
+		{"id":"tst","type":"text","x":0,"y":1520,"width":1820,"height":100,"text":"## ✅ Plano sem teste não conta\nRestaurar backup de verdade · medir RTO e RPO · conferir secrets, KMS, certificados e **cotas** na Região B · ensaiar a **volta** (failback).","color":"4"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"a","fromSide":"right","toNode":"b","toSide":"left"},
+		{"id":"e1","fromNode":"b","fromSide":"right","toNode":"c","toSide":"left"},
+		{"id":"e2","fromNode":"c","fromSide":"right","toNode":"d","toSide":"left"}
+	]
+}
