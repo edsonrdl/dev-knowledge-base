@@ -149,6 +149,16 @@
    "height": 200,
    "text": "### 3️⃣ Antes da prova\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D6 Pegadinhas.canvas|D6 · Pegadinhas e limites]]\n▶ [[3.2 Plano de diagramas|Plano e próximos cenários]]",
    "color": "1"
+  },
+  {
+   "id": "cen",
+   "type": "text",
+   "x": 0,
+   "y": 1780,
+   "width": 1820,
+   "height": 340,
+   "color": "6",
+   "text": "## 4️⃣ Cenários avançados (depois dos D1 a D6)\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C1 Custo AZs.canvas|C1 Custo AZs]] · Economizar tráfego custa qual resiliência?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C2 Queda Regiao.canvas|C2 Queda Regiao]] · O que no plano depende da Região que caiu?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C3 LGPD.canvas|C3 LGPD]] · Em quantos lugares existe cópia do dado?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C4 Split-brain.canvas|C4 Split-brain]] · Quem vence e o que se perde?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C5 Service Link.canvas|C5 Service Link]] · A aplicação depende de algo na Região?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C6 Deploy ruim.canvas|C6 Deploy ruim]] · Por que Multi-AZ não protege disso?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C7 Falha parcial.canvas|C7 Falha parcial]] · O que o health check não enxerga?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C8 Dep global.canvas|C8 Dep global]] · O failover precisa criar ou alterar algo na hora?"
   }
  ],
  "edges": [
@@ -222,6 +232,13 @@
    "fromNode": "op",
    "fromSide": "bottom",
    "toNode": "dr",
+   "toSide": "top"
+  },
+  {
+   "id": "ecen",
+   "fromNode": "n2",
+   "fromSide": "bottom",
+   "toNode": "cen",
    "toSide": "top"
   }
  ]

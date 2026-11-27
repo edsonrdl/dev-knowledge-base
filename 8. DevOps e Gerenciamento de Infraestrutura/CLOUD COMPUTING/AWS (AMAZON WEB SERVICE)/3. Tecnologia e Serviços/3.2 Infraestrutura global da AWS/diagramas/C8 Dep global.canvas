@@ -1,0 +1,141 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🌐 C8 · Dependência de serviço \"global\"\n**Cenário:** incidente em us-east-1. Sua aplicação roda em outra Região e o plano de failover cria recursos na hora.\n**Pergunta-armadilha:** o failover precisa **criar ou alterar** alguma coisa?",
+   "color": "6"
+  },
+  {
+   "id": "cp",
+   "type": "text",
+   "x": 0,
+   "y": 240,
+   "width": 890,
+   "height": 140,
+   "text": "## 🎛️ Plano de controle\nCriar, alterar, apagar e configurar.\nEm vários serviços globais fica em **uma única Região**.",
+   "color": "1"
+  },
+  {
+   "id": "dp",
+   "type": "text",
+   "x": 930,
+   "y": 240,
+   "width": 890,
+   "height": 140,
+   "text": "## 🚚 Plano de dados\nAtender requisições com o que **já existe**: resolver DNS, autenticar, entregar conteúdo.\nDistribuído em Regiões ou PoPs, conforme o serviço.",
+   "color": "4"
+  },
+  {
+   "id": "use1",
+   "type": "text",
+   "x": 0,
+   "y": 480,
+   "width": 890,
+   "height": 240,
+   "text": "## 📍 Plano de controle em us-east-1\n- **IAM**\n- **Organizations**\n- **Route 53**\n- **CloudFront**\n- **ACM** para CloudFront\n- **Shield Advanced**",
+   "color": "2"
+  },
+  {
+   "id": "usw2",
+   "type": "text",
+   "x": 930,
+   "y": 480,
+   "width": 890,
+   "height": 240,
+   "text": "## 📍 Plano de controle em us-west-2\n- **Global Accelerator**\n- **Application Recovery Controller**\n\nA AWS vem acrescentando opções de redundância (há anúncio de endpoint de reserva para o Route 53). **Confira a página atual.**",
+   "color": "2"
+  },
+  {
+   "id": "no",
+   "type": "text",
+   "x": 0,
+   "y": 820,
+   "width": 580,
+   "height": 160,
+   "text": "### ❌ No caminho de recuperação\nCriar role ou política · criar registro ou zona DNS · criar distribuição CloudFront · emitir certificado.",
+   "color": "1"
+  },
+  {
+   "id": "sim",
+   "type": "text",
+   "x": 620,
+   "y": 820,
+   "width": 580,
+   "height": 160,
+   "text": "### ✅ Preparado antes\nRoles, registros, certificados e distribuição **já criados**. A troca acontece por mecanismo que não exige edição, como *health check* já configurado.",
+   "color": "4"
+  },
+  {
+   "id": "sts",
+   "type": "text",
+   "x": 1240,
+   "y": 820,
+   "width": 580,
+   "height": 160,
+   "text": "### 🔑 STS\nUse o **endpoint regional** do STS, não o global.",
+   "color": "5"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 1090,
+   "width": 890,
+   "height": 160,
+   "text": "## 🪤 Pegadinha\n\"É global, então não cai com uma Região\" mistura os dois planos. O atendimento pode seguir enquanto **mudanças** ficam indisponíveis.\nAcesso de emergência (*break glass*) também precisa existir **antes**.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 1090,
+   "width": 890,
+   "height": 160,
+   "text": "## 🧱 Limite\nNem toda operação tem a mesma classificação. Antes de confiar em um failover, confira na documentação se o passo usa o plano de dados ou o de controle, e **teste**.",
+   "color": "2"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 1310,
+   "width": 1820,
+   "height": 200,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nNo runbook: \"criar registro DNS apontando para a reserva\". Qual o risco e a correção?\n\n> [!success]- Ver respostas\n> Depende do plano de controle do Route 53 justamente durante o incidente.\n> Criar os registros de failover e os health checks com antecedência.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1550,
+   "width": 1820,
+   "height": 80,
+   "text": "📚 **Fontes:** [Serviços globais e planos](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "cp",
+   "fromSide": "bottom",
+   "toNode": "use1",
+   "toSide": "top",
+   "label": "onde mora"
+  },
+  {
+   "id": "e1",
+   "fromNode": "no",
+   "fromSide": "right",
+   "toNode": "sim",
+   "toSide": "left",
+   "label": "troque por"
+  }
+ ]
+}

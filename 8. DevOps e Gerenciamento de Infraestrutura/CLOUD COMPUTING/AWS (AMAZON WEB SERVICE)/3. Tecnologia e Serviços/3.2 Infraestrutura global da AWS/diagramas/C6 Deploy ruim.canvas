@@ -1,0 +1,215 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 💣 C6 · O mesmo erro em todas as AZs\n**Cenário:** uma versão com bug (ou configuração errada) é publicada em tudo de uma vez.\n**Pergunta-armadilha:** por que Multi-AZ não protege disso?",
+   "color": "6"
+  },
+  {
+   "id": "a",
+   "type": "text",
+   "x": 0,
+   "y": 240,
+   "width": 580,
+   "height": 100,
+   "text": "## ❌ AZ-a\nVersão nova com bug",
+   "color": "1"
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "x": 620,
+   "y": 240,
+   "width": 580,
+   "height": 100,
+   "text": "## ❌ AZ-b\nVersão nova com bug",
+   "color": "1"
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "x": 1240,
+   "y": 240,
+   "width": 580,
+   "height": 100,
+   "text": "## ❌ AZ-c\nVersão nova com bug",
+   "color": "1"
+  },
+  {
+   "id": "why",
+   "type": "text",
+   "x": 0,
+   "y": 380,
+   "width": 1820,
+   "height": 80,
+   "text": "🧠 Multi-AZ protege de falhas **independentes**. Código, configuração, certificado vencido e mudança de banco são falhas **correlacionadas**: atingem todas as cópias.",
+   "color": "2"
+  },
+  {
+   "id": "w1",
+   "type": "text",
+   "x": 0,
+   "y": 590,
+   "width": 430,
+   "height": 140,
+   "text": "## 🐤 Onda 1\nUma parte pequena do tráfego.\nEsperar e medir.",
+   "color": "4"
+  },
+  {
+   "id": "w2",
+   "type": "text",
+   "x": 463,
+   "y": 590,
+   "width": 430,
+   "height": 140,
+   "text": "## 🏢 Onda 2\nUma AZ ou célula.\nEsperar e medir.",
+   "color": "4"
+  },
+  {
+   "id": "w3",
+   "type": "text",
+   "x": 926,
+   "y": 590,
+   "width": 430,
+   "height": 140,
+   "text": "## 🗺️ Onda 3\nRestante da Região.",
+   "color": "4"
+  },
+  {
+   "id": "w4",
+   "type": "text",
+   "x": 1389,
+   "y": 590,
+   "width": 430,
+   "height": 140,
+   "text": "## 🌎 Onda 4\nOutras Regiões, **nunca todas juntas**.",
+   "color": "4"
+  },
+  {
+   "id": "rb",
+   "type": "text",
+   "x": 0,
+   "y": 830,
+   "width": 1820,
+   "height": 100,
+   "text": "## ⏪ Alarme disparou → rollback\nCom o alarme **associado ao deployment group**, o CodeDeploy reimplanta a última revisão boa. O alarme precisa **existir antes** e medir o que o usuário sente (erros, latência, fluxo de negócio).",
+   "color": "1"
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 0,
+   "y": 1010,
+   "width": 580,
+   "height": 160,
+   "text": "### CodeDeploy por plataforma\n**Lambda e ECS:** *canary*, *linear*, *all-at-once*.\n**EC2 / on-premises:** *AllAtOnce*, *HalfAtATime*, *OneAtATime*.",
+   "color": "5"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 620,
+   "y": 1010,
+   "width": 580,
+   "height": 160,
+   "text": "### Configuração também é deploy\nFeature flag e parâmetro quebram tudo igual. Use liberação gradual (ex.: **AppConfig**).",
+   "color": "3"
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 1240,
+   "y": 1010,
+   "width": 580,
+   "height": 160,
+   "text": "### Banco de dados\nRollback de código **não desfaz** esquema nem dado. Use mudanças compatíveis: **expandir → migrar → contrair**.",
+   "color": "3"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 1280,
+   "width": 890,
+   "height": 140,
+   "text": "## 🪤 Pegadinha\n\"Está em 3 AZs, então o deploy é seguro\" é falso. Replicar também replica o erro.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 1280,
+   "width": 890,
+   "height": 140,
+   "text": "## 🧱 Limite\nOndas deixam o deploy **mais lento**. E erro que só aparece horas depois passa pelo tempo de observação curto.",
+   "color": "2"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 1480,
+   "width": 1820,
+   "height": 180,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nDeploy em Lambda deve expor 10% por 5 minutos e voltar sozinho se os erros subirem. Como?\n\n> [!success]- Ver respostas\n> `CodeDeployDefault.LambdaCanary10Percent5Minutes` com alarme de erros no deployment group e rollback automático por alarme habilitado.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1700,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes:** [Configurações](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html) · [Rollback](https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "b",
+   "fromSide": "bottom",
+   "toNode": "why",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "w1",
+   "fromSide": "right",
+   "toNode": "w2",
+   "toSide": "left",
+   "label": "ok"
+  },
+  {
+   "id": "e2",
+   "fromNode": "w2",
+   "fromSide": "right",
+   "toNode": "w3",
+   "toSide": "left",
+   "label": "ok"
+  },
+  {
+   "id": "e3",
+   "fromNode": "w3",
+   "fromSide": "right",
+   "toNode": "w4",
+   "toSide": "left",
+   "label": "ok"
+  },
+  {
+   "id": "e4",
+   "fromNode": "w1",
+   "fromSide": "bottom",
+   "toNode": "rb",
+   "toSide": "top",
+   "label": "alarme",
+   "color": "1"
+  }
+ ]
+}
