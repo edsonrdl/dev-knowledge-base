@@ -1,0 +1,335 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🎯 C8 · Qual você usaria?\nResponda em voz alta **com o motivo**. Depois abra o cartão ao lado.",
+   "color": "6"
+  },
+  {
+   "id": "p0",
+   "type": "text",
+   "x": 0,
+   "y": 220,
+   "width": 860,
+   "height": 140,
+   "text": "**1.** Lambda precisa gravar no DynamoDB.",
+   "color": "5"
+  },
+  {
+   "id": "r0",
+   "type": "text",
+   "x": 940,
+   "y": 220,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 1\n> Execution role com a ação só naquela tabela.",
+   "color": "4"
+  },
+  {
+   "id": "p1",
+   "type": "text",
+   "x": 0,
+   "y": 390,
+   "width": 860,
+   "height": 140,
+   "text": "**2.** 40 funcionários precisam acessar 8 contas com o login da empresa.",
+   "color": "5"
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 940,
+   "y": 390,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 2\n> IAM Identity Center ligado ao IdP, com permission sets.",
+   "color": "4"
+  },
+  {
+   "id": "p2",
+   "type": "text",
+   "x": 0,
+   "y": 560,
+   "width": 860,
+   "height": 140,
+   "text": "**3.** Clientes do app móvel precisam criar conta e entrar.",
+   "color": "5"
+  },
+  {
+   "id": "r2",
+   "type": "text",
+   "x": 940,
+   "y": 560,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 3\n> Cognito User Pool.",
+   "color": "4"
+  },
+  {
+   "id": "p3",
+   "type": "text",
+   "x": 0,
+   "y": 730,
+   "width": 860,
+   "height": 140,
+   "text": "**4.** O app móvel envia a foto direto ao S3.",
+   "color": "5"
+  },
+  {
+   "id": "r3",
+   "type": "text",
+   "x": 940,
+   "y": 730,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 4\n> Cognito Identity Pool com role restrita (ou URL pré-assinada gerada pelo backend).",
+   "color": "4"
+  },
+  {
+   "id": "p4",
+   "type": "text",
+   "x": 0,
+   "y": 900,
+   "width": 860,
+   "height": 140,
+   "text": "**5.** GitHub Actions faz deploy sem guardar chave.",
+   "color": "5"
+  },
+  {
+   "id": "r4",
+   "type": "text",
+   "x": 940,
+   "y": 900,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 5\n> OIDC + role, com condição no sub.",
+   "color": "4"
+  },
+  {
+   "id": "p5",
+   "type": "text",
+   "x": 0,
+   "y": 1070,
+   "width": 860,
+   "height": 140,
+   "text": "**6.** Servidor no seu data center, com certificado da empresa, grava no S3.",
+   "color": "5"
+  },
+  {
+   "id": "r5",
+   "type": "text",
+   "x": 940,
+   "y": 1070,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 6\n> IAM Roles Anywhere.",
+   "color": "4"
+  },
+  {
+   "id": "p6",
+   "type": "text",
+   "x": 0,
+   "y": 1240,
+   "width": 860,
+   "height": 140,
+   "text": "**7.** Fornecedor externo precisa ler métricas da sua conta.",
+   "color": "5"
+  },
+  {
+   "id": "r6",
+   "type": "text",
+   "x": 940,
+   "y": 1240,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 7\n> Role cross-account com ExternalId e somente leitura.",
+   "color": "4"
+  },
+  {
+   "id": "p7",
+   "type": "text",
+   "x": 0,
+   "y": 1410,
+   "width": 860,
+   "height": 140,
+   "text": "**8.** Nenhuma conta-membro pode desligar o CloudTrail.",
+   "color": "5"
+  },
+  {
+   "id": "r7",
+   "type": "text",
+   "x": 940,
+   "y": 1410,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 8\n> SCP com Deny.",
+   "color": "4"
+  },
+  {
+   "id": "p8",
+   "type": "text",
+   "x": 0,
+   "y": 1580,
+   "width": 860,
+   "height": 140,
+   "text": "**9.** Times criam roles, mas nunca com mais poder que o definido.",
+   "color": "5"
+  },
+  {
+   "id": "r8",
+   "type": "text",
+   "x": 940,
+   "y": 1580,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 9\n> Permission boundary, exigido por condição na permissão de criar roles.",
+   "color": "4"
+  },
+  {
+   "id": "p9",
+   "type": "text",
+   "x": 0,
+   "y": 1750,
+   "width": 860,
+   "height": 140,
+   "text": "**10.** Liberar um bucket da conta B a uma role da conta A.",
+   "color": "5"
+  },
+  {
+   "id": "r9",
+   "type": "text",
+   "x": 940,
+   "y": 1750,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 10\n> Bucket policy em B e permissão na role de A.",
+   "color": "4"
+  },
+  {
+   "id": "p10",
+   "type": "text",
+   "x": 0,
+   "y": 1920,
+   "width": 860,
+   "height": 140,
+   "text": "**11.** Cada time só mexe nos recursos do próprio projeto, sem uma política por projeto.",
+   "color": "5"
+  },
+  {
+   "id": "r10",
+   "type": "text",
+   "x": 940,
+   "y": 1920,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 11\n> ABAC com tags.",
+   "color": "4"
+  },
+  {
+   "id": "p11",
+   "type": "text",
+   "x": 0,
+   "y": 2090,
+   "width": 860,
+   "height": 140,
+   "text": "**12.** Exigir MFA para apagar bucket.",
+   "color": "5"
+  },
+  {
+   "id": "r11",
+   "type": "text",
+   "x": 940,
+   "y": 2090,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 12\n> Deny condicionado à ausência de MFA, avaliando o efeito sobre access keys e federação.",
+   "color": "4"
+  },
+  {
+   "id": "p12",
+   "type": "text",
+   "x": 0,
+   "y": 2260,
+   "width": 860,
+   "height": 140,
+   "text": "**13.** SNS precisa publicar numa fila SQS.",
+   "color": "5"
+  },
+  {
+   "id": "r12",
+   "type": "text",
+   "x": 940,
+   "y": 2260,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 13\n> Política na fila liberando o serviço, com aws:SourceArn do tópico.",
+   "color": "4"
+  },
+  {
+   "id": "p13",
+   "type": "text",
+   "x": 0,
+   "y": 2430,
+   "width": 860,
+   "height": 140,
+   "text": "**14.** Descobrir quais recursos estão expostos a contas externas.",
+   "color": "5"
+  },
+  {
+   "id": "r13",
+   "type": "text",
+   "x": 940,
+   "y": 2430,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 14\n> IAM Access Analyzer.",
+   "color": "4"
+  },
+  {
+   "id": "p14",
+   "type": "text",
+   "x": 0,
+   "y": 2600,
+   "width": 860,
+   "height": 140,
+   "text": "**15.** Uma sessão precisa de menos acesso que a role que será assumida.",
+   "color": "5"
+  },
+  {
+   "id": "r14",
+   "type": "text",
+   "x": 940,
+   "y": 2600,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 15\n> Session policy no AssumeRole.",
+   "color": "4"
+  },
+  {
+   "id": "p15",
+   "type": "text",
+   "x": 0,
+   "y": 2770,
+   "width": 860,
+   "height": 140,
+   "text": "**16.** Sistema legado só aceita access key fixa.",
+   "color": "5"
+  },
+  {
+   "id": "r15",
+   "type": "text",
+   "x": 940,
+   "y": 2770,
+   "width": 880,
+   "height": 140,
+   "text": "> [!success]- Resposta 16\n> IAM User dedicado, menor privilégio, rotação e monitoramento. É a exceção.",
+   "color": "4"
+  }
+ ],
+ "edges": []
+}

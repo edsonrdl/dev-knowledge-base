@@ -1,0 +1,265 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🧭 D2 · Qual eu uso?\nResponda **na ordem**. O primeiro **Sim** decide.",
+   "color": "6"
+  },
+  {
+   "id": "q1",
+   "type": "text",
+   "x": 0,
+   "y": 220,
+   "width": 640,
+   "height": 160,
+   "text": "## ① É um **cliente/usuário final do meu aplicativo**?",
+   "color": "5"
+  },
+  {
+   "id": "o1",
+   "type": "text",
+   "x": 860,
+   "y": 220,
+   "width": 800,
+   "height": 160,
+   "text": "### 🙋 Amazon Cognito\n**Login no app** → User Pool\n**Acesso direto a recurso AWS** (ex.: upload no S3) → + Identity Pool\n🚫 Não crie IAM User para cliente.",
+   "color": "6"
+  },
+  {
+   "id": "q2",
+   "type": "text",
+   "x": 0,
+   "y": 480,
+   "width": 640,
+   "height": 140,
+   "text": "## ② É uma **pessoa da empresa** (console ou CLI)?",
+   "color": "5"
+  },
+  {
+   "id": "o2",
+   "type": "text",
+   "x": 860,
+   "y": 480,
+   "width": 800,
+   "height": 140,
+   "text": "### 🏢 IAM Identity Center\nLigado ao IdP corporativo, com **permission sets**.\nCLI: `aws configure sso` e `aws sso login`.",
+   "color": "5"
+  },
+  {
+   "id": "q3",
+   "type": "text",
+   "x": 0,
+   "y": 720,
+   "width": 640,
+   "height": 200,
+   "text": "## ③ É **código rodando dentro da AWS**?",
+   "color": "5"
+  },
+  {
+   "id": "o3",
+   "type": "text",
+   "x": 860,
+   "y": 720,
+   "width": 800,
+   "height": 200,
+   "text": "### 🎭 Role do serviço\nEC2 → **instance profile**\nLambda → **execution role**\nECS → **task role**\nEKS → **Pod Identity** ou **IRSA**\nOutros serviços → **service role**",
+   "color": "4"
+  },
+  {
+   "id": "q4",
+   "type": "text",
+   "x": 0,
+   "y": 1020,
+   "width": 640,
+   "height": 140,
+   "text": "## ④ É algo fora da AWS **que já tem identidade** (OIDC ou SAML)?",
+   "color": "5"
+  },
+  {
+   "id": "o4",
+   "type": "text",
+   "x": 860,
+   "y": 1020,
+   "width": 800,
+   "height": 140,
+   "text": "### 🪪 Federação → Role\nPipeline (GitHub, GitLab) → `AssumeRoleWithWebIdentity`\nIdP SAML → `AssumeRoleWithSAML`",
+   "color": "4"
+  },
+  {
+   "id": "q5",
+   "type": "text",
+   "x": 0,
+   "y": 1260,
+   "width": 640,
+   "height": 120,
+   "text": "## ⑤ É **servidor próprio fora da AWS** com certificado (PKI)?",
+   "color": "5"
+  },
+  {
+   "id": "o5",
+   "type": "text",
+   "x": 860,
+   "y": 1260,
+   "width": 800,
+   "height": 120,
+   "text": "### 📡 IAM Roles Anywhere\nCertificado X.509 → credencial temporária.",
+   "color": "4"
+  },
+  {
+   "id": "q6",
+   "type": "text",
+   "x": 0,
+   "y": 1480,
+   "width": 640,
+   "height": 160,
+   "text": "## ⑥ É **outra conta AWS** (sua ou de parceiro)?",
+   "color": "5"
+  },
+  {
+   "id": "o6",
+   "type": "text",
+   "x": 860,
+   "y": 1480,
+   "width": 800,
+   "height": 160,
+   "text": "### 🔀 Cross-account\n**Role** na conta de destino + permissão de `sts:AssumeRole` na origem\nou **política no recurso** + permissão na origem.\nTerceiro → **ExternalId**.",
+   "color": "2"
+  },
+  {
+   "id": "fim",
+   "type": "text",
+   "x": 0,
+   "y": 1740,
+   "width": 640,
+   "height": 140,
+   "text": "## 👤 IAM User (último caso)\nSó se **nada acima** servir.\nMenor privilégio, rotação de chave, MFA no console e revisão de uso.",
+   "color": "3"
+  },
+  {
+   "id": "serv",
+   "type": "text",
+   "x": 860,
+   "y": 1740,
+   "width": 800,
+   "height": 200,
+   "text": "## 🔄 E o contrário: um **serviço AWS** precisa chamar meu recurso?\nEx.: S3 ou SNS invocando uma Lambda.\n→ **Política no recurso** liberando o *service principal*, com `aws:SourceArn` / `aws:SourceAccount`.",
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "t",
+   "fromSide": "bottom",
+   "toNode": "q1",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "q1",
+   "fromSide": "right",
+   "toNode": "o1",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "4"
+  },
+  {
+   "id": "e2",
+   "fromNode": "q1",
+   "fromSide": "bottom",
+   "toNode": "q2",
+   "toSide": "top",
+   "label": "Não"
+  },
+  {
+   "id": "e3",
+   "fromNode": "q2",
+   "fromSide": "right",
+   "toNode": "o2",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "4"
+  },
+  {
+   "id": "e4",
+   "fromNode": "q2",
+   "fromSide": "bottom",
+   "toNode": "q3",
+   "toSide": "top",
+   "label": "Não"
+  },
+  {
+   "id": "e5",
+   "fromNode": "q3",
+   "fromSide": "right",
+   "toNode": "o3",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "4"
+  },
+  {
+   "id": "e6",
+   "fromNode": "q3",
+   "fromSide": "bottom",
+   "toNode": "q4",
+   "toSide": "top",
+   "label": "Não"
+  },
+  {
+   "id": "e7",
+   "fromNode": "q4",
+   "fromSide": "right",
+   "toNode": "o4",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "4"
+  },
+  {
+   "id": "e8",
+   "fromNode": "q4",
+   "fromSide": "bottom",
+   "toNode": "q5",
+   "toSide": "top",
+   "label": "Não"
+  },
+  {
+   "id": "e9",
+   "fromNode": "q5",
+   "fromSide": "right",
+   "toNode": "o5",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "4"
+  },
+  {
+   "id": "e10",
+   "fromNode": "q5",
+   "fromSide": "bottom",
+   "toNode": "q6",
+   "toSide": "top",
+   "label": "Não"
+  },
+  {
+   "id": "e11",
+   "fromNode": "q6",
+   "fromSide": "right",
+   "toNode": "o6",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "4"
+  },
+  {
+   "id": "e12",
+   "fromNode": "q6",
+   "fromSide": "bottom",
+   "toNode": "fim",
+   "toSide": "top",
+   "label": "Não"
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🚨 C7 · Funcionário saiu ou credencial vazou\n**Armadilha:** desligar a porta de entrada **não derruba** automaticamente quem já está dentro.",
+   "color": "6"
+  },
+  {
+   "id": "k",
+   "type": "text",
+   "x": 0,
+   "y": 210,
+   "width": 580,
+   "height": 240,
+   "text": "## 🔑 Vazou access key de IAM User\n1. **Desativar** a chave\n2. Investigar no CloudTrail o que foi feito, inclusive **identidades e chaves novas**\n3. Criar substituta só se for realmente preciso (melhor: migrar para role)\n4. Tratar **sessões temporárias** geradas com ela",
+   "color": "1"
+  },
+  {
+   "id": "r",
+   "type": "text",
+   "x": 620,
+   "y": 210,
+   "width": 580,
+   "height": 240,
+   "text": "## 🎭 Vazou credencial de role\n**Revoke active sessions** no console.\nA AWS anexa a política `AWSRevokeOlderSessions`, que nega sessões **emitidas antes** daquele momento.\n⚠️ Atinge **todos** que usam a role\n⚠️ Corrija a origem do vazamento, senão ele pega uma sessão nova",
+   "color": "1"
+  },
+  {
+   "id": "s",
+   "type": "text",
+   "x": 1240,
+   "y": 210,
+   "width": 580,
+   "height": 240,
+   "text": "## 🏢 Pessoa no Identity Center\n1. Desativar na **fonte de identidade**\n2. Remover atribuições\n3. Revogar sessões: para roles de permission set, **pelo Identity Center**\n⏳ Sem isso, sessão de conta pode seguir até **12 h**",
+   "color": "2"
+  },
+  {
+   "id": "cond",
+   "type": "text",
+   "x": 0,
+   "y": 490,
+   "width": 1820,
+   "height": 200,
+   "text": "## 🧬 Como a revogação funciona por dentro\n```json\n{ \"Effect\": \"Deny\", \"Action\": \"*\", \"Resource\": \"*\",\n  \"Condition\": { \"DateLessThan\": { \"aws:TokenIssueTime\": \"2026-11-28T10:00:00Z\" } } }\n```\nSessões novas, emitidas depois do horário, não são atingidas por essa regra. O token antigo não \"some\": ele passa a ser **negado**.",
+   "color": "5"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 770,
+   "width": 890,
+   "height": 100,
+   "text": "## 🪤 Pegadinha\nRemover a permissão de **assumir** a role impede novas sessões, mas não encerra as já emitidas.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 770,
+   "width": 890,
+   "height": 100,
+   "text": "## 🧱 Limite\n**Revoke active sessions** não está disponível para service-linked roles.",
+   "color": "2"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 930,
+   "width": 1820,
+   "height": 180,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nVocê apagou a access key vazada. O atacante já tinha criado um usuário novo. Resolveu?\n\n> [!success]- Ver respostas\n> Não. É preciso investigar o CloudTrail e remover identidades, chaves, roles e políticas criadas ou alteradas pelo atacante.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1150,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes:** [Revogar sessões](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html) · [Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html)"
+  }
+ ],
+ "edges": []
+}

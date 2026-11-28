@@ -1,0 +1,166 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🛡️ D6 · MFA e usuário root\nSenha vazada não deve bastar. MFA exige um **segundo fator**.",
+   "color": "6"
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "x": 0,
+   "y": 200,
+   "width": 580,
+   "height": 200,
+   "text": "## 🥇 Passkey / chave FIDO\n**Resistente a phishing:** a assinatura é presa ao site verdadeiro.\n✅ Root e administradores\n⚠️ Não se ativa por CLI/API e não serve para informar MFA ao STS",
+   "color": "4"
+  },
+  {
+   "id": "v",
+   "type": "text",
+   "x": 620,
+   "y": 200,
+   "width": 580,
+   "height": 200,
+   "text": "## 🥈 App virtual (TOTP)\nCódigo temporário no celular.\n⚠️ Pode ser capturado por phishing em tempo real",
+   "color": "3"
+  },
+  {
+   "id": "h",
+   "type": "text",
+   "x": 1240,
+   "y": 200,
+   "width": 580,
+   "height": 200,
+   "text": "## 🥈 Token TOTP físico\nCódigo gerado por aparelho dedicado.\n⚠️ Mesma fraqueza de phishing do TOTP",
+   "color": "3"
+  },
+  {
+   "id": "lim8",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 1820,
+   "height": 80,
+   "text": "Até **8 dispositivos** MFA por root ou usuário IAM · A AWS **encerrou o suporte** a ativar MFA por **SMS** no IAM.",
+   "color": "5"
+  },
+  {
+   "id": "root",
+   "type": "text",
+   "x": 0,
+   "y": 610,
+   "width": 890,
+   "height": 200,
+   "text": "## 👑 Root: usar quase nunca\nExemplos que exigem root: mudar e-mail ou fechar uma conta avulsa; recuperar permissões quando o único admin se trancou fora; configurar **MFA Delete** no S3; remover política de bucket ou fila que **nega todo mundo**.\nA AWS **exige MFA no root** (ativar é ação sua).\nNo Organizations dá para **gerenciar centralmente** o root das contas-membro.",
+   "color": "1"
+  },
+  {
+   "id": "cond",
+   "type": "text",
+   "x": 930,
+   "y": 610,
+   "width": 890,
+   "height": 200,
+   "text": "## 🔎 `aws:MultiFactorAuthPresent`\nA chave só existe com **credencial temporária**.\n**Ausente** com **access key de longo prazo**; a documentação também a cita como ausente em identidades **federadas**.\nNo console com senha sem MFA: presente e `false`.",
+   "color": "2"
+  },
+  {
+   "id": "deny",
+   "type": "text",
+   "x": 0,
+   "y": 900,
+   "width": 1820,
+   "height": 140,
+   "text": "## 💥 O efeito do `Deny` com `BoolIfExists ... \"false\"`\nNega quando a chave é **false ou ausente**. Isso protege, mas **também bloqueia scripts com access key** e pode bloquear sessões federadas. Teste antes de aplicar.\n⚠️ Usar só `Bool: false` **não é** uma checagem confiável: a chave ausente escapa.",
+   "color": "1"
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 0,
+   "y": 1130,
+   "width": 430,
+   "height": 140,
+   "text": "## ① CLI com MFA\nVocê tem access key e um TOTP.",
+   "color": "5"
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 463,
+   "y": 1130,
+   "width": 430,
+   "height": 140,
+   "text": "## ② Pede sessão\n`aws sts get-session-token --serial-number ... --token-code ...`",
+   "color": "2"
+  },
+  {
+   "id": "c3",
+   "type": "text",
+   "x": 926,
+   "y": 1130,
+   "width": 430,
+   "height": 140,
+   "text": "## ③ Recebe temporária\nAgora com MFA marcado na sessão.",
+   "color": "4"
+  },
+  {
+   "id": "c4",
+   "type": "text",
+   "x": 1389,
+   "y": 1130,
+   "width": 430,
+   "height": 140,
+   "text": "## ④ Usa nas chamadas\nExporte as 3 variáveis, inclusive o **session token**.",
+   "color": "4"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 1330,
+   "width": 1820,
+   "height": 200,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nDepois de aplicar \"negar tudo sem MFA\", um script que usa access key parou. Por quê?\n\n> [!success]- Ver respostas\n> Com access key de longo prazo a chave de MFA não existe, e o `BoolIfExists false` também nega quando ela está ausente.\n> Melhor caminho: trocar o script para usar uma role. Se precisar de usuário, obter sessão com MFA ou desenhar a exceção com cuidado.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1570,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes:** [Tipos de MFA](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html) · [Root](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html) · [Chaves de condição](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "c1",
+   "fromSide": "right",
+   "toNode": "c2",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "c2",
+   "fromSide": "right",
+   "toNode": "c3",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "c3",
+   "fromSide": "right",
+   "toNode": "c4",
+   "toSide": "left"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 💻 C1 · Meu código precisa acessar um serviço AWS\n**Regra:** role no computador que executa. **Nenhuma** access key no código, imagem ou variável.",
+   "color": "6"
+  },
+  {
+   "id": "ec2",
+   "type": "text",
+   "x": 0,
+   "y": 200,
+   "width": 580,
+   "height": 140,
+   "text": "## 🖥️ EC2\nRole entregue por **instance profile**.\nSDK lê pelo serviço de metadados (**IMDSv2**).",
+   "color": "4"
+  },
+  {
+   "id": "lam",
+   "type": "text",
+   "x": 620,
+   "y": 200,
+   "width": 580,
+   "height": 140,
+   "text": "## λ Lambda\n**Execution role:** o que o **código** pode fazer.\n**Resource-based policy da função:** quem pode **invocá-la**.",
+   "color": "4"
+  },
+  {
+   "id": "ecs",
+   "type": "text",
+   "x": 0,
+   "y": 380,
+   "width": 580,
+   "height": 160,
+   "text": "## 📦 ECS\n**Task role:** usada pelo **seu código**.\n**Task execution role:** usada pelo **ECS** para baixar imagem, enviar logs e injetar segredos.",
+   "color": "2"
+  },
+  {
+   "id": "eks",
+   "type": "text",
+   "x": 620,
+   "y": 380,
+   "width": 580,
+   "height": 160,
+   "text": "## ☸️ EKS\n**EKS Pod Identity** ou **IRSA**: permissão **por service account** do pod, em vez de dar tudo à role do nó.",
+   "color": "2"
+  },
+  {
+   "id": "bad",
+   "type": "text",
+   "x": 0,
+   "y": 640,
+   "width": 890,
+   "height": 180,
+   "text": "## 🚫 O erro clássico\n```\n.env → AWS_ACCESS_KEY_ID=AKIA...\n```\nVaza em Git, imagem e log, e não expira sozinha.",
+   "color": "1"
+  },
+  {
+   "id": "ok",
+   "type": "text",
+   "x": 930,
+   "y": 640,
+   "width": 890,
+   "height": 180,
+   "text": "## ✅ O jeito certo\n```\nclient = boto3.client(\"s3\")   # sem chave\n```\nO SDK acha a credencial da role e a renova.",
+   "color": "4"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 880,
+   "width": 1820,
+   "height": 280,
+   "text": "## 🎯 Desafio (responda antes de abrir)\n1. A tarefa ECS falha ao baixar a imagem do ECR. Qual role?\n2. Ela sobe, mas o código recebe AccessDenied no DynamoDB. Qual role?\n3. O S3 não consegue invocar a Lambda. Onde mexer?\n\n> [!success]- Ver respostas\n> 1 Task execution role.\n> 2 Task role.\n> 3 Na resource-based policy da função.",
+   "color": "6"
+  }
+ ],
+ "edges": []
+}

@@ -1,0 +1,271 @@
+{
+ "nodes": [
+  {
+   "id": "g0",
+   "type": "group",
+   "x": -30,
+   "y": 1150,
+   "width": 1880,
+   "height": 260,
+   "label": "Mesma conta: o ARN citado muda o resultado. Deny explícito, SCP e RCP continuam valendo",
+   "color": "3"
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# ⚖️ D5 · Como a AWS decide\nComeça em **NEGADO**. Para virar permitido, nada pode negar e alguma política precisa conceder.\nO fluxo abaixo é o modelo **simplificado para a mesma conta**.",
+   "color": "6"
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 0,
+   "y": 240,
+   "width": 700,
+   "height": 120,
+   "text": "## ① Existe **Deny explícito** em alguma política aplicável?",
+   "color": "5"
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 960,
+   "y": 240,
+   "width": 700,
+   "height": 120,
+   "text": "## ⛔ NEGADO\nFim. Nenhum Allow desfaz.",
+   "color": "1"
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 0,
+   "y": 450,
+   "width": 700,
+   "height": 80,
+   "text": "## ② **RCP** e **SCP** aplicáveis permitem?",
+   "color": "5"
+  },
+  {
+   "id": "r2",
+   "type": "text",
+   "x": 960,
+   "y": 450,
+   "width": 700,
+   "height": 80,
+   "text": "## ⛔ NEGADO se não permitirem",
+   "color": "1"
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 0,
+   "y": 620,
+   "width": 700,
+   "height": 100,
+   "text": "## ③ Alguma política **concede**?\nNo recurso **ou** na identidade.",
+   "color": "5"
+  },
+  {
+   "id": "r3",
+   "type": "text",
+   "x": 960,
+   "y": 620,
+   "width": 700,
+   "height": 100,
+   "text": "## ⛔ NEGADO\nNegação implícita.",
+   "color": "1"
+  },
+  {
+   "id": "d4",
+   "type": "text",
+   "x": 0,
+   "y": 810,
+   "width": 700,
+   "height": 120,
+   "text": "## ④ **Boundary** e **session policy**, se existirem, permitem?",
+   "color": "5"
+  },
+  {
+   "id": "r4",
+   "type": "text",
+   "x": 960,
+   "y": 810,
+   "width": 700,
+   "height": 120,
+   "text": "## ⛔ NEGADO\n(há exceções com política no recurso: veja abaixo)",
+   "color": "1"
+  },
+  {
+   "id": "ok",
+   "type": "text",
+   "x": 0,
+   "y": 1020,
+   "width": 700,
+   "height": 80,
+   "text": "## ✅ PERMITIDO",
+   "color": "4"
+  },
+  {
+   "id": "e1",
+   "type": "text",
+   "x": 0,
+   "y": 1200,
+   "width": 580,
+   "height": 180,
+   "text": "### Política no recurso cita o **ARN do usuário IAM**\nA concessão **não** é barrada por negação **implícita** da identity-based nem do boundary.",
+   "color": "3"
+  },
+  {
+   "id": "e2",
+   "type": "text",
+   "x": 620,
+   "y": 1200,
+   "width": 580,
+   "height": 180,
+   "text": "### Cita o **ARN da role**\nNegação implícita no **boundary** ou na **session policy** **ainda limita**.",
+   "color": "2"
+  },
+  {
+   "id": "e3",
+   "type": "text",
+   "x": 1240,
+   "y": 1200,
+   "width": 580,
+   "height": 180,
+   "text": "### Cita o **ARN da sessão** (`assumed-role/...`)\nConcede direto à sessão: não é barrada por negação implícita de identidade, boundary ou session policy.",
+   "color": "3"
+  },
+  {
+   "id": "exc",
+   "type": "text",
+   "x": 0,
+   "y": 1450,
+   "width": 1820,
+   "height": 80,
+   "text": "⚠️ **Duas exceções ao \"basta um dos lados\":** a **trust policy** de uma role e a **key policy** do KMS precisam permitir o principal **explicitamente**.",
+   "color": "1"
+  },
+  {
+   "id": "same",
+   "type": "text",
+   "x": 0,
+   "y": 1600,
+   "width": 890,
+   "height": 160,
+   "text": "## 🏠 Mesma conta\nEm regra, **um** Allow basta: identidade **OU** recurso.\n`identidade ∪ recurso`",
+   "color": "4"
+  },
+  {
+   "id": "cross",
+   "type": "text",
+   "x": 930,
+   "y": 1600,
+   "width": 890,
+   "height": 160,
+   "text": "## 🔀 Entre contas\nPrecisa dos **dois**: identidade na conta que pede **E** política do recurso (ou trust policy) na conta dona.\nCada conta avalia o seu lado.",
+   "color": "1"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 1820,
+   "width": 1820,
+   "height": 280,
+   "text": "## 🎯 Desafio (responda antes de abrir)\n1. Identidade permite `s3:*`; bucket policy nega `s3:DeleteObject`. Apaga?\n2. SCP permite tudo e a identidade não tem nada. Pode?\n3. Conta A não deu permissão à role, mas o bucket da conta B a autoriza. Acessa?\n\n> [!success]- Ver respostas\n> 1 Não: deny explícito.\n> 2 Não: SCP não concede.\n> 3 Não: entre contas faltou o lado da conta A.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 2140,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes:** [Mesma conta](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html) · [Entre contas](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "t",
+   "fromSide": "bottom",
+   "toNode": "d1",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "d1",
+   "fromSide": "right",
+   "toNode": "r1",
+   "toSide": "left",
+   "label": "Sim",
+   "color": "1"
+  },
+  {
+   "id": "e2",
+   "fromNode": "d1",
+   "fromSide": "bottom",
+   "toNode": "d2",
+   "toSide": "top",
+   "label": "Não"
+  },
+  {
+   "id": "e3",
+   "fromNode": "d2",
+   "fromSide": "right",
+   "toNode": "r2",
+   "toSide": "left",
+   "label": "Não",
+   "color": "1"
+  },
+  {
+   "id": "e4",
+   "fromNode": "d2",
+   "fromSide": "bottom",
+   "toNode": "d3",
+   "toSide": "top",
+   "label": "Sim"
+  },
+  {
+   "id": "e5",
+   "fromNode": "d3",
+   "fromSide": "right",
+   "toNode": "r3",
+   "toSide": "left",
+   "label": "Não",
+   "color": "1"
+  },
+  {
+   "id": "e6",
+   "fromNode": "d3",
+   "fromSide": "bottom",
+   "toNode": "d4",
+   "toSide": "top",
+   "label": "Sim"
+  },
+  {
+   "id": "e7",
+   "fromNode": "d4",
+   "fromSide": "right",
+   "toNode": "r4",
+   "toSide": "left",
+   "label": "Não",
+   "color": "1"
+  },
+  {
+   "id": "e8",
+   "fromNode": "d4",
+   "fromSide": "bottom",
+   "toNode": "ok",
+   "toSide": "top",
+   "label": "Sim",
+   "color": "4"
+  }
+ ]
+}

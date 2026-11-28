@@ -1,0 +1,164 @@
+{
+ "nodes": [
+  {
+   "id": "g0",
+   "type": "group",
+   "x": -30,
+   "y": 150,
+   "width": 1880,
+   "height": 240,
+   "label": "CONCEDEM (a permissão nasce aqui)",
+   "color": "4"
+  },
+  {
+   "id": "g1",
+   "type": "group",
+   "x": -30,
+   "y": 430,
+   "width": 1260,
+   "height": 500,
+   "label": "SÓ LIMITAM (nunca concedem nada)",
+   "color": "1"
+  },
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 📜 D4 · Algumas políticas CONCEDEM, outras só LIMITAM\nEssa é a divisão que resolve a maior parte da confusão.",
+   "color": "6"
+  },
+  {
+   "id": "ib",
+   "type": "text",
+   "x": 0,
+   "y": 200,
+   "width": 890,
+   "height": 160,
+   "text": "## ✅ Identity-based\n**Onde:** usuário, grupo ou role.\n**Diz:** o que **essa identidade** pode fazer.\n**Concede.** Não tem `Principal`.",
+   "color": "4"
+  },
+  {
+   "id": "rb",
+   "type": "text",
+   "x": 930,
+   "y": 200,
+   "width": 890,
+   "height": 160,
+   "text": "## ✅ Resource-based\n**Onde:** no recurso (bucket, fila, tópico, Lambda, segredo, chave KMS).\n**Diz:** **quem** pode acessar este recurso.\n**Concede.** Tem `Principal`.",
+   "color": "4"
+  },
+  {
+   "id": "pb",
+   "type": "text",
+   "x": 0,
+   "y": 480,
+   "width": 580,
+   "height": 180,
+   "text": "## 🚧 Permission boundary\n**Onde:** em um usuário ou role.\n**Teto daquela identidade.**\n🎯 Delegar a um time a criação de roles sem deixar passar do teto.",
+   "color": "2"
+  },
+  {
+   "id": "sp",
+   "type": "text",
+   "x": 620,
+   "y": 480,
+   "width": 580,
+   "height": 180,
+   "text": "## 🚧 Session policy\n**Onde:** enviada ao criar a sessão.\n**Encolhe aquela sessão.**\n🎯 Emitir acesso ainda menor que o da role.",
+   "color": "2"
+  },
+  {
+   "id": "scp",
+   "type": "text",
+   "x": 0,
+   "y": 700,
+   "width": 580,
+   "height": 200,
+   "text": "## 🚧 SCP (Organizations)\n**Teto do que as identidades** das contas-membro podem fazer, **incluindo o root delas**.\n🚫 Não afeta a **conta de gerenciamento** nem **service-linked roles**.",
+   "color": "1"
+  },
+  {
+   "id": "rcp",
+   "type": "text",
+   "x": 620,
+   "y": 700,
+   "width": 580,
+   "height": 200,
+   "text": "## 🚧 RCP (Organizations)\n**Teto do que pode ser feito nos recursos** das contas-membro.\nVale para uma **lista de serviços** (S3, SQS, KMS, STS e outros).\n🚫 Não afeta recursos da conta de gerenciamento.",
+   "color": "1"
+  },
+  {
+   "id": "conta",
+   "type": "text",
+   "x": 0,
+   "y": 980,
+   "width": 1820,
+   "height": 200,
+   "text": "## 🧮 O efeito, em uma conta de padaria\n```\nIdentity permite:   s3:*\nBoundary permite:   s3:GetObject, ec2:*\nResultado:          só s3:GetObject          (interseção: ec2 não foi concedido)\n```",
+   "color": "6"
+  },
+  {
+   "id": "m1",
+   "type": "text",
+   "x": 0,
+   "y": 1240,
+   "width": 580,
+   "height": 140,
+   "text": "### AWS managed\nMantida pela AWS. Prática, costuma ser **ampla**.",
+   "color": "5"
+  },
+  {
+   "id": "m2",
+   "type": "text",
+   "x": 620,
+   "y": 1240,
+   "width": 580,
+   "height": 140,
+   "text": "### Customer managed\nSua, reutilizável e versionada. **Preferida** para menor privilégio.",
+   "color": "4"
+  },
+  {
+   "id": "m3",
+   "type": "text",
+   "x": 1240,
+   "y": 1240,
+   "width": 580,
+   "height": 140,
+   "text": "### Inline\nGrudada em **uma** identidade e apagada com ela. Para relação 1 para 1.",
+   "color": "3"
+  },
+  {
+   "id": "an",
+   "type": "text",
+   "x": 0,
+   "y": 1460,
+   "width": 890,
+   "height": 280,
+   "text": "## 🔬 Anatomia\n```json\n{ \"Effect\": \"Allow\",\n  \"Action\": \"s3:GetObject\",\n  \"Resource\": \"arn:aws:s3:::docs/*\",\n  \"Condition\": { \"Bool\":\n    { \"aws:SecureTransport\": \"true\" } } }\n```\n⚠️ `ListBucket` usa o ARN do **bucket**; `GetObject` usa o dos **objetos** (`/*`).",
+   "color": "5"
+  },
+  {
+   "id": "ab",
+   "type": "text",
+   "x": 930,
+   "y": 1460,
+   "width": 890,
+   "height": 280,
+   "text": "## 🏷️ RBAC × ABAC\n**RBAC:** uma role por função.\n**ABAC:** a regra compara **tags** de quem pede e do recurso (`aws:PrincipalTag` = `aws:ResourceTag`).\n✅ Escala com muitos times\n⚠️ Depende de controlar **quem pode alterar tags**.",
+   "color": "2"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1800,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes:** [Avaliação](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html) · [Boundaries](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) · [SCP](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) · [RCP](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html)"
+  }
+ ],
+ "edges": []
+}

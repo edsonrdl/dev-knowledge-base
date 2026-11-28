@@ -1,0 +1,176 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🎭 D3 · Anatomia da Role\nUma role responde a **duas perguntas separadas**. Se confundir as duas, nada funciona.",
+   "color": "6"
+  },
+  {
+   "id": "tp",
+   "type": "text",
+   "x": 0,
+   "y": 200,
+   "width": 890,
+   "height": 240,
+   "text": "## 🚪 Trust policy: **quem entra**\n```json\n{ \"Effect\": \"Allow\",\n  \"Principal\": { \"Service\": \"lambda.amazonaws.com\" },\n  \"Action\": \"sts:AssumeRole\" }\n```\n\"Só o serviço Lambda pode assumir esta role.\"",
+   "color": "2"
+  },
+  {
+   "id": "pp",
+   "type": "text",
+   "x": 930,
+   "y": 200,
+   "width": 890,
+   "height": 240,
+   "text": "## 🧰 Permission policy: **o que faz**\n```json\n{ \"Effect\": \"Allow\",\n  \"Action\": \"dynamodb:PutItem\",\n  \"Resource\": \"arn:aws:dynamodb:...:table/Pedidos\" }\n```\n\"Quem estiver nela grava na tabela Pedidos.\"",
+   "color": "4"
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 0,
+   "y": 540,
+   "width": 430,
+   "height": 160,
+   "text": "## ① Pede\nPrincipal chama o STS para assumir a role.",
+   "color": "5"
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 463,
+   "y": 540,
+   "width": 430,
+   "height": 160,
+   "text": "## ② Confere\nA trust policy confia nele?\nEle tem permissão para assumir (quando exigida)?",
+   "color": "2"
+  },
+  {
+   "id": "s3",
+   "type": "text",
+   "x": 926,
+   "y": 540,
+   "width": 430,
+   "height": 160,
+   "text": "## ③ Emite\nAccess key `ASIA...` + secret + **session token** + validade.",
+   "color": "4"
+  },
+  {
+   "id": "s4",
+   "type": "text",
+   "x": 1389,
+   "y": 540,
+   "width": 430,
+   "height": 160,
+   "text": "## ④ Usa\nAgora vale a permissão **da role**. A permissão original **não soma** durante a sessão.",
+   "color": "4"
+  },
+  {
+   "id": "a1",
+   "type": "text",
+   "x": 0,
+   "y": 800,
+   "width": 580,
+   "height": 160,
+   "text": "### ⏱️ AssumeRole\nDe **15 min** até o máximo da role (**1 a 12 h**). Padrão **1 h**.\n`WithWebIdentity` e `WithSAML` seguem o mesmo.",
+   "color": "5"
+  },
+  {
+   "id": "a2",
+   "type": "text",
+   "x": 620,
+   "y": 800,
+   "width": 580,
+   "height": 160,
+   "text": "### ⛓️ Role chaining\nRole assumindo outra role: sessão limitada a **1 h**.",
+   "color": "1"
+  },
+  {
+   "id": "a3",
+   "type": "text",
+   "x": 1240,
+   "y": 800,
+   "width": 580,
+   "height": 160,
+   "text": "### 🎟️ GetSessionToken / GetFederationToken\nPadrão **12 h**, até **36 h** (usuário IAM).\nRoot com GetSessionToken: **1 h**.\n`GetSessionToken` é o caminho clássico de **MFA na CLI**.",
+   "color": "5"
+  },
+  {
+   "id": "p1",
+   "type": "text",
+   "x": 0,
+   "y": 1040,
+   "width": 890,
+   "height": 180,
+   "text": "## 🖇️ Como o código recebe a credencial\nEC2: serviço de metadados (use **IMDSv2**)\nECS: credenciais do contêiner\nLambda: variáveis do ambiente de execução\n✅ O **SDK** busca e renova sozinho: nada de chave no código.",
+   "color": "4"
+  },
+  {
+   "id": "p2",
+   "type": "text",
+   "x": 930,
+   "y": 1040,
+   "width": 890,
+   "height": 180,
+   "text": "## 🔑 Ordem importa\nO SDK usa a **primeira** credencial que encontra na cadeia.\n⚠️ Uma access key esquecida em variável de ambiente **passa na frente** da role.\nConfira com `aws sts get-caller-identity`.",
+   "color": "1"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 1300,
+   "width": 890,
+   "height": 140,
+   "text": "## 🪤 Pegadinha\n\"Dei `AdministratorAccess` na trust policy\": trust policy **não concede** ações. E uma permissão perfeita não adianta se a trust policy não confia no principal.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 1300,
+   "width": 890,
+   "height": 140,
+   "text": "## 🧱 Limite\nA sessão já emitida vale até expirar. Para cortar antes, veja o caso C7 (revogar sessões).",
+   "color": "2"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1500,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes:** [Pedir credenciais temporárias](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) · [Usar roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "s1",
+   "fromSide": "right",
+   "toNode": "s2",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "s2",
+   "fromSide": "right",
+   "toNode": "s3",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "s3",
+   "fromSide": "right",
+   "toNode": "s4",
+   "toSide": "left"
+  }
+ ]
+}

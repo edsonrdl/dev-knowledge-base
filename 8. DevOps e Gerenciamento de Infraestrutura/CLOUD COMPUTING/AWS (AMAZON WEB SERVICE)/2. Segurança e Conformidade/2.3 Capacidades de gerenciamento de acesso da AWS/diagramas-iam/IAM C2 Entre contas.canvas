@@ -1,0 +1,129 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🔀 C2 · A conta A precisa acessar algo na conta B\n**Pergunta-chave:** vou **virar** alguém da conta B ou **continuar sendo eu** e o recurso me autoriza?",
+   "color": "6"
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 0,
+   "y": 200,
+   "width": 890,
+   "height": 180,
+   "text": "## 🎭 Caminho 1: assumir role na conta B\n**B:** role com **trust policy** confiando no principal de A + permissões.\n**A:** permitir `sts:AssumeRole` naquela role.\n✅ Funciona para qualquer serviço\n⚠️ Durante a sessão você deixa de usar as permissões de A",
+   "color": "4"
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 930,
+   "y": 200,
+   "width": 890,
+   "height": 180,
+   "text": "## 📦 Caminho 2: política no recurso de B\n**B:** bucket/fila/tópico policy liberando o principal de A.\n**A:** identity-based permitindo a ação naquele ARN.\n✅ Você **mantém** suas permissões (ex.: copiar de um bucket de A para um de B)\n⚠️ Só em serviços com política no recurso",
+   "color": "5"
+  },
+  {
+   "id": "a",
+   "type": "text",
+   "x": 0,
+   "y": 480,
+   "width": 430,
+   "height": 140,
+   "text": "## Conta A\nRole `app` com permissão\n✅ obrigatório",
+   "color": "5"
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "x": 463,
+   "y": 480,
+   "width": 430,
+   "height": 140,
+   "text": "## Fronteira\nOs **dois** lados dizem Allow e ninguém nega",
+   "color": "1"
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "x": 926,
+   "y": 480,
+   "width": 430,
+   "height": 140,
+   "text": "## Conta B\nTrust policy ou resource policy\n✅ obrigatório",
+   "color": "5"
+  },
+  {
+   "id": "kms",
+   "type": "text",
+   "x": 0,
+   "y": 700,
+   "width": 890,
+   "height": 140,
+   "text": "## 🔑 Objeto cifrado com KMS\nAlém do S3, precisa da **chave**: **key policy** em B **e** permissão `kms:Decrypt` em A.\nUse chave gerenciada **pelo cliente**.",
+   "color": "2"
+  },
+  {
+   "id": "org",
+   "type": "text",
+   "x": 930,
+   "y": 700,
+   "width": 890,
+   "height": 140,
+   "text": "## 🏢 Tetos continuam valendo\nSCP, RCP e boundary podem barrar mesmo com os dois lados corretos.",
+   "color": "2"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 920,
+   "width": 890,
+   "height": 140,
+   "text": "## 🪤 Pegadinha\nPrincipal `arn:aws:iam::111122223333:root` significa **a conta 111122223333**, não apenas o usuário root. Quem lá dentro poderá usar depende das políticas daquela conta.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 920,
+   "width": 890,
+   "height": 140,
+   "text": "## 🧱 Limite\nConfiar na conta inteira é cômodo, mas amplo. Prefira citar a **role específica**.",
+   "color": "2"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1120,
+   "width": 1820,
+   "height": 80,
+   "text": "📚 **Fonte:** [Avaliação entre contas](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic-cross-account.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "a",
+   "fromSide": "right",
+   "toNode": "b",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "b",
+   "fromSide": "right",
+   "toNode": "d",
+   "toSide": "left"
+  }
+ ]
+}

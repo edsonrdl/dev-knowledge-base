@@ -1,0 +1,119 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🕵️ C4 · Alguém age em meu nome: o \"confused deputy\"\n**Problema:** um intermediário com acesso a vários clientes é **enganado** para usar o acesso de um a pedido de outro.",
+   "color": "6"
+  },
+  {
+   "id": "m",
+   "type": "text",
+   "x": 0,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## 😈 Atacante\nCliente do mesmo fornecedor. Informa o **ARN da SUA role**.",
+   "color": "1"
+  },
+  {
+   "id": "v",
+   "type": "text",
+   "x": 463,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## 🧑‍💼 Fornecedor\nTem permissão para assumir roles de clientes. É o **deputado confuso**.",
+   "color": "2"
+  },
+  {
+   "id": "s",
+   "type": "text",
+   "x": 926,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## 🏦 Sua conta\nSem condição extra, aceita o fornecedor.",
+   "color": "1"
+  },
+  {
+   "id": "ext",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 890,
+   "height": 260,
+   "text": "## 🏷️ Fornecedor externo → **ExternalId**\n```json\n\"Condition\": { \"StringEquals\": {\n  \"sts:ExternalId\": \"valor-gerado-pelo-fornecedor\" } }\n```\nO **fornecedor** gera um valor **único por cliente**; o cliente não escolhe. O fornecedor passa a enviar o ID daquele cliente em cada chamada.",
+   "color": "4"
+  },
+  {
+   "id": "src",
+   "type": "text",
+   "x": 930,
+   "y": 440,
+   "width": 890,
+   "height": 260,
+   "text": "## ⚙️ Serviço AWS → **condições de origem**\n```json\n\"Condition\": {\n  \"StringEquals\": { \"aws:SourceAccount\": \"111122223333\" },\n  \"ArnLike\": { \"aws:SourceArn\": \"arn:aws:s3:::meu-bucket\" } }\n```\nNa política do recurso que libera o *service principal*. Há também `aws:SourceOrgID` e `aws:SourceOrgPaths`.",
+   "color": "4"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 780,
+   "width": 890,
+   "height": 140,
+   "text": "## 🪤 Pegadinha\nExternalId **não é senha** nem substitui menor privilégio. É o que amarra o pedido ao cliente certo.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 780,
+   "width": 890,
+   "height": 140,
+   "text": "## 🧱 Limite\nPara a sua própria automação entre contas suas, o ExternalId normalmente não é o que resolve: restrinja o principal confiado.",
+   "color": "2"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 980,
+   "width": 1820,
+   "height": 180,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nUma ferramenta SaaS de custos pede uma role na sua conta. Que três cuidados tomar?\n\n> [!success]- Ver respostas\n> Trust policy só com o principal do fornecedor, condição de ExternalId e permissões somente do necessário (leitura, se for o caso).",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1200,
+   "width": 1820,
+   "height": 80,
+   "text": "📚 **Fontes:** [Confused deputy](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "m",
+   "fromSide": "right",
+   "toNode": "v",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "v",
+   "fromSide": "right",
+   "toNode": "s",
+   "toSide": "left"
+  }
+ ]
+}

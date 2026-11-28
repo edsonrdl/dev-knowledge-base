@@ -1,0 +1,175 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 📖 D1 · O que é cada coisa\nCada cartão responde: **o que é**, **quando usar** ✅ e **quando não** 🚫.",
+   "color": "6"
+  },
+  {
+   "id": "root",
+   "type": "text",
+   "x": 0,
+   "y": 200,
+   "width": 580,
+   "height": 200,
+   "text": "## 👑 Usuário root\nO dono da conta (e-mail do cadastro).\n✅ Só nas poucas tarefas que exigem root\n🚫 Dia a dia · 🚫 criar access key\n🛡️ MFA sempre",
+   "color": "1"
+  },
+  {
+   "id": "user",
+   "type": "text",
+   "x": 620,
+   "y": 200,
+   "width": 580,
+   "height": 200,
+   "text": "## 👤 IAM User\nIdentidade **permanente** dentro de **uma** conta, com credencial **de longa duração**.\n✅ Exceção: sistema que não suporta role nem federação\n🚫 App na AWS · 🚫 pipeline com OIDC · 🚫 equipe em várias contas",
+   "color": "3"
+  },
+  {
+   "id": "group",
+   "type": "text",
+   "x": 1240,
+   "y": 200,
+   "width": 580,
+   "height": 200,
+   "text": "## 👥 IAM Group\n**Pasta de usuários** para anexar políticas de uma vez.\n✅ Organizar IAM Users\n🚫 Não é identidade: não assume role e não pode ser `Principal`\n🚫 Não há grupo dentro de grupo",
+   "color": "3"
+  },
+  {
+   "id": "role",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 580,
+   "height": 200,
+   "text": "## 🎭 IAM Role\nIdentidade **sem senha nem access key fixa**. Alguém a **assume** e recebe credencial **temporária**.\n✅ Serviço AWS, outra conta, federação, acesso elevado temporário\n🧠 É a resposta padrão para **código**",
+   "color": "4"
+  },
+  {
+   "id": "sts",
+   "type": "text",
+   "x": 620,
+   "y": 440,
+   "width": 580,
+   "height": 200,
+   "text": "## ⏳ STS\nO serviço que **emite** as credenciais temporárias.\nEntrega access key (`ASIA...`) + secret + **session token** + validade.\n🧠 Role = o crachá · STS = a máquina que imprime",
+   "color": "4"
+  },
+  {
+   "id": "ip",
+   "type": "text",
+   "x": 1240,
+   "y": 440,
+   "width": 580,
+   "height": 200,
+   "text": "## 🖥️ Instance Profile\nO **encaixe** que leva uma role até uma **EC2**.\n✅ App em EC2 acessando a AWS\n🧠 Não é outra permissão: é o recipiente da role",
+   "color": "4"
+  },
+  {
+   "id": "pol",
+   "type": "text",
+   "x": 0,
+   "y": 680,
+   "width": 580,
+   "height": 180,
+   "text": "## 📜 Policy\nDocumento JSON: **Effect + Action + Resource + Condition**.\nSozinha não é ninguém: precisa estar **ligada** a uma identidade, recurso, conta ou sessão.",
+   "color": "2"
+  },
+  {
+   "id": "trust",
+   "type": "text",
+   "x": 620,
+   "y": 680,
+   "width": 580,
+   "height": 180,
+   "text": "## 🤝 Trust policy\nA política **da role** que diz **quem pode assumi-la**.\n🚫 Não diz o que a role faz depois: isso é a **permission policy**.",
+   "color": "2"
+  },
+  {
+   "id": "slr",
+   "type": "text",
+   "x": 1240,
+   "y": 680,
+   "width": 580,
+   "height": 180,
+   "text": "## 🧩 Service-linked role\nRole **ligada a um serviço AWS**, com permissões definidas por ele.\n✅ Quando o serviço pede\n🧠 SCP e RCP **não** a restringem",
+   "color": "5"
+  },
+  {
+   "id": "idc",
+   "type": "text",
+   "x": 0,
+   "y": 900,
+   "width": 580,
+   "height": 180,
+   "text": "## 🏢 IAM Identity Center\n(antigo AWS SSO) Login **único** para **pessoas da empresa** em várias contas e aplicações.\n✅ Funcionários e times",
+   "color": "5"
+  },
+  {
+   "id": "ps",
+   "type": "text",
+   "x": 620,
+   "y": 900,
+   "width": 580,
+   "height": 180,
+   "text": "## 🎟️ Permission set\n**Molde** de permissões do Identity Center. Ao atribuir a uma conta, vira uma **role** `AWSReservedSSO_...`\n🧠 Atribuição = grupo + permission set + conta",
+   "color": "5"
+  },
+  {
+   "id": "idp",
+   "type": "text",
+   "x": 1240,
+   "y": 900,
+   "width": 580,
+   "height": 180,
+   "text": "## 🪪 IdP e federação\n**IdP:** quem confirma a identidade (Entra ID, Okta, Google, GitHub OIDC).\n**Federação:** a AWS confia nele e entrega credencial temporária, sem criar IAM User.",
+   "color": "5"
+  },
+  {
+   "id": "cup",
+   "type": "text",
+   "x": 0,
+   "y": 1120,
+   "width": 580,
+   "height": 180,
+   "text": "## 🙋 Cognito User Pool\nCadastro e login dos **clientes do seu app**. Entrega **tokens (JWT)**.\n✅ \"Entrar\" no seu produto\n🚫 Não é acesso de funcionário ao console AWS",
+   "color": "6"
+  },
+  {
+   "id": "cip",
+   "type": "text",
+   "x": 620,
+   "y": 1120,
+   "width": 580,
+   "height": 180,
+   "text": "## 🎫 Cognito Identity Pool\nTroca um login (ou visitante) por **credenciais AWS temporárias**.\n✅ App que envia arquivo direto ao S3\n🧠 User Pool = **quem é** · Identity Pool = **acesso AWS**",
+   "color": "6"
+  },
+  {
+   "id": "ra",
+   "type": "text",
+   "x": 1240,
+   "y": 1120,
+   "width": 580,
+   "height": 180,
+   "text": "## 📡 IAM Roles Anywhere\nCredencial temporária para servidor ou contêiner **fora da AWS**, usando **certificado X.509**.\n✅ On-premises sem access key",
+   "color": "6"
+  },
+  {
+   "id": "conf",
+   "type": "text",
+   "x": 0,
+   "y": 1360,
+   "width": 1820,
+   "height": 200,
+   "text": "## 🔁 Os pares que mais confundem\n- **Group × Role:** grupo organiza usuários · role é assumida e gera credencial\n- **Trust × Permission policy:** quem entra · o que faz lá dentro\n- **Identity Center × IAM:** pessoas em muitas contas · o motor de identidades e permissões de cada conta\n- **Identity Center × Cognito:** funcionários · clientes do app\n- **Permission set × Permission boundary:** molde que **concede** · teto que só **limita**",
+   "color": "1"
+  }
+ ],
+ "edges": []
+}

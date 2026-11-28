@@ -1,0 +1,107 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🤖 C3 · Pipeline fora da AWS fazendo deploy\n**Cenário:** GitHub Actions publica na sua conta. **Meta:** zero access key guardada no GitHub.",
+   "color": "6"
+  },
+  {
+   "id": "j",
+   "type": "text",
+   "x": 0,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## ① Job inicia\nO GitHub emite um **token OIDC** com dados do repositório e da branch.",
+   "color": "5"
+  },
+  {
+   "id": "s",
+   "type": "text",
+   "x": 463,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## ② Pede à AWS\n`AssumeRoleWithWebIdentity`",
+   "color": "2"
+  },
+  {
+   "id": "conf",
+   "type": "text",
+   "x": 926,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## ③ AWS confere\nProvedor OIDC cadastrado + **condições da trust policy**",
+   "color": "1"
+  },
+  {
+   "id": "c",
+   "type": "text",
+   "x": 1389,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## ④ Credencial temporária\nPermissões só do deploy",
+   "color": "4"
+  },
+  {
+   "id": "tp",
+   "type": "text",
+   "x": 0,
+   "y": 430,
+   "width": 1820,
+   "height": 300,
+   "text": "## 🚪 Trust policy (o ponto crítico)\n```json\n{ \"Effect\": \"Allow\",\n  \"Principal\": { \"Federated\": \"arn:aws:iam::<conta>:oidc-provider/token.actions.githubusercontent.com\" },\n  \"Action\": \"sts:AssumeRoleWithWebIdentity\",\n  \"Condition\": { \"StringEquals\": {\n    \"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\",\n    \"token.actions.githubusercontent.com:sub\": \"repo:ORG/REPO:ref:refs/heads/main\" } } }\n```\nO formato do `sub` muda conforme o job usa branch, tag ou *environment*: confira na documentação do GitHub.",
+   "color": "2"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 810,
+   "width": 890,
+   "height": 140,
+   "text": "## 🪤 Pegadinha\nSem condição no `sub` (ou com curinga amplo), **outros repositórios** podem conseguir assumir a role.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 810,
+   "width": 890,
+   "height": 140,
+   "text": "## 🧱 Limite\nOIDC resolve a **credencial**, não o menor privilégio: a permission policy ainda precisa ser enxuta. `iam:PassRole` do deploy também deve ser restrito (C5).",
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "j",
+   "fromSide": "right",
+   "toNode": "s",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "s",
+   "fromSide": "right",
+   "toNode": "conf",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "conf",
+   "fromSide": "right",
+   "toNode": "c",
+   "toSide": "left"
+  }
+ ]
+}

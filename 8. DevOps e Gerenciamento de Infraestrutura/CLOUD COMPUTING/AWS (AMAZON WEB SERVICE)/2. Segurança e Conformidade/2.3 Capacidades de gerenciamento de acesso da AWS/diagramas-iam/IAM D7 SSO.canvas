@@ -1,0 +1,186 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🏢 D7 · IAM Identity Center: um login, várias contas\nPara **pessoas da empresa**. Ele não substitui o IAM: **cria e usa roles** do IAM em cada conta.",
+   "color": "6"
+  },
+  {
+   "id": "i",
+   "type": "text",
+   "x": 0,
+   "y": 210,
+   "width": 430,
+   "height": 180,
+   "text": "## 🪪 Fonte de identidade\nDiretório próprio **ou** IdP externo (Entra ID, Okta...).\n**SAML** = login · **SCIM** = sincronizar usuários e grupos",
+   "color": "5"
+  },
+  {
+   "id": "g",
+   "type": "text",
+   "x": 463,
+   "y": 210,
+   "width": 430,
+   "height": 180,
+   "text": "## 👥 Grupo\nEx.: `SRE`",
+   "color": "5"
+  },
+  {
+   "id": "p",
+   "type": "text",
+   "x": 926,
+   "y": 210,
+   "width": 430,
+   "height": 180,
+   "text": "## 🎟️ Permission set\nEx.: `ReadOnly-Prod`\n+ 🏦 **conta**\n= **atribuição**",
+   "color": "2"
+  },
+  {
+   "id": "r",
+   "type": "text",
+   "x": 1389,
+   "y": 210,
+   "width": 430,
+   "height": 180,
+   "text": "## 🎭 Role na conta\n`AWSReservedSSO_...`\nCredencial **temporária**",
+   "color": "4"
+  },
+  {
+   "id": "t1",
+   "type": "text",
+   "x": 0,
+   "y": 480,
+   "width": 580,
+   "height": 100,
+   "text": "### ⏱️ Sessão do portal\nLogin interativo configurável em até **90 dias**.",
+   "color": "5"
+  },
+  {
+   "id": "t2",
+   "type": "text",
+   "x": 620,
+   "y": 480,
+   "width": 580,
+   "height": 100,
+   "text": "### ⏱️ Sessão de aplicação\n**1 h**, renovada enquanto o login for válido.",
+   "color": "5"
+  },
+  {
+   "id": "t3",
+   "type": "text",
+   "x": 1240,
+   "y": 480,
+   "width": 580,
+   "height": 100,
+   "text": "### ⏱️ Sessão na conta AWS\nRole do permission set: até **12 h**.",
+   "color": "5"
+  },
+  {
+   "id": "off",
+   "type": "text",
+   "x": 0,
+   "y": 670,
+   "width": 890,
+   "height": 160,
+   "text": "## 🚪 Desativei o usuário\n✅ Perde o acesso e **não abre novas sessões**\n⏳ Sessões de aplicações terminam em até **30 min**\n⚠️ Sessões **já abertas em contas AWS** podem continuar por **até 12 h**",
+   "color": "1"
+  },
+  {
+   "id": "rem",
+   "type": "text",
+   "x": 930,
+   "y": 670,
+   "width": 890,
+   "height": 160,
+   "text": "## ✂️ Removi a atribuição\n✅ Novas sessões são bloqueadas na hora\n⚠️ A sessão de role já aberta **continua até expirar**",
+   "color": "1"
+  },
+  {
+   "id": "urg",
+   "type": "text",
+   "x": 0,
+   "y": 870,
+   "width": 1820,
+   "height": 80,
+   "text": "🚨 **Incidente:** além de desativar, **revogue as sessões** (para roles de permission set, pelo Identity Center). Veja o caso C7.",
+   "color": "2"
+  },
+  {
+   "id": "x1",
+   "type": "text",
+   "x": 0,
+   "y": 1040,
+   "width": 580,
+   "height": 140,
+   "text": "### Identity Center\nQuem: **funcionários**\nPara: contas AWS e aplicações corporativas",
+   "color": "4"
+  },
+  {
+   "id": "x2",
+   "type": "text",
+   "x": 620,
+   "y": 1040,
+   "width": 580,
+   "height": 140,
+   "text": "### IAM federation direta\nVocê configura o provedor SAML/OIDC **na conta** e as roles.\nComum para **workloads** (CI/CD)",
+   "color": "3"
+  },
+  {
+   "id": "x3",
+   "type": "text",
+   "x": 1240,
+   "y": 1040,
+   "width": 580,
+   "height": 140,
+   "text": "### Cognito\nQuem: **clientes do seu app**",
+   "color": "6"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 1240,
+   "width": 1820,
+   "height": 180,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nUm dev foi desligado às 10h, com uma sessão de 8 h aberta em produção desde 9h. Desativar basta?\n\n> [!success]- Ver respostas\n> Não necessariamente: a sessão de role já emitida pode seguir até expirar. Revogue as sessões ativas.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1460,
+   "width": 1820,
+   "height": 80,
+   "text": "📚 **Fontes:** [Sessões no Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "i",
+   "fromSide": "right",
+   "toNode": "g",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "g",
+   "fromSide": "right",
+   "toNode": "p",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "p",
+   "fromSide": "right",
+   "toNode": "r",
+   "toSide": "left"
+  }
+ ]
+}

@@ -1,0 +1,431 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🪤 D8 · Pegadinhas e limites\n**Todas as frases à esquerda são falsas ou incompletas.** Explique antes de olhar à direita.",
+   "color": "6"
+  },
+  {
+   "id": "m0",
+   "type": "text",
+   "x": 0,
+   "y": 220,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Grupo pode assumir uma role e ser Principal em uma bucket policy.",
+   "color": "1"
+  },
+  {
+   "id": "v0",
+   "type": "text",
+   "x": 780,
+   "y": 220,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Não. Grupo só organiza usuários.",
+   "color": "4"
+  },
+  {
+   "id": "m1",
+   "type": "text",
+   "x": 0,
+   "y": 330,
+   "width": 700,
+   "height": 80,
+   "text": "❌ A trust policy define o que a role pode fazer.",
+   "color": "1"
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 780,
+   "y": 330,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Define **quem pode assumir**. Ações ficam na permission policy.",
+   "color": "4"
+  },
+  {
+   "id": "m2",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Assumi uma role, então somo minhas permissões com as dela.",
+   "color": "1"
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 780,
+   "y": 440,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Durante a sessão valem as permissões **da role**.",
+   "color": "4"
+  },
+  {
+   "id": "m3",
+   "type": "text",
+   "x": 0,
+   "y": 550,
+   "width": 700,
+   "height": 80,
+   "text": "❌ SCP com Allow já dá acesso.",
+   "color": "1"
+  },
+  {
+   "id": "v3",
+   "type": "text",
+   "x": 780,
+   "y": 550,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ SCP **nunca concede**; só limita.",
+   "color": "4"
+  },
+  {
+   "id": "m4",
+   "type": "text",
+   "x": 0,
+   "y": 660,
+   "width": 700,
+   "height": 80,
+   "text": "❌ SCP protege também a conta de gerenciamento.",
+   "color": "1"
+  },
+  {
+   "id": "v4",
+   "type": "text",
+   "x": 780,
+   "y": 660,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Não afeta usuários e roles da **conta de gerenciamento**, nem service-linked roles.",
+   "color": "4"
+  },
+  {
+   "id": "m5",
+   "type": "text",
+   "x": 0,
+   "y": 770,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Permission boundary concede o que está nela.",
+   "color": "1"
+  },
+  {
+   "id": "v5",
+   "type": "text",
+   "x": 780,
+   "y": 770,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ É só **teto**.",
+   "color": "4"
+  },
+  {
+   "id": "m6",
+   "type": "text",
+   "x": 0,
+   "y": 880,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Entre contas, basta a bucket policy do destino.",
+   "color": "1"
+  },
+  {
+   "id": "v6",
+   "type": "text",
+   "x": 780,
+   "y": 880,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Precisa dos **dois lados**.",
+   "color": "4"
+  },
+  {
+   "id": "m7",
+   "type": "text",
+   "x": 0,
+   "y": 990,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Na mesma conta, sempre preciso dos dois lados.",
+   "color": "1"
+  },
+  {
+   "id": "v7",
+   "type": "text",
+   "x": 780,
+   "y": 990,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Em regra **um** concede. Exceções: trust policy e key policy do KMS precisam permitir.",
+   "color": "4"
+  },
+  {
+   "id": "m8",
+   "type": "text",
+   "x": 0,
+   "y": 1100,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Negar sem MFA com BoolIfExists não afeta scripts.",
+   "color": "1"
+  },
+  {
+   "id": "v8",
+   "type": "text",
+   "x": 780,
+   "y": 1100,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Afeta quem usa **access key**, porque a chave está ausente.",
+   "color": "4"
+  },
+  {
+   "id": "m9",
+   "type": "text",
+   "x": 0,
+   "y": 1210,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Desativar no Identity Center derruba tudo na hora.",
+   "color": "1"
+  },
+  {
+   "id": "v9",
+   "type": "text",
+   "x": 780,
+   "y": 1210,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Sessões de conta já abertas podem durar **até 12 h**.",
+   "color": "4"
+  },
+  {
+   "id": "m10",
+   "type": "text",
+   "x": 0,
+   "y": 1320,
+   "width": 700,
+   "height": 80,
+   "text": "❌ PassRole aparece no CloudTrail.",
+   "color": "1"
+  },
+  {
+   "id": "v10",
+   "type": "text",
+   "x": 780,
+   "y": 1320,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ É **permissão**, não chamada de API. Procure a ação que criou o recurso (ex.: `CreateFunction`).",
+   "color": "4"
+  },
+  {
+   "id": "m11",
+   "type": "text",
+   "x": 0,
+   "y": 1430,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Toda sessão assumida pode durar 12 h.",
+   "color": "1"
+  },
+  {
+   "id": "v11",
+   "type": "text",
+   "x": 780,
+   "y": 1430,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Depende do máximo da role; **role chaining** fica em **1 h**.",
+   "color": "4"
+  },
+  {
+   "id": "m12",
+   "type": "text",
+   "x": 0,
+   "y": 1540,
+   "width": 700,
+   "height": 80,
+   "text": "❌ A task execution role é a que meu código usa no ECS.",
+   "color": "1"
+  },
+  {
+   "id": "v12",
+   "type": "text",
+   "x": 780,
+   "y": 1540,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ O código usa a **task role**. A execution role serve ao ECS (imagem, logs, segredos).",
+   "color": "4"
+  },
+  {
+   "id": "m13",
+   "type": "text",
+   "x": 0,
+   "y": 1650,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Cognito serve para dar console AWS aos funcionários.",
+   "color": "1"
+  },
+  {
+   "id": "v13",
+   "type": "text",
+   "x": 780,
+   "y": 1650,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ Cognito é para **usuários de aplicações**; funcionários → Identity Center.",
+   "color": "4"
+  },
+  {
+   "id": "m14",
+   "type": "text",
+   "x": 0,
+   "y": 1760,
+   "width": 700,
+   "height": 80,
+   "text": "❌ Posso ativar MFA por SMS no IAM.",
+   "color": "1"
+  },
+  {
+   "id": "v14",
+   "type": "text",
+   "x": 780,
+   "y": 1760,
+   "width": 1040,
+   "height": 80,
+   "text": "✅ A AWS encerrou esse suporte.",
+   "color": "4"
+  },
+  {
+   "id": "pal",
+   "type": "text",
+   "x": 0,
+   "y": 1930,
+   "width": 1820,
+   "height": 140,
+   "text": "## 🗝️ Palavra-gatilho → resposta provável\n\"sem credenciais no código\" → **role** · \"temporário\" → **STS** · \"funcionários, várias contas\" → **Identity Center** · \"usuários do app\" → **Cognito** · \"teto para a organização\" → **SCP** · \"delegar criação de role com limite\" → **boundary** · \"fornecedor externo\" → **ExternalId** · \"mesmo recurso para times, por tag\" → **ABAC** · \"quem fez a ação\" → **CloudTrail**",
+   "color": "2"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "m0",
+   "fromSide": "right",
+   "toNode": "v0",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "m1",
+   "fromSide": "right",
+   "toNode": "v1",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "m2",
+   "fromSide": "right",
+   "toNode": "v2",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "m3",
+   "fromSide": "right",
+   "toNode": "v3",
+   "toSide": "left"
+  },
+  {
+   "id": "e4",
+   "fromNode": "m4",
+   "fromSide": "right",
+   "toNode": "v4",
+   "toSide": "left"
+  },
+  {
+   "id": "e5",
+   "fromNode": "m5",
+   "fromSide": "right",
+   "toNode": "v5",
+   "toSide": "left"
+  },
+  {
+   "id": "e6",
+   "fromNode": "m6",
+   "fromSide": "right",
+   "toNode": "v6",
+   "toSide": "left"
+  },
+  {
+   "id": "e7",
+   "fromNode": "m7",
+   "fromSide": "right",
+   "toNode": "v7",
+   "toSide": "left"
+  },
+  {
+   "id": "e8",
+   "fromNode": "m8",
+   "fromSide": "right",
+   "toNode": "v8",
+   "toSide": "left"
+  },
+  {
+   "id": "e9",
+   "fromNode": "m9",
+   "fromSide": "right",
+   "toNode": "v9",
+   "toSide": "left"
+  },
+  {
+   "id": "e10",
+   "fromNode": "m10",
+   "fromSide": "right",
+   "toNode": "v10",
+   "toSide": "left"
+  },
+  {
+   "id": "e11",
+   "fromNode": "m11",
+   "fromSide": "right",
+   "toNode": "v11",
+   "toSide": "left"
+  },
+  {
+   "id": "e12",
+   "fromNode": "m12",
+   "fromSide": "right",
+   "toNode": "v12",
+   "toSide": "left"
+  },
+  {
+   "id": "e13",
+   "fromNode": "m13",
+   "fromSide": "right",
+   "toNode": "v13",
+   "toSide": "left"
+  },
+  {
+   "id": "e14",
+   "fromNode": "m14",
+   "fromSide": "right",
+   "toNode": "v14",
+   "toSide": "left"
+  }
+ ]
+}

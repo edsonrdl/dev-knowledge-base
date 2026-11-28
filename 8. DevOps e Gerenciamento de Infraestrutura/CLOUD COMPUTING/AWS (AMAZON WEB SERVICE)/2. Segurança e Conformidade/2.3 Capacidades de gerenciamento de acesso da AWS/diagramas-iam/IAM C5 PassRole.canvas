@@ -1,0 +1,119 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🎁 C5 · `iam:PassRole`: quem pode entregar uma role a um serviço?\n**Assumir** é vestir a role. **Passar** é entregá-la a um serviço, que a vestirá depois.",
+   "color": "6"
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "x": 0,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## 👩‍💻 Dev\n`lambda:CreateFunction`\n+ `iam:PassRole`",
+   "color": "5"
+  },
+  {
+   "id": "l",
+   "type": "text",
+   "x": 463,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## λ Lambda criada\ncom a role escolhida",
+   "color": "2"
+  },
+  {
+   "id": "a",
+   "type": "text",
+   "x": 926,
+   "y": 210,
+   "width": 430,
+   "height": 140,
+   "text": "## 👑 Se a role for admin\no código do dev roda como **admin**",
+   "color": "1"
+  },
+  {
+   "id": "bad",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 890,
+   "height": 260,
+   "text": "## 🚫 Escalada de privilégio\n```json\n{ \"Effect\": \"Allow\",\n  \"Action\": \"iam:PassRole\",\n  \"Resource\": \"*\" }\n```\nCom criar função ou instância, o dev alcança qualquer role **que o serviço possa assumir**.",
+   "color": "1"
+  },
+  {
+   "id": "ok",
+   "type": "text",
+   "x": 930,
+   "y": 440,
+   "width": 890,
+   "height": 260,
+   "text": "## ✅ Restrito\n```json\n{ \"Effect\": \"Allow\",\n  \"Action\": \"iam:PassRole\",\n  \"Resource\": \"arn:aws:iam::<conta>:role/app-pedidos\",\n  \"Condition\": { \"StringEquals\": {\n    \"iam:PassedToService\": \"lambda.amazonaws.com\" } } }\n```",
+   "color": "4"
+  },
+  {
+   "id": "peg",
+   "type": "text",
+   "x": 0,
+   "y": 780,
+   "width": 890,
+   "height": 140,
+   "text": "## 🪤 Pegadinha\nPassRole **não é uma chamada de API** e não gera log próprio. Para auditar, veja o evento que criou ou alterou o recurso.",
+   "color": "1"
+  },
+  {
+   "id": "lim",
+   "type": "text",
+   "x": 930,
+   "y": 780,
+   "width": 890,
+   "height": 140,
+   "text": "## 🧱 Limite\nSó dá para passar role **da mesma conta**.",
+   "color": "2"
+  },
+  {
+   "id": "des",
+   "type": "text",
+   "x": 0,
+   "y": 980,
+   "width": 1820,
+   "height": 180,
+   "text": "## 🎯 Desafio (responda antes de abrir)\nErro ao criar função: \"not authorized to perform iam:PassRole\". Qual a correção de menor privilégio?\n\n> [!success]- Ver respostas\n> Permitir iam:PassRole apenas para a execution role daquela função, com iam:PassedToService = lambda.amazonaws.com.",
+   "color": "6"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1200,
+   "width": 1820,
+   "height": 80,
+   "text": "📚 **Fontes:** [PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "d",
+   "fromSide": "right",
+   "toNode": "l",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "l",
+   "fromSide": "right",
+   "toNode": "a",
+   "toSide": "left"
+  }
+ ]
+}

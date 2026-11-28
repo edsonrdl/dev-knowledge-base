@@ -1,0 +1,242 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1660,
+   "height": 120,
+   "text": "# 🔍 C6 · Deu Access Denied. Onde procurar?\nSiga na ordem. Mude **uma coisa por vez**.",
+   "color": "6"
+  },
+  {
+   "id": "e0",
+   "type": "text",
+   "x": 0,
+   "y": 220,
+   "width": 700,
+   "height": 100,
+   "text": "## ① Quem sou eu de verdade?\n`aws sts get-caller-identity`",
+   "color": "5"
+  },
+  {
+   "id": "d0",
+   "type": "text",
+   "x": 760,
+   "y": 220,
+   "width": 900,
+   "height": 100,
+   "text": "Conta ou role diferente da esperada? Variável ou perfil esquecido.",
+   "color": "3"
+  },
+  {
+   "id": "e1",
+   "type": "text",
+   "x": 0,
+   "y": 390,
+   "width": 700,
+   "height": 100,
+   "text": "## ② Qual ação e recurso exatos?\nLeia a mensagem e o evento no **CloudTrail**",
+   "color": "5"
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 760,
+   "y": 390,
+   "width": 900,
+   "height": 100,
+   "text": "Uma operação pode exigir várias ações. Confira ARN, Região e `/*`.",
+   "color": "3"
+  },
+  {
+   "id": "e2",
+   "type": "text",
+   "x": 0,
+   "y": 560,
+   "width": 700,
+   "height": 100,
+   "text": "## ③ Há **Deny explícito**?",
+   "color": "5"
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 760,
+   "y": 560,
+   "width": 900,
+   "height": 100,
+   "text": "Procure em identidade, recurso, boundary, sessão, SCP e RCP. A mensagem de erro às vezes diz o tipo de política.",
+   "color": "3"
+  },
+  {
+   "id": "e3",
+   "type": "text",
+   "x": 0,
+   "y": 730,
+   "width": 700,
+   "height": 80,
+   "text": "## ④ Algo **concede** a ação?",
+   "color": "5"
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 760,
+   "y": 730,
+   "width": 900,
+   "height": 80,
+   "text": "Identity-based ou resource-based, no ARN certo.",
+   "color": "3"
+  },
+  {
+   "id": "e4",
+   "type": "text",
+   "x": 0,
+   "y": 880,
+   "width": 700,
+   "height": 80,
+   "text": "## ⑤ É **entre contas**?",
+   "color": "5"
+  },
+  {
+   "id": "d4",
+   "type": "text",
+   "x": 760,
+   "y": 880,
+   "width": 900,
+   "height": 80,
+   "text": "Os dois lados permitem? Se for role, a trust policy confia?",
+   "color": "3"
+  },
+  {
+   "id": "e5",
+   "type": "text",
+   "x": 0,
+   "y": 1030,
+   "width": 700,
+   "height": 80,
+   "text": "## ⑥ Algum **teto** não permite?",
+   "color": "5"
+  },
+  {
+   "id": "d5",
+   "type": "text",
+   "x": 760,
+   "y": 1030,
+   "width": 900,
+   "height": 80,
+   "text": "SCP, RCP, boundary, session policy.",
+   "color": "3"
+  },
+  {
+   "id": "e6",
+   "type": "text",
+   "x": 0,
+   "y": 1180,
+   "width": 700,
+   "height": 80,
+   "text": "## ⑦ A **condição** bate?",
+   "color": "5"
+  },
+  {
+   "id": "d6",
+   "type": "text",
+   "x": 760,
+   "y": 1180,
+   "width": 900,
+   "height": 80,
+   "text": "MFA, IP, VPC endpoint, Região, tags, TLS.",
+   "color": "3"
+  },
+  {
+   "id": "e7",
+   "type": "text",
+   "x": 0,
+   "y": 1330,
+   "width": 700,
+   "height": 80,
+   "text": "## ⑧ Tem **KMS** no caminho?",
+   "color": "5"
+  },
+  {
+   "id": "d7",
+   "type": "text",
+   "x": 760,
+   "y": 1330,
+   "width": 900,
+   "height": 80,
+   "text": "Key policy e `kms:Decrypt` ou `kms:GenerateDataKey`.",
+   "color": "3"
+  },
+  {
+   "id": "tools",
+   "type": "text",
+   "x": 0,
+   "y": 1500,
+   "width": 1660,
+   "height": 160,
+   "text": "## 🧰 Ferramentas\n**Policy simulator** (testa permissões) · **IAM Access Analyzer** (acesso externo, validação de políticas, acesso não usado) · **Last accessed** (o que não é usado) · **Credential report** (usuários e credenciais) · **CloudTrail** (quem tentou o quê)\n🚫 Não resolva colando `AdministratorAccess`.",
+   "color": "4"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "t",
+   "fromSide": "bottom",
+   "toNode": "e0",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "e0",
+   "fromSide": "bottom",
+   "toNode": "e1",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "e1",
+   "fromSide": "bottom",
+   "toNode": "e2",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "e2",
+   "fromSide": "bottom",
+   "toNode": "e3",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "e3",
+   "fromSide": "bottom",
+   "toNode": "e4",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "e4",
+   "fromSide": "bottom",
+   "toNode": "e5",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "fromNode": "e5",
+   "fromSide": "bottom",
+   "toNode": "e6",
+   "toSide": "top"
+  },
+  {
+   "id": "e7",
+   "fromNode": "e6",
+   "fromSide": "bottom",
+   "toNode": "e7",
+   "toSide": "top"
+  }
+ ]
+}
