@@ -1,4 +1,3 @@
-# 📚 Guia de Estudos: AWS — Amazon Web Services
 #tag #devops #cloud #aws #infraestrutura
 
 > [!info] Visão Geral

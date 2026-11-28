@@ -1,176 +1,24 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 140,
-   "text": "# 🌫️ C7 · Falha parcial (*gray failure*)\n**Cenário:** a AZ-a não caiu. Está lenta e com erros em parte das requisições, mas o *health check* responde 200.\n**Pergunta-armadilha:** o que o *health check* não enxerga?",
-   "color": "6"
-  },
-  {
-   "id": "hc",
-   "type": "text",
-   "x": 0,
-   "y": 240,
-   "width": 890,
-   "height": 140,
-   "text": "## 🟢 O que o health check vê\n`GET /health` → **200 OK**\n\"Alvo saudável.\" O tráfego continua.",
-   "color": "4"
-  },
-  {
-   "id": "us",
-   "type": "text",
-   "x": 930,
-   "y": 240,
-   "width": 890,
-   "height": 140,
-   "text": "## 🔴 O que o usuário vê\nCheckout lento, erros intermitentes, **p99** alto\nSó em quem cai na AZ-a.",
-   "color": "1"
-  },
-  {
-   "id": "def",
-   "type": "text",
-   "x": 0,
-   "y": 420,
-   "width": 1820,
-   "height": 80,
-   "text": "🧠 Em termos práticos: o sistema que **observa** e o usuário que **sofre** enxergam coisas diferentes.",
-   "color": "2"
-  },
-  {
-   "id": "p1",
-   "type": "text",
-   "x": 0,
-   "y": 600,
-   "width": 430,
-   "height": 160,
-   "text": "## 🔭 Enxergar\nErros e latência **por AZ** (use o **AZ ID**), percentis, métrica da experiência real e testes sintéticos.",
-   "color": "5"
-  },
-  {
-   "id": "p2",
-   "type": "text",
-   "x": 463,
-   "y": 600,
-   "width": 430,
-   "height": 160,
-   "text": "## 🔬 Confirmar\nO problema se concentra em **uma** AZ? Comparar com as outras. Se está em todas, suspeite de deploy ou dependência.",
-   "color": "5"
-  },
-  {
-   "id": "p3",
-   "type": "text",
-   "x": 926,
-   "y": 600,
-   "width": 430,
-   "height": 160,
-   "text": "## 🚧 Evacuar\n**Zonal shift** (ARC): tira o tráfego da AZ em recursos suportados.",
-   "color": "2"
-  },
-  {
-   "id": "p4",
-   "type": "text",
-   "x": 1389,
-   "y": 600,
-   "width": 430,
-   "height": 160,
-   "text": "## ♻️ Voltar\nSó depois de a AZ provar que está bem. Voltar aos poucos, se possível.",
-   "color": "4"
-  },
-  {
-   "id": "z1",
-   "type": "text",
-   "x": 0,
-   "y": 860,
-   "width": 580,
-   "height": 180,
-   "text": "### Zonal shift: condições\nO recurso precisa estar **habilitado** e com capacidade **pré-escalada**.\nExpira: de 1 min até **72 h**, com extensão.\nÉ mitigação **temporária**.",
-   "color": "3"
-  },
-  {
-   "id": "z2",
-   "type": "text",
-   "x": 620,
-   "y": 860,
-   "width": 580,
-   "height": 180,
-   "text": "### Capacidade (estabilidade estática)\nCom 3 AZs, provisionar **50% a mais** que o necessário: cada uma opera a cerca de **66%** do testado.\nExemplo: precisa de 6 → rode **9** (3 por AZ).",
-   "color": "4"
-  },
-  {
-   "id": "z3",
-   "type": "text",
-   "x": 1240,
-   "y": 860,
-   "width": 580,
-   "height": 180,
-   "text": "### ⚠️ ALB *fail open*\nSe **todos** os alvos falharem no health check em todas as AZs habilitadas, o ALB **envia tráfego mesmo assim**.",
-   "color": "1"
-  },
-  {
-   "id": "peg",
-   "type": "text",
-   "x": 0,
-   "y": 1150,
-   "width": 890,
-   "height": 160,
-   "text": "## 🪤 Pegadinha\nHealth check **profundo demais** (testa banco e APIs) pode marcar **tudo** como doente por uma dependência comum. Raso demais não vê a falha. Combine health check simples com alarmes de experiência.",
-   "color": "1"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 930,
-   "y": 1150,
-   "width": 890,
-   "height": 160,
-   "text": "## 🧱 Limite\nEvacuar uma AZ só ajuda se as outras **já** aguentarem a carga e se o problema for mesmo zonal.",
-   "color": "2"
-  },
-  {
-   "id": "des",
-   "type": "text",
-   "x": 0,
-   "y": 1370,
-   "width": 1820,
-   "height": 200,
-   "text": "## 🎯 Desafio (responda antes de abrir)\nPrecisa de 6 instâncias e tem 2 por AZ em 3 AZs. Pode evacuar uma AZ sem escalar?\n\n> [!success]- Ver respostas\n> Não: sobram 4, abaixo das 6 necessárias.\n> Estaticamente estável seria 3 por AZ (9 no total).",
-   "color": "6"
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 1610,
-   "width": 1820,
-   "height": 100,
-   "text": "📚 **Fontes:** [Zonal shift](https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html) · [Estabilidade estática](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) · [ALB fail open](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html)"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "p1",
-   "fromSide": "right",
-   "toNode": "p2",
-   "toSide": "left"
-  },
-  {
-   "id": "e1",
-   "fromNode": "p2",
-   "fromSide": "right",
-   "toNode": "p3",
-   "toSide": "left"
-  },
-  {
-   "id": "e2",
-   "fromNode": "p3",
-   "fromSide": "right",
-   "toNode": "p4",
-   "toSide": "left"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":140,"text":"# 🌫️ C7 · Falha parcial (*gray failure*)\n**Cenário:** a AZ-a não caiu. Está lenta e com erros em parte das requisições, mas o *health check* responde 200.\n**Pergunta-armadilha:** o que o *health check* não enxerga?","color":"6"},
+		{"id":"hc","type":"text","x":0,"y":240,"width":890,"height":140,"text":"## 🟢 O que o health check vê\n`GET /health` → **200 OK**\n\"Alvo saudável.\" O tráfego continua.","color":"4"},
+		{"id":"us","type":"text","x":930,"y":240,"width":890,"height":140,"text":"## 🔴 O que o usuário vê\nCheckout lento, erros intermitentes, **p99** alto\nSó em quem cai na AZ-a.","color":"1"},
+		{"id":"def","type":"text","x":0,"y":420,"width":1820,"height":80,"text":"🧠 Em termos práticos: o sistema que **observa** e o usuário que **sofre** enxergam coisas diferentes.","color":"2"},
+		{"id":"p1","type":"text","x":0,"y":600,"width":430,"height":160,"text":"## 🔭 Enxergar\nErros e latência **por AZ** (use o **AZ ID**), percentis, métrica da experiência real e testes sintéticos.","color":"5"},
+		{"id":"p2","type":"text","x":463,"y":600,"width":430,"height":160,"text":"## 🔬 Confirmar\nO problema se concentra em **uma** AZ? Comparar com as outras. Se está em todas, suspeite de deploy ou dependência.","color":"5"},
+		{"id":"p3","type":"text","x":926,"y":600,"width":430,"height":160,"text":"## 🚧 Evacuar\n**Zonal shift** (ARC): tira o tráfego da AZ em recursos suportados.","color":"2"},
+		{"id":"p4","type":"text","x":1389,"y":600,"width":430,"height":160,"text":"## ♻️ Voltar\nSó depois de a AZ provar que está bem. Voltar aos poucos, se possível.","color":"4"},
+		{"id":"z1","type":"text","x":0,"y":860,"width":580,"height":180,"text":"### Zonal shift: condições\nO recurso precisa estar **habilitado** e com capacidade **pré-escalada**.\nExpira: de 1 min até **72 h**, com extensão.\nÉ mitigação **temporária**.","color":"3"},
+		{"id":"z2","type":"text","x":620,"y":860,"width":580,"height":180,"text":"### Capacidade (estabilidade estática)\nCom 3 AZs, provisionar **50% a mais** que o necessário: cada uma opera a cerca de **66%** do testado.\nExemplo: precisa de 6 → rode **9** (3 por AZ).","color":"4"},
+		{"id":"z3","type":"text","x":1240,"y":860,"width":580,"height":180,"text":"### ⚠️ ALB *fail open*\nSe **todos** os alvos falharem no health check em todas as AZs habilitadas, o ALB **envia tráfego mesmo assim**.","color":"1"},
+		{"id":"peg","type":"text","x":0,"y":1150,"width":890,"height":160,"text":"## 🪤 Pegadinha\nHealth check **profundo demais** (testa banco e APIs) pode marcar **tudo** como doente por uma dependência comum. Raso demais não vê a falha. Combine health check simples com alarmes de experiência.","color":"1"},
+		{"id":"lim","type":"text","x":930,"y":1150,"width":890,"height":160,"text":"## 🧱 Limite\nEvacuar uma AZ só ajuda se as outras **já** aguentarem a carga e se o problema for mesmo zonal.","color":"2"},
+		{"id":"des","type":"text","x":0,"y":1370,"width":1820,"height":200,"text":"## 🎯 Desafio (responda antes de abrir)\nPrecisa de 6 instâncias e tem 2 por AZ em 3 AZs. Pode evacuar uma AZ sem escalar?\n\n> [!success]- Ver respostas\n> Não: sobram 4, abaixo das 6 necessárias.\n> Estaticamente estável seria 3 por AZ (9 no total).","color":"6"},
+		{"id":"fon","type":"text","x":0,"y":1610,"width":1820,"height":100,"text":"📚 **Fontes:** [Zonal shift](https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html) · [Estabilidade estática](https://aws.amazon.com/builders-library/static-stability-using-availability-zones/) · [ALB fail open](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html)"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"p1","fromSide":"right","toNode":"p2","toSide":"left"},
+		{"id":"e1","fromNode":"p2","fromSide":"right","toNode":"p3","toSide":"left"},
+		{"id":"e2","fromNode":"p3","fromSide":"right","toNode":"p4","toSide":"left"}
+	]
 }

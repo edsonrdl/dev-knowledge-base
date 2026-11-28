@@ -1,214 +1,29 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 140,
-   "text": "# 🌩️ C2 · A Região primária ficou indisponível\n**Cenário:** *warm standby*. Produção em sa-east-1, reserva reduzida em us-east-1.\n**Pergunta-armadilha:** o que no plano depende da Região que caiu?",
-   "color": "6"
-  },
-  {
-   "id": "p1",
-   "type": "text",
-   "x": 0,
-   "y": 240,
-   "width": 430,
-   "height": 160,
-   "text": "## ① Detectar\nAlarmes e *health checks* vistos **de fora** da Região.\n⏱️ Conta no RTO.",
-   "color": "2"
-  },
-  {
-   "id": "p2",
-   "type": "text",
-   "x": 463,
-   "y": 240,
-   "width": 430,
-   "height": 160,
-   "text": "## ② Decidir\nQuem declara o desastre? Qual o critério?\nFailover sem critério pode causar mais dano.",
-   "color": "2"
-  },
-  {
-   "id": "p3",
-   "type": "text",
-   "x": 926,
-   "y": 240,
-   "width": 430,
-   "height": 160,
-   "text": "## ③ Isolar a escrita\nGarantir que a primária **não continue gravando** (*fencing*).\nSem isso: split-brain (veja C4).",
-   "color": "1"
-  },
-  {
-   "id": "p4",
-   "type": "text",
-   "x": 1389,
-   "y": 240,
-   "width": 430,
-   "height": 160,
-   "text": "## ④ Promover os dados\nAurora Global: `failover-global-cluster --allow-data-loss`\nRegistrar o **atraso**: ele é o RPO real.",
-   "color": "5"
-  },
-  {
-   "id": "p5",
-   "type": "text",
-   "x": 0,
-   "y": 500,
-   "width": 430,
-   "height": 160,
-   "text": "## ⑤ Escalar a reserva\nSubir capacidade.\n⚠️ **Cotas** e disponibilidade de instância na Região B.",
-   "color": "3"
-  },
-  {
-   "id": "p6",
-   "type": "text",
-   "x": 463,
-   "y": 500,
-   "width": 430,
-   "height": 160,
-   "text": "## ⑥ Redirecionar\nRoute 53 por *health check* já criado, ou Global Accelerator.\n⚠️ TTL de DNS.",
-   "color": "3"
-  },
-  {
-   "id": "p7",
-   "type": "text",
-   "x": 926,
-   "y": 500,
-   "width": 430,
-   "height": 160,
-   "text": "## ⑦ Validar\nTeste de fumaça: login, escrita, leitura, integrações externas.",
-   "color": "4"
-  },
-  {
-   "id": "p8",
-   "type": "text",
-   "x": 1389,
-   "y": 500,
-   "width": 430,
-   "height": 160,
-   "text": "## ⑧ Planejar a volta\n*Failback*: reconciliar e ressincronizar **antes** de voltar.",
-   "color": "4"
-  },
-  {
-   "id": "d1",
-   "type": "text",
-   "x": 0,
-   "y": 780,
-   "width": 580,
-   "height": 160,
-   "text": "### 🔎 Dependências escondidas\nSecrets, parâmetros, **chaves KMS**, imagens no ECR, AMIs, certificados e snapshots: existem **na Região B**?",
-   "color": "1"
-  },
-  {
-   "id": "d2",
-   "type": "text",
-   "x": 620,
-   "y": 780,
-   "width": 580,
-   "height": 160,
-   "text": "### 🧰 Ferramentas\nPipeline, runbook, estado do Terraform e painéis moram **só** na Região A? Então caem junto.",
-   "color": "1"
-  },
-  {
-   "id": "d3",
-   "type": "text",
-   "x": 1240,
-   "y": 780,
-   "width": 580,
-   "height": 160,
-   "text": "### 🌐 Plano de controle\nPrefira o que já está criado e funciona pelo **plano de dados**. Evite precisar criar ou editar recursos globais na hora (veja C8).",
-   "color": "1"
-  },
-  {
-   "id": "peg",
-   "type": "text",
-   "x": 0,
-   "y": 1050,
-   "width": 890,
-   "height": 140,
-   "text": "## 🪤 Pegadinha\n\"Tenho cópia dos dados em outra Região\" **não é** ter recuperação. Falta compute, configuração, acesso, rede, DNS e um procedimento **testado**.",
-   "color": "1"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 930,
-   "y": 1050,
-   "width": 890,
-   "height": 140,
-   "text": "## 🧱 Limite\nO RTO soma **todos** os passos, inclusive detectar e decidir. Um passo manual lento estoura a meta mesmo com a tecnologia certa.",
-   "color": "2"
-  },
-  {
-   "id": "des",
-   "type": "text",
-   "x": 0,
-   "y": 1250,
-   "width": 1820,
-   "height": 200,
-   "text": "## 🎯 Desafio (responda antes de abrir)\nRTO de 15 min. Detectar leva 5, decidir 6, promover e escalar 8. Atende? O que atacar primeiro?\n\n> [!success]- Ver respostas\n> Não: 19 min, sem contar DNS e validação.\n> Atacar detecção e decisão (critério pré-aprovado e alarmes), que somam 11 min.",
-   "color": "6"
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 1490,
-   "width": 1820,
-   "height": 100,
-   "text": "📚 **Fontes:** [Estratégias de DR](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) · [Aurora Global](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html)"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "p1",
-   "fromSide": "right",
-   "toNode": "p2",
-   "toSide": "left"
-  },
-  {
-   "id": "e1",
-   "fromNode": "p2",
-   "fromSide": "right",
-   "toNode": "p3",
-   "toSide": "left"
-  },
-  {
-   "id": "e2",
-   "fromNode": "p3",
-   "fromSide": "right",
-   "toNode": "p4",
-   "toSide": "left"
-  },
-  {
-   "id": "e3",
-   "fromNode": "p5",
-   "fromSide": "right",
-   "toNode": "p6",
-   "toSide": "left"
-  },
-  {
-   "id": "e4",
-   "fromNode": "p6",
-   "fromSide": "right",
-   "toNode": "p7",
-   "toSide": "left"
-  },
-  {
-   "id": "e5",
-   "fromNode": "p7",
-   "fromSide": "right",
-   "toNode": "p8",
-   "toSide": "left"
-  },
-  {
-   "id": "e6",
-   "fromNode": "p4",
-   "fromSide": "bottom",
-   "toNode": "p5",
-   "toSide": "top"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":140,"text":"# 🌩️ C2 · A Região primária ficou indisponível\n**Cenário:** *warm standby*. Produção em sa-east-1, reserva reduzida em us-east-1.\n**Pergunta-armadilha:** o que no plano depende da Região que caiu?","color":"6"},
+		{"id":"p1","type":"text","x":0,"y":240,"width":430,"height":160,"text":"## ① Detectar\nAlarmes e *health checks* vistos **de fora** da Região.\n⏱️ Conta no RTO.","color":"2"},
+		{"id":"p2","type":"text","x":463,"y":240,"width":430,"height":160,"text":"## ② Decidir\nQuem declara o desastre? Qual o critério?\nFailover sem critério pode causar mais dano.","color":"2"},
+		{"id":"p3","type":"text","x":926,"y":240,"width":430,"height":160,"text":"## ③ Isolar a escrita\nGarantir que a primária **não continue gravando** (*fencing*).\nSem isso: split-brain (veja C4).","color":"1"},
+		{"id":"p4","type":"text","x":1389,"y":240,"width":430,"height":160,"text":"## ④ Promover os dados\nAurora Global: `failover-global-cluster --allow-data-loss`\nRegistrar o **atraso**: ele é o RPO real.","color":"5"},
+		{"id":"p5","type":"text","x":0,"y":500,"width":430,"height":160,"text":"## ⑤ Escalar a reserva\nSubir capacidade.\n⚠️ **Cotas** e disponibilidade de instância na Região B.","color":"3"},
+		{"id":"p6","type":"text","x":463,"y":500,"width":430,"height":160,"text":"## ⑥ Redirecionar\nRoute 53 por *health check* já criado, ou Global Accelerator.\n⚠️ TTL de DNS.","color":"3"},
+		{"id":"p7","type":"text","x":926,"y":500,"width":430,"height":160,"text":"## ⑦ Validar\nTeste de fumaça: login, escrita, leitura, integrações externas.","color":"4"},
+		{"id":"p8","type":"text","x":1389,"y":500,"width":430,"height":160,"text":"## ⑧ Planejar a volta\n*Failback*: reconciliar e ressincronizar **antes** de voltar.","color":"4"},
+		{"id":"d1","type":"text","x":0,"y":780,"width":580,"height":160,"text":"### 🔎 Dependências escondidas\nSecrets, parâmetros, **chaves KMS**, imagens no ECR, AMIs, certificados e snapshots: existem **na Região B**?","color":"1"},
+		{"id":"d2","type":"text","x":620,"y":780,"width":580,"height":160,"text":"### 🧰 Ferramentas\nPipeline, runbook, estado do Terraform e painéis moram **só** na Região A? Então caem junto.","color":"1"},
+		{"id":"d3","type":"text","x":1240,"y":780,"width":580,"height":160,"text":"### 🌐 Plano de controle\nPrefira o que já está criado e funciona pelo **plano de dados**. Evite precisar criar ou editar recursos globais na hora (veja C8).","color":"1"},
+		{"id":"peg","type":"text","x":0,"y":1050,"width":890,"height":140,"text":"## 🪤 Pegadinha\n\"Tenho cópia dos dados em outra Região\" **não é** ter recuperação. Falta compute, configuração, acesso, rede, DNS e um procedimento **testado**.","color":"1"},
+		{"id":"lim","type":"text","x":930,"y":1050,"width":890,"height":140,"text":"## 🧱 Limite\nO RTO soma **todos** os passos, inclusive detectar e decidir. Um passo manual lento estoura a meta mesmo com a tecnologia certa.","color":"2"},
+		{"id":"des","type":"text","x":0,"y":1250,"width":1820,"height":200,"text":"## 🎯 Desafio (responda antes de abrir)\nRTO de 15 min. Detectar leva 5, decidir 6, promover e escalar 8. Atende? O que atacar primeiro?\n\n> [!success]- Ver respostas\n> Não: 19 min, sem contar DNS e validação.\n> Atacar detecção e decisão (critério pré-aprovado e alarmes), que somam 11 min.","color":"6"},
+		{"id":"fon","type":"text","x":0,"y":1490,"width":1820,"height":100,"text":"📚 **Fontes:** [Estratégias de DR](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html) · [Aurora Global](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html)"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"p1","fromSide":"right","toNode":"p2","toSide":"left"},
+		{"id":"e1","fromNode":"p2","fromSide":"right","toNode":"p3","toSide":"left"},
+		{"id":"e2","fromNode":"p3","fromSide":"right","toNode":"p4","toSide":"left"},
+		{"id":"e3","fromNode":"p5","fromSide":"right","toNode":"p6","toSide":"left"},
+		{"id":"e4","fromNode":"p6","fromSide":"right","toNode":"p7","toSide":"left"},
+		{"id":"e5","fromNode":"p7","fromSide":"right","toNode":"p8","toSide":"left"},
+		{"id":"e6","fromNode":"p4","fromSide":"bottom","toNode":"p5","toSide":"top"}
+	]
 }

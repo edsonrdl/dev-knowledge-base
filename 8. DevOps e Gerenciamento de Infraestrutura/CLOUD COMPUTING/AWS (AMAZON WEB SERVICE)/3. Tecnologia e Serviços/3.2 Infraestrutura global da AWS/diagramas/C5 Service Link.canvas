@@ -1,151 +1,21 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 140,
-   "text": "# 🔌 C5 · O Service Link do Outposts caiu\n**Cenário:** fábrica com Outposts rack. A conexão com a Região foi interrompida.\n**Pergunta-armadilha:** a sua aplicação depende de algo que está na Região?",
-   "color": "6"
-  },
-  {
-   "id": "o",
-   "type": "text",
-   "x": 0,
-   "y": 240,
-   "width": 560,
-   "height": 140,
-   "text": "## 🏭 Outpost (na fábrica)\nEC2 e EBS locais\nAcesso local pelo **Local Gateway**",
-   "color": "4"
-  },
-  {
-   "id": "x",
-   "type": "text",
-   "x": 630,
-   "y": 240,
-   "width": 560,
-   "height": 140,
-   "text": "## ✂️ Service Link\nVPNs criptografadas, por conexão pública ou privada\n**INTERROMPIDO**",
-   "color": "1"
-  },
-  {
-   "id": "r",
-   "type": "text",
-   "x": 1260,
-   "y": 240,
-   "width": 560,
-   "height": 140,
-   "text": "## 🗺️ Região-mãe\nPlano de controle\nServiços regionais",
-   "color": "5"
-  },
-  {
-   "id": "ok",
-   "type": "text",
-   "x": 0,
-   "y": 500,
-   "width": 890,
-   "height": 180,
-   "text": "## ✅ Continua (segundo a AWS)\n- Instâncias **já em execução**\n- Volumes **EBS** no Outpost\n- Acesso a elas pela rede local, via Local Gateway\n- Métricas e logs ficam em cache local por até **7 dias**",
-   "color": "4"
-  },
-  {
-   "id": "nao",
-   "type": "text",
-   "x": 930,
-   "y": 500,
-   "width": 890,
-   "height": 180,
-   "text": "## 🚫 Não funciona até voltar\n- **Lançar, iniciar, parar e encerrar** instâncias\n- Operações do plano de controle em geral\n- O EBS não reconstrói a redundância dos volumes enquanto desconectado\n- Tudo o que sua aplicação buscar **na Região**",
-   "color": "1"
-  },
-  {
-   "id": "q1",
-   "type": "text",
-   "x": 0,
-   "y": 760,
-   "width": 580,
-   "height": 160,
-   "text": "### ❓ Inventarie as dependências\nAutenticação, DNS, secrets, KMS, filas, imagens, banco regional, licenças.\nTeste **cada uma** com o link cortado.",
-   "color": "3"
-  },
-  {
-   "id": "q2",
-   "type": "text",
-   "x": 620,
-   "y": 760,
-   "width": 580,
-   "height": 160,
-   "text": "### 🔁 Redundância do link\nPelo menos **500 Mbps redundantes** por rack de computação, até **175 ms** de ida e volta.\nCaminhos físicos separados.",
-   "color": "3"
-  },
-  {
-   "id": "q3",
-   "type": "text",
-   "x": 1240,
-   "y": 760,
-   "width": 580,
-   "height": 160,
-   "text": "### 🧩 Capacidade local\nPlaneje folga (**N+1**) para suportar falha de host sem pedir nada à Região.",
-   "color": "3"
-  },
-  {
-   "id": "peg",
-   "type": "text",
-   "x": 0,
-   "y": 1030,
-   "width": 890,
-   "height": 140,
-   "text": "## 🪤 Pegadinha\n\"Continua rodando\" **não** significa \"foi feito para operar desconectado\". A AWS diz que os racks **não são projetados** para operação desconectada nem para locais com conectividade limitada.",
-   "color": "1"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 930,
-   "y": 1030,
-   "width": 890,
-   "height": 140,
-   "text": "## 🧱 Limite\nPrecisa funcionar isolado por longos períodos? Outposts rack não é a resposta; avalie uma arquitetura local pensada para isso.",
-   "color": "2"
-  },
-  {
-   "id": "des",
-   "type": "text",
-   "x": 0,
-   "y": 1230,
-   "width": 1820,
-   "height": 200,
-   "text": "## 🎯 Desafio (responda antes de abrir)\nDurante a queda, uma instância falhou e o time quer lançar outra. Consegue? Como se preparar?\n\n> [!success]- Ver respostas\n> Não: lançar instância depende do plano de controle.\n> Deixar capacidade redundante já em execução antes da queda.",
-   "color": "6"
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 1470,
-   "width": 1820,
-   "height": 80,
-   "text": "📚 **Fontes:** [Service Link](https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html) · [FAQ do Outposts rack](https://aws.amazon.com/outposts/rack/faqs/)"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "o",
-   "fromSide": "right",
-   "toNode": "x",
-   "toSide": "left",
-   "color": "1"
-  },
-  {
-   "id": "e1",
-   "fromNode": "x",
-   "fromSide": "right",
-   "toNode": "r",
-   "toSide": "left",
-   "color": "1"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":140,"text":"# 🔌 C5 · O Service Link do Outposts caiu\n**Cenário:** fábrica com Outposts rack. A conexão com a Região foi interrompida.\n**Pergunta-armadilha:** a sua aplicação depende de algo que está na Região?","color":"6"},
+		{"id":"o","type":"text","x":0,"y":240,"width":560,"height":140,"text":"## 🏭 Outpost (na fábrica)\nEC2 e EBS locais\nAcesso local pelo **Local Gateway**","color":"4"},
+		{"id":"x","type":"text","x":630,"y":240,"width":560,"height":140,"text":"## ✂️ Service Link\nVPNs criptografadas, por conexão pública ou privada\n**INTERROMPIDO**","color":"1"},
+		{"id":"r","type":"text","x":1260,"y":240,"width":560,"height":140,"text":"## 🗺️ Região-mãe\nPlano de controle\nServiços regionais","color":"5"},
+		{"id":"ok","type":"text","x":0,"y":500,"width":890,"height":180,"text":"## ✅ Continua (segundo a AWS)\n- Instâncias **já em execução**\n- Volumes **EBS** no Outpost\n- Acesso a elas pela rede local, via Local Gateway\n- Métricas e logs ficam em cache local por até **7 dias**","color":"4"},
+		{"id":"nao","type":"text","x":930,"y":500,"width":890,"height":180,"text":"## 🚫 Não funciona até voltar\n- **Lançar, iniciar, parar e encerrar** instâncias\n- Operações do plano de controle em geral\n- O EBS não reconstrói a redundância dos volumes enquanto desconectado\n- Tudo o que sua aplicação buscar **na Região**","color":"1"},
+		{"id":"q1","type":"text","x":0,"y":760,"width":580,"height":160,"text":"### ❓ Inventarie as dependências\nAutenticação, DNS, secrets, KMS, filas, imagens, banco regional, licenças.\nTeste **cada uma** com o link cortado.","color":"3"},
+		{"id":"q2","type":"text","x":620,"y":760,"width":580,"height":160,"text":"### 🔁 Redundância do link\nPelo menos **500 Mbps redundantes** por rack de computação, até **175 ms** de ida e volta.\nCaminhos físicos separados.","color":"3"},
+		{"id":"q3","type":"text","x":1240,"y":760,"width":580,"height":160,"text":"### 🧩 Capacidade local\nPlaneje folga (**N+1**) para suportar falha de host sem pedir nada à Região.","color":"3"},
+		{"id":"peg","type":"text","x":0,"y":1030,"width":890,"height":140,"text":"## 🪤 Pegadinha\n\"Continua rodando\" **não** significa \"foi feito para operar desconectado\". A AWS diz que os racks **não são projetados** para operação desconectada nem para locais com conectividade limitada.","color":"1"},
+		{"id":"lim","type":"text","x":930,"y":1030,"width":890,"height":140,"text":"## 🧱 Limite\nPrecisa funcionar isolado por longos períodos? Outposts rack não é a resposta; avalie uma arquitetura local pensada para isso.","color":"2"},
+		{"id":"des","type":"text","x":0,"y":1230,"width":1820,"height":200,"text":"## 🎯 Desafio (responda antes de abrir)\nDurante a queda, uma instância falhou e o time quer lançar outra. Consegue? Como se preparar?\n\n> [!success]- Ver respostas\n> Não: lançar instância depende do plano de controle.\n> Deixar capacidade redundante já em execução antes da queda.","color":"6"},
+		{"id":"fon","type":"text","x":0,"y":1470,"width":1820,"height":80,"text":"📚 **Fontes:** [Service Link](https://docs.aws.amazon.com/outposts/latest/userguide/service-links.html) · [FAQ do Outposts rack](https://aws.amazon.com/outposts/rack/faqs/)"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"o","fromSide":"right","toNode":"x","toSide":"left","color":"1"},
+		{"id":"e1","fromNode":"x","fromSide":"right","toNode":"r","toSide":"left","color":"1"}
+	]
 }

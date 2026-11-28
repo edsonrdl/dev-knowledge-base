@@ -1,245 +1,33 @@
 {
- "nodes": [
-  {
-   "id": "g0",
-   "type": "group",
-   "x": -30,
-   "y": 630,
-   "width": 1880,
-   "height": 360,
-   "label": "Extensões: levam a AWS para mais perto",
-   "color": "3"
-  },
-  {
-   "id": "g1",
-   "type": "group",
-   "x": -30,
-   "y": 1070,
-   "width": 1880,
-   "height": 320,
-   "label": "Benefícios (o motivo de tudo acima)",
-   "color": "6"
-  },
-  {
-   "id": "t",
-   "type": "text",
-   "x": 300,
-   "y": 0,
-   "width": 1220,
-   "height": 140,
-   "text": "# 🌎 Infraestrutura global da AWS\n**Pergunta-guia:** *onde* meu sistema roda, *até onde* ele aguenta falha e *quão perto* ele está do usuário.\nSiga de cima para baixo. Cada bloco tem um diagrama próprio com cenários e pegadinhas.",
-   "color": "6"
-  },
-  {
-   "id": "reg",
-   "type": "text",
-   "x": 0,
-   "y": 240,
-   "width": 580,
-   "height": 300,
-   "text": "## 🗺️ Região\nÁrea geográfica com **no mínimo 3 AZs**.\nIsolada das outras. Seus dados **não saem dela** sem você configurar (ou usar um serviço que replique).\n🧠 *Escolha por:* latência, lei, serviços disponíveis e preço.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.1. Regiões (Regions)|📄 Nota Regiões]]",
-   "color": "5"
-  },
-  {
-   "id": "az",
-   "type": "text",
-   "x": 620,
-   "y": 240,
-   "width": 580,
-   "height": 300,
-   "text": "## 🏢 Zona de Disponibilidade\n**Um ou mais** data centers, com energia e rede independentes.\nProtege contra falha **local**, não contra falha da Região inteira.\n🧠 Subnet vive em **uma** AZ.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.2. Zonas de Disponibilidade (AZs)|📄 Nota AZs]]",
-   "color": "4"
-  },
-  {
-   "id": "edge",
-   "type": "text",
-   "x": 1240,
-   "y": 240,
-   "width": 580,
-   "height": 300,
-   "text": "## ⚡ Edge Location (PoP)\nCentenas de pontos para **CDN, DNS e proteção**.\n🚫 Você **não cria EC2** aqui.\nCloudFront, Route 53, Global Accelerator, WAF e Shield.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.3. Edge Locations|📄 Nota Edge]]",
-   "color": "2"
-  },
-  {
-   "id": "lz",
-   "type": "text",
-   "x": 0,
-   "y": 680,
-   "width": 580,
-   "height": 280,
-   "text": "## 🏙️ Local Zone\nExtensão de uma Região **perto de uma metrópole**.\nComputação sua, com **subconjunto** de serviços.\n🧠 Gatilho: *latência de milissegundos para uma cidade*.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.4. Local Zones|📄 Nota Local Zones]]",
-   "color": "3"
-  },
-  {
-   "id": "wl",
-   "type": "text",
-   "x": 620,
-   "y": 680,
-   "width": 580,
-   "height": 280,
-   "text": "## 📶 Wavelength Zone\nComputação AWS **dentro da rede 5G** da operadora.\n🧠 Gatilho: *dispositivo móvel 5G + latência ultrabaixa*.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.5. Wavelength Zones|📄 Nota Wavelength]]",
-   "color": "3"
-  },
-  {
-   "id": "op",
-   "type": "text",
-   "x": 1240,
-   "y": 680,
-   "width": 580,
-   "height": 280,
-   "text": "## 🏭 Outposts\nHardware AWS **no seu prédio**, ligado a uma Região pelo *Service Link*.\n🧠 Gatilho: *dado precisa ficar on-premises* ou *latência com sistema local*.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.6. AWS Outposts|📄 Nota Outposts]]",
-   "color": "3"
-  },
-  {
-   "id": "ha",
-   "type": "text",
-   "x": 0,
-   "y": 1120,
-   "width": 580,
-   "height": 240,
-   "text": "## 🛡️ Alta disponibilidade\nContinuar no ar quando algo falha.\n**Unidade:** várias AZs.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D3 Queda de AZ.canvas|D3 · Quando uma AZ cai]]",
-   "color": "4"
-  },
-  {
-   "id": "lat",
-   "type": "text",
-   "x": 620,
-   "y": 1120,
-   "width": 580,
-   "height": 240,
-   "text": "## 🚀 Baixa latência\nResponder rápido para quem está longe.\n**Unidade:** Região certa + borda.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D4 Latencia.canvas|D4 · Caminho da requisição]]",
-   "color": "2"
-  },
-  {
-   "id": "dr",
-   "type": "text",
-   "x": 1240,
-   "y": 1120,
-   "width": 580,
-   "height": 240,
-   "text": "## 🔥 Recuperação de desastres\nVoltar depois de uma perda grande.\n**Unidade:** outra Região + backups.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D5 DR.canvas|D5 · Estratégias de DR]]",
-   "color": "1"
-  },
-  {
-   "id": "n1",
-   "type": "text",
-   "x": 0,
-   "y": 1480,
-   "width": 580,
-   "height": 200,
-   "text": "### 1️⃣ Comece pelos escopos\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D1 Escopos.canvas|D1 · Global, Regional e AZ]]",
-   "color": "5"
-  },
-  {
-   "id": "n2",
-   "type": "text",
-   "x": 620,
-   "y": 1480,
-   "width": 580,
-   "height": 200,
-   "text": "### 2️⃣ Depois escolha onde rodar\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D2 Onde rodar.canvas|D2 · Árvore de decisão]]",
-   "color": "5"
-  },
-  {
-   "id": "n3",
-   "type": "text",
-   "x": 1240,
-   "y": 1480,
-   "width": 580,
-   "height": 200,
-   "text": "### 3️⃣ Antes da prova\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D6 Pegadinhas.canvas|D6 · Pegadinhas e limites]]\n▶ [[3.2 Plano de diagramas|Plano e próximos cenários]]",
-   "color": "1"
-  },
-  {
-   "id": "cen",
-   "type": "text",
-   "x": 0,
-   "y": 1780,
-   "width": 1820,
-   "height": 340,
-   "color": "6",
-   "text": "## 4️⃣ Cenários avançados (depois dos D1 a D6)\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C1 Custo AZs.canvas|C1 Custo AZs]] · Economizar tráfego custa qual resiliência?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C2 Queda Regiao.canvas|C2 Queda Regiao]] · O que no plano depende da Região que caiu?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C3 LGPD.canvas|C3 LGPD]] · Em quantos lugares existe cópia do dado?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C4 Split-brain.canvas|C4 Split-brain]] · Quem vence e o que se perde?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C5 Service Link.canvas|C5 Service Link]] · A aplicação depende de algo na Região?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C6 Deploy ruim.canvas|C6 Deploy ruim]] · Por que Multi-AZ não protege disso?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C7 Falha parcial.canvas|C7 Falha parcial]] · O que o health check não enxerga?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C8 Dep global.canvas|C8 Dep global]] · O failover precisa criar ou alterar algo na hora?"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "t",
-   "fromSide": "bottom",
-   "toNode": "reg",
-   "toSide": "top"
-  },
-  {
-   "id": "e1",
-   "fromNode": "t",
-   "fromSide": "bottom",
-   "toNode": "az",
-   "toSide": "top"
-  },
-  {
-   "id": "e2",
-   "fromNode": "t",
-   "fromSide": "bottom",
-   "toNode": "edge",
-   "toSide": "top"
-  },
-  {
-   "id": "e3",
-   "fromNode": "reg",
-   "fromSide": "right",
-   "toNode": "az",
-   "toSide": "left",
-   "label": "contém 3+"
-  },
-  {
-   "id": "e4",
-   "fromNode": "reg",
-   "fromSide": "bottom",
-   "toNode": "lz",
-   "toSide": "top",
-   "label": "se estende a"
-  },
-  {
-   "id": "e5",
-   "fromNode": "az",
-   "fromSide": "bottom",
-   "toNode": "wl",
-   "toSide": "top"
-  },
-  {
-   "id": "e6",
-   "fromNode": "edge",
-   "fromSide": "bottom",
-   "toNode": "op",
-   "toSide": "top"
-  },
-  {
-   "id": "e7",
-   "fromNode": "lz",
-   "fromSide": "bottom",
-   "toNode": "ha",
-   "toSide": "top"
-  },
-  {
-   "id": "e8",
-   "fromNode": "wl",
-   "fromSide": "bottom",
-   "toNode": "lat",
-   "toSide": "top"
-  },
-  {
-   "id": "e9",
-   "fromNode": "op",
-   "fromSide": "bottom",
-   "toNode": "dr",
-   "toSide": "top"
-  },
-  {
-   "id": "ecen",
-   "fromNode": "n2",
-   "fromSide": "bottom",
-   "toNode": "cen",
-   "toSide": "top"
-  }
- ]
+	"nodes":[
+		{"id":"g0","type":"group","x":-30,"y":630,"width":1880,"height":360,"label":"Extensões: levam a AWS para mais perto","color":"3"},
+		{"id":"g1","type":"group","x":-30,"y":1070,"width":1880,"height":320,"label":"Benefícios (o motivo de tudo acima)","color":"6"},
+		{"id":"t","type":"text","x":300,"y":0,"width":1220,"height":140,"text":"# 🌎 Infraestrutura global da AWS\n**Pergunta-guia:** *onde* meu sistema roda, *até onde* ele aguenta falha e *quão perto* ele está do usuário.\nSiga de cima para baixo. Cada bloco tem um diagrama próprio com cenários e pegadinhas.","color":"6"},
+		{"id":"reg","type":"text","x":0,"y":240,"width":580,"height":300,"text":"## 🗺️ Região\nÁrea geográfica com **no mínimo 3 AZs**.\nIsolada das outras. Seus dados **não saem dela** sem você configurar (ou usar um serviço que replique).\n🧠 *Escolha por:* latência, lei, serviços disponíveis e preço.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.1. Regiões (Regions)|📄 Nota Regiões]]","color":"5"},
+		{"id":"az","type":"text","x":620,"y":240,"width":580,"height":300,"text":"## 🏢 Zona de Disponibilidade\n**Um ou mais** data centers, com energia e rede independentes.\nProtege contra falha **local**, não contra falha da Região inteira.\n🧠 Subnet vive em **uma** AZ.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.2. Zonas de Disponibilidade (AZs)|📄 Nota AZs]]","color":"4"},
+		{"id":"edge","type":"text","x":1240,"y":240,"width":580,"height":300,"text":"## ⚡ Edge Location (PoP)\nCentenas de pontos para **CDN, DNS e proteção**.\n🚫 Você **não cria EC2** aqui.\nCloudFront, Route 53, Global Accelerator, WAF e Shield.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.3. Edge Locations|📄 Nota Edge]]","color":"2"},
+		{"id":"lz","type":"text","x":0,"y":680,"width":580,"height":280,"text":"## 🏙️ Local Zone\nExtensão de uma Região **perto de uma metrópole**.\nComputação sua, com **subconjunto** de serviços.\n🧠 Gatilho: *latência de milissegundos para uma cidade*.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.4. Local Zones|📄 Nota Local Zones]]","color":"3"},
+		{"id":"wl","type":"text","x":620,"y":680,"width":580,"height":280,"text":"## 📶 Wavelength Zone\nComputação AWS **dentro da rede 5G** da operadora.\n🧠 Gatilho: *dispositivo móvel 5G + latência ultrabaixa*.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.5. Wavelength Zones|📄 Nota Wavelength]]","color":"3"},
+		{"id":"op","type":"text","x":1240,"y":680,"width":580,"height":280,"text":"## 🏭 Outposts\nHardware AWS **no seu prédio**, ligado a uma Região pelo *Service Link*.\n🧠 Gatilho: *dado precisa ficar on-premises* ou *latência com sistema local*.\n[[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/3.2.1. Componentes/3.2.1.6. AWS Outposts|📄 Nota Outposts]]","color":"3"},
+		{"id":"ha","type":"text","x":0,"y":1120,"width":580,"height":240,"text":"## 🛡️ Alta disponibilidade\nContinuar no ar quando algo falha.\n**Unidade:** várias AZs.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D3 Queda de AZ.canvas|D3 · Quando uma AZ cai]]","color":"4"},
+		{"id":"lat","type":"text","x":620,"y":1120,"width":580,"height":240,"text":"## 🚀 Baixa latência\nResponder rápido para quem está longe.\n**Unidade:** Região certa + borda.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D4 Latencia.canvas|D4 · Caminho da requisição]]","color":"2"},
+		{"id":"dr","type":"text","x":1240,"y":1120,"width":580,"height":240,"text":"## 🔥 Recuperação de desastres\nVoltar depois de uma perda grande.\n**Unidade:** outra Região + backups.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D5 DR.canvas|D5 · Estratégias de DR]]","color":"1"},
+		{"id":"n1","type":"text","x":0,"y":1480,"width":580,"height":200,"text":"### 1️⃣ Comece pelos escopos\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D1 Escopos.canvas|D1 · Global, Regional e AZ]]","color":"5"},
+		{"id":"n2","type":"text","x":620,"y":1480,"width":580,"height":200,"text":"### 2️⃣ Depois escolha onde rodar\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D2 Onde rodar.canvas|D2 · Árvore de decisão]]","color":"5"},
+		{"id":"n3","type":"text","x":1240,"y":1480,"width":580,"height":200,"text":"### 3️⃣ Antes da prova\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/D6 Pegadinhas.canvas|D6 · Pegadinhas e limites]]\n▶ [[3.2 Plano de diagramas|Plano e próximos cenários]]","color":"1"},
+		{"id":"cen","type":"text","x":0,"y":1780,"width":1820,"height":340,"color":"6","text":"## 4️⃣ Cenários avançados (depois dos D1 a D6)\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C1 Custo AZs.canvas|C1 Custo AZs]] · Economizar tráfego custa qual resiliência?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C2 Queda Regiao.canvas|C2 Queda Regiao]] · O que no plano depende da Região que caiu?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C3 LGPD.canvas|C3 LGPD]] · Em quantos lugares existe cópia do dado?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C4 Split-brain.canvas|C4 Split-brain]] · Quem vence e o que se perde?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C5 Service Link.canvas|C5 Service Link]] · A aplicação depende de algo na Região?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C6 Deploy ruim.canvas|C6 Deploy ruim]] · Por que Multi-AZ não protege disso?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C7 Falha parcial.canvas|C7 Falha parcial]] · O que o health check não enxerga?\n- [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/3. Tecnologia e Serviços/3.2 Infraestrutura global da AWS/diagramas/C8 Dep global.canvas|C8 Dep global]] · O failover precisa criar ou alterar algo na hora?"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"t","fromSide":"bottom","toNode":"reg","toSide":"top"},
+		{"id":"e1","fromNode":"t","fromSide":"bottom","toNode":"az","toSide":"top"},
+		{"id":"e2","fromNode":"t","fromSide":"bottom","toNode":"edge","toSide":"top"},
+		{"id":"e3","fromNode":"reg","fromSide":"right","toNode":"az","toSide":"left","label":"contém 3+"},
+		{"id":"e4","fromNode":"reg","fromSide":"bottom","toNode":"lz","toSide":"top","label":"se estende a"},
+		{"id":"e5","fromNode":"az","fromSide":"bottom","toNode":"wl","toSide":"top"},
+		{"id":"e6","fromNode":"edge","fromSide":"bottom","toNode":"op","toSide":"top"},
+		{"id":"e7","fromNode":"lz","fromSide":"bottom","toNode":"ha","toSide":"top"},
+		{"id":"e8","fromNode":"wl","fromSide":"bottom","toNode":"lat","toSide":"top"},
+		{"id":"e9","fromNode":"op","fromSide":"bottom","toNode":"dr","toSide":"top"},
+		{"id":"ecen","fromNode":"n2","fromSide":"bottom","toNode":"cen","toSide":"top"}
+	]
 }

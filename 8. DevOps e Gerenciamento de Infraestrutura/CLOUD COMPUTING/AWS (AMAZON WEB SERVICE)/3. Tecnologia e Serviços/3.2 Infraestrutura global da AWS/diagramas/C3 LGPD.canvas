@@ -1,153 +1,22 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 160,
-   "text": "# 🇧🇷 C3 · Dados no Brasil, DR fora, cache na borda\n**Cenário:** SaaS brasileiro. Produção em sa-east-1, reserva em us-east-1, CloudFront na frente.\n**Pergunta-armadilha:** em quantos lugares existe cópia do dado pessoal?\n⚠️ Material de estudo, **não é parecer jurídico**.",
-   "color": "6"
-  },
-  {
-   "id": "app",
-   "type": "text",
-   "x": 0,
-   "y": 270,
-   "width": 560,
-   "height": 140,
-   "text": "## 🗺️ sa-east-1\nBanco e arquivos de clientes.\n**Origem** dos dados.",
-   "color": "5"
-  },
-  {
-   "id": "c1",
-   "type": "text",
-   "x": 900,
-   "y": 270,
-   "width": 920,
-   "height": 140,
-   "text": "### 🔁 Réplica e backup em us-east-1\nAurora Global, CRR, cópias do AWS Backup.\n➡️ É **transferência internacional**.",
-   "color": "1"
-  },
-  {
-   "id": "c2",
-   "type": "text",
-   "x": 900,
-   "y": 440,
-   "width": 920,
-   "height": 140,
-   "text": "### ⚡ Cache em Edge Locations\nResposta com dado pessoal cacheada pode ficar fora do país.\n➡️ Não cachear resposta personalizada.",
-   "color": "2"
-  },
-  {
-   "id": "c3",
-   "type": "text",
-   "x": 900,
-   "y": 610,
-   "width": 920,
-   "height": 140,
-   "text": "### 📜 Logs, métricas e traces\nPII em log vai para onde o log for.\n➡️ Mascarar na origem.",
-   "color": "2"
-  },
-  {
-   "id": "c4",
-   "type": "text",
-   "x": 900,
-   "y": 780,
-   "width": 920,
-   "height": 100,
-   "text": "### 🧪 Terceiros e ambientes de teste\nAPIs externas, e-mail, analytics, IA, suporte e cópias de produção em dev.",
-   "color": "2"
-  },
-  {
-   "id": "lei",
-   "type": "text",
-   "x": 0,
-   "y": 1000,
-   "width": 890,
-   "height": 240,
-   "text": "## ⚖️ O que a LGPD diz (art. 33)\nA lei **condiciona** a transferência internacional; **não exige**, de forma geral, que o dado fique no Brasil.\nHipóteses incluem: país com proteção adequada; garantias como **cláusulas contratuais**, normas corporativas ou selos; autorização da ANPD; consentimento específico e destacado; entre outras.\n⚠️ Normas setoriais e contratos podem ser **mais rígidos**.",
-   "color": "5"
-  },
-  {
-   "id": "tec",
-   "type": "text",
-   "x": 930,
-   "y": 1000,
-   "width": 890,
-   "height": 240,
-   "text": "## 🔐 Controles técnicos\n- Inventário de **todas** as cópias\n- **SCP** com `aws:RequestedRegion` e `NotAction` para serviços globais\n- Criptografia com chaves sob seu controle\n- Pseudonimizar antes de enviar para fora\n- *Cache policy* sem dado pessoal\n- Retenção e exclusão também nas cópias",
-   "color": "4"
-  },
-  {
-   "id": "peg",
-   "type": "text",
-   "x": 0,
-   "y": 1350,
-   "width": 890,
-   "height": 140,
-   "text": "## 🪤 Pegadinha\n**Criptografar não elimina** a obrigação sobre a transferência. E a SCP impede ações em outras Regiões, mas não prova sozinha onde está cada cópia.",
-   "color": "1"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 930,
-   "y": 1350,
-   "width": 890,
-   "height": 140,
-   "text": "## 🧱 Limite\nA regulamentação da ANPD sobre transferência internacional **não foi consultada** nesta checagem. Valide com o jurídico ou o encarregado de dados antes de decidir.",
-   "color": "2"
-  },
-  {
-   "id": "des",
-   "type": "text",
-   "x": 0,
-   "y": 1550,
-   "width": 1820,
-   "height": 200,
-   "text": "## 🎯 Desafio (responda antes de abrir)\nA empresa exige contratualmente que o dado não saia do Brasil, mas quer DR regional. O que dizer?\n\n> [!success]- Ver respostas\n> Uma Região fora do país conflita com essa exigência.\n> Opções a avaliar: várias AZs e backups dentro do Brasil, com o risco regional aceito por escrito, ou outra Região da AWS no país, se existir e tiver os serviços; ou rever o contrato.",
-   "color": "6"
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 1790,
-   "width": 1820,
-   "height": 100,
-   "text": "📚 **Fontes:** [Lei 13.709 (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) · [SCP de restrição por Região](https://docs.aws.amazon.com/controltower/latest/controlreference/primary-region-deny-policy.html)"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "app",
-   "fromSide": "right",
-   "toNode": "c1",
-   "toSide": "left"
-  },
-  {
-   "id": "e1",
-   "fromNode": "app",
-   "fromSide": "right",
-   "toNode": "c2",
-   "toSide": "left"
-  },
-  {
-   "id": "e2",
-   "fromNode": "app",
-   "fromSide": "right",
-   "toNode": "c3",
-   "toSide": "left"
-  },
-  {
-   "id": "e3",
-   "fromNode": "app",
-   "fromSide": "right",
-   "toNode": "c4",
-   "toSide": "left"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":160,"text":"# 🇧🇷 C3 · Dados no Brasil, DR fora, cache na borda\n**Cenário:** SaaS brasileiro. Produção em sa-east-1, reserva em us-east-1, CloudFront na frente.\n**Pergunta-armadilha:** em quantos lugares existe cópia do dado pessoal?\n⚠️ Material de estudo, **não é parecer jurídico**.","color":"6"},
+		{"id":"app","type":"text","x":0,"y":270,"width":560,"height":140,"text":"## 🗺️ sa-east-1\nBanco e arquivos de clientes.\n**Origem** dos dados.","color":"5"},
+		{"id":"c1","type":"text","x":900,"y":270,"width":920,"height":140,"text":"### 🔁 Réplica e backup em us-east-1\nAurora Global, CRR, cópias do AWS Backup.\n➡️ É **transferência internacional**.","color":"1"},
+		{"id":"c2","type":"text","x":900,"y":440,"width":920,"height":140,"text":"### ⚡ Cache em Edge Locations\nResposta com dado pessoal cacheada pode ficar fora do país.\n➡️ Não cachear resposta personalizada.","color":"2"},
+		{"id":"c3","type":"text","x":900,"y":610,"width":920,"height":140,"text":"### 📜 Logs, métricas e traces\nPII em log vai para onde o log for.\n➡️ Mascarar na origem.","color":"2"},
+		{"id":"c4","type":"text","x":900,"y":780,"width":920,"height":100,"text":"### 🧪 Terceiros e ambientes de teste\nAPIs externas, e-mail, analytics, IA, suporte e cópias de produção em dev.","color":"2"},
+		{"id":"lei","type":"text","x":0,"y":1000,"width":890,"height":240,"text":"## ⚖️ O que a LGPD diz (art. 33)\nA lei **condiciona** a transferência internacional; **não exige**, de forma geral, que o dado fique no Brasil.\nHipóteses incluem: país com proteção adequada; garantias como **cláusulas contratuais**, normas corporativas ou selos; autorização da ANPD; consentimento específico e destacado; entre outras.\n⚠️ Normas setoriais e contratos podem ser **mais rígidos**.","color":"5"},
+		{"id":"tec","type":"text","x":930,"y":1000,"width":890,"height":240,"text":"## 🔐 Controles técnicos\n- Inventário de **todas** as cópias\n- **SCP** com `aws:RequestedRegion` e `NotAction` para serviços globais\n- Criptografia com chaves sob seu controle\n- Pseudonimizar antes de enviar para fora\n- *Cache policy* sem dado pessoal\n- Retenção e exclusão também nas cópias","color":"4"},
+		{"id":"peg","type":"text","x":0,"y":1350,"width":890,"height":140,"text":"## 🪤 Pegadinha\n**Criptografar não elimina** a obrigação sobre a transferência. E a SCP impede ações em outras Regiões, mas não prova sozinha onde está cada cópia.","color":"1"},
+		{"id":"lim","type":"text","x":930,"y":1350,"width":890,"height":140,"text":"## 🧱 Limite\nA regulamentação da ANPD sobre transferência internacional **não foi consultada** nesta checagem. Valide com o jurídico ou o encarregado de dados antes de decidir.","color":"2"},
+		{"id":"des","type":"text","x":0,"y":1550,"width":1820,"height":200,"text":"## 🎯 Desafio (responda antes de abrir)\nA empresa exige contratualmente que o dado não saia do Brasil, mas quer DR regional. O que dizer?\n\n> [!success]- Ver respostas\n> Uma Região fora do país conflita com essa exigência.\n> Opções a avaliar: várias AZs e backups dentro do Brasil, com o risco regional aceito por escrito, ou outra Região da AWS no país, se existir e tiver os serviços; ou rever o contrato.","color":"6"},
+		{"id":"fon","type":"text","x":0,"y":1790,"width":1820,"height":100,"text":"📚 **Fontes:** [Lei 13.709 (LGPD)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) · [SCP de restrição por Região](https://docs.aws.amazon.com/controltower/latest/controlreference/primary-region-deny-policy.html)"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"app","fromSide":"right","toNode":"c1","toSide":"left"},
+		{"id":"e1","fromNode":"app","fromSide":"right","toNode":"c2","toSide":"left"},
+		{"id":"e2","fromNode":"app","fromSide":"right","toNode":"c3","toSide":"left"},
+		{"id":"e3","fromNode":"app","fromSide":"right","toNode":"c4","toSide":"left"}
+	]
 }

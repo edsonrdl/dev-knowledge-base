@@ -1,155 +1,22 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 140,
-   "text": "# 🧠 C4 · Duas Regiões gravam o mesmo item\n**Cenário:** estoque = 1 em uma Global Table. Dois clientes compram ao mesmo tempo, um em cada Região.\n**Pergunta-armadilha:** quem vence e o que se perde?",
-   "color": "6"
-  },
-  {
-   "id": "ini",
-   "type": "text",
-   "x": 640,
-   "y": 230,
-   "width": 540,
-   "height": 100,
-   "text": "## 📦 estoque = 1\nReplicado nas duas Regiões.",
-   "color": "5"
-  },
-  {
-   "id": "ra",
-   "type": "text",
-   "x": 0,
-   "y": 420,
-   "width": 700,
-   "height": 140,
-   "text": "## 🇧🇷 Região A\nCondição `estoque > 0` → **verdadeira** na cópia local\nGrava `estoque = 0, comprador = Ana` ✅",
-   "color": "4"
-  },
-  {
-   "id": "rb",
-   "type": "text",
-   "x": 1120,
-   "y": 420,
-   "width": 700,
-   "height": 140,
-   "text": "## 🇺🇸 Região B\nCondição `estoque > 0` → **verdadeira** na cópia local\nGrava `estoque = 0, comprador = Bia` ✅",
-   "color": "4"
-  },
-  {
-   "id": "res",
-   "type": "text",
-   "x": 460,
-   "y": 670,
-   "width": 900,
-   "height": 160,
-   "text": "## 💥 MREC (modo padrão)\nAs **duas** respostas foram \"sucesso\".\nNa replicação vence a **última escrita** (pelo carimbo de tempo interno).\n**Uma venda desaparece do item**, mas o cliente já foi avisado.",
-   "color": "1"
-  },
-  {
-   "id": "s1",
-   "type": "text",
-   "x": 0,
-   "y": 940,
-   "width": 580,
-   "height": 200,
-   "text": "### 🏠 Uma Região dona da escrita\nCada item (ou cliente) tem uma **home Region**; os outros encaminham para ela.\n✅ Simples de raciocinar\n⚠️ Latência para quem está longe e cuidado no failover.",
-   "color": "4"
-  },
-  {
-   "id": "s2",
-   "type": "text",
-   "x": 620,
-   "y": 940,
-   "width": 580,
-   "height": 200,
-   "text": "### 🔒 MRSC (consistência forte)\nEscrita confirmada só após chegar a outra Região. **RPO 0**.\nConflito → `ReplicatedWriteConflictException`, dá para repetir.\n⚠️ Exatamente **3 Regiões**, definido na criação, **sem transações e sem TTL**, com mais latência de escrita.",
-   "color": "5"
-  },
-  {
-   "id": "s3",
-   "type": "text",
-   "x": 1240,
-   "y": 940,
-   "width": 580,
-   "height": 200,
-   "text": "### 🧾 Modelar para não conflitar\nRegistrar **eventos** únicos em vez de sobrescrever saldo, e reconciliar.\n⚠️ Reconciliar não desfaz sozinho uma venda em dobro: precisa de **compensação**.",
-   "color": "3"
-  },
-  {
-   "id": "peg",
-   "type": "text",
-   "x": 0,
-   "y": 1250,
-   "width": 890,
-   "height": 140,
-   "text": "## 🪤 Pegadinha\n**Escrita condicional** (*optimistic locking*) protege dentro **da mesma Região**. No MREC ela **não** impede o conflito entre Regiões.",
-   "color": "1"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 930,
-   "y": 1250,
-   "width": 890,
-   "height": 140,
-   "text": "## 🧱 Limite\nReplicação assíncrona dá latência baixa e escrita local, ao preço de conflito e de perda possível. Não dá para ter tudo ao mesmo tempo.",
-   "color": "2"
-  },
-  {
-   "id": "des",
-   "type": "text",
-   "x": 0,
-   "y": 1450,
-   "width": 1820,
-   "height": 200,
-   "text": "## 🎯 Desafio (responda antes de abrir)\nQual abordagem para: (1) \"última visualização\" do usuário; (2) saldo bancário?\n\n> [!success]- Ver respostas\n> 1 MREC costuma bastar: perder uma atualização é aceitável.\n> 2 Escrita em uma Região dona ou consistência forte, conforme latência e limites.",
-   "color": "6"
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 1690,
-   "width": 1820,
-   "height": 80,
-   "text": "📚 **Fontes:** [Como funcionam as Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html)"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "ini",
-   "fromSide": "left",
-   "toNode": "ra",
-   "toSide": "top"
-  },
-  {
-   "id": "e1",
-   "fromNode": "ini",
-   "fromSide": "right",
-   "toNode": "rb",
-   "toSide": "top"
-  },
-  {
-   "id": "e2",
-   "fromNode": "ra",
-   "fromSide": "bottom",
-   "toNode": "res",
-   "toSide": "left",
-   "label": "replica"
-  },
-  {
-   "id": "e3",
-   "fromNode": "rb",
-   "fromSide": "bottom",
-   "toNode": "res",
-   "toSide": "right",
-   "label": "replica"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":140,"text":"# 🧠 C4 · Duas Regiões gravam o mesmo item\n**Cenário:** estoque = 1 em uma Global Table. Dois clientes compram ao mesmo tempo, um em cada Região.\n**Pergunta-armadilha:** quem vence e o que se perde?","color":"6"},
+		{"id":"ini","type":"text","x":640,"y":230,"width":540,"height":100,"text":"## 📦 estoque = 1\nReplicado nas duas Regiões.","color":"5"},
+		{"id":"ra","type":"text","x":0,"y":420,"width":700,"height":140,"text":"## 🇧🇷 Região A\nCondição `estoque > 0` → **verdadeira** na cópia local\nGrava `estoque = 0, comprador = Ana` ✅","color":"4"},
+		{"id":"rb","type":"text","x":1120,"y":420,"width":700,"height":140,"text":"## 🇺🇸 Região B\nCondição `estoque > 0` → **verdadeira** na cópia local\nGrava `estoque = 0, comprador = Bia` ✅","color":"4"},
+		{"id":"res","type":"text","x":460,"y":670,"width":900,"height":160,"text":"## 💥 MREC (modo padrão)\nAs **duas** respostas foram \"sucesso\".\nNa replicação vence a **última escrita** (pelo carimbo de tempo interno).\n**Uma venda desaparece do item**, mas o cliente já foi avisado.","color":"1"},
+		{"id":"s1","type":"text","x":0,"y":940,"width":580,"height":200,"text":"### 🏠 Uma Região dona da escrita\nCada item (ou cliente) tem uma **home Region**; os outros encaminham para ela.\n✅ Simples de raciocinar\n⚠️ Latência para quem está longe e cuidado no failover.","color":"4"},
+		{"id":"s2","type":"text","x":620,"y":940,"width":580,"height":200,"text":"### 🔒 MRSC (consistência forte)\nEscrita confirmada só após chegar a outra Região. **RPO 0**.\nConflito → `ReplicatedWriteConflictException`, dá para repetir.\n⚠️ Exatamente **3 Regiões**, definido na criação, **sem transações e sem TTL**, com mais latência de escrita.","color":"5"},
+		{"id":"s3","type":"text","x":1240,"y":940,"width":580,"height":200,"text":"### 🧾 Modelar para não conflitar\nRegistrar **eventos** únicos em vez de sobrescrever saldo, e reconciliar.\n⚠️ Reconciliar não desfaz sozinho uma venda em dobro: precisa de **compensação**.","color":"3"},
+		{"id":"peg","type":"text","x":0,"y":1250,"width":890,"height":140,"text":"## 🪤 Pegadinha\n**Escrita condicional** (*optimistic locking*) protege dentro **da mesma Região**. No MREC ela **não** impede o conflito entre Regiões.","color":"1"},
+		{"id":"lim","type":"text","x":930,"y":1250,"width":890,"height":140,"text":"## 🧱 Limite\nReplicação assíncrona dá latência baixa e escrita local, ao preço de conflito e de perda possível. Não dá para ter tudo ao mesmo tempo.","color":"2"},
+		{"id":"des","type":"text","x":0,"y":1450,"width":1820,"height":200,"text":"## 🎯 Desafio (responda antes de abrir)\nQual abordagem para: (1) \"última visualização\" do usuário; (2) saldo bancário?\n\n> [!success]- Ver respostas\n> 1 MREC costuma bastar: perder uma atualização é aceitável.\n> 2 Escrita em uma Região dona ou consistência forte, conforme latência e limites.","color":"6"},
+		{"id":"fon","type":"text","x":0,"y":1690,"width":1820,"height":80,"text":"📚 **Fontes:** [Como funcionam as Global Tables](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html)"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"ini","fromSide":"left","toNode":"ra","toSide":"top"},
+		{"id":"e1","fromNode":"ini","fromSide":"right","toNode":"rb","toSide":"top"},
+		{"id":"e2","fromNode":"ra","fromSide":"bottom","toNode":"res","toSide":"left","label":"replica"},
+		{"id":"e3","fromNode":"rb","fromSide":"bottom","toNode":"res","toSide":"right","label":"replica"}
+	]
 }

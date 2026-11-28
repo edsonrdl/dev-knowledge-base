@@ -1,123 +1,18 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 140,
-   "text": "# 💸 C1 · Custo do tráfego entre AZs\n**Cenário:** serviços em 3 AZs conversam muito entre si e saem para a internet. A fatura de transferência cresceu.\n**Pergunta-armadilha:** economizar tráfego custa qual resiliência?",
-   "color": "6"
-  },
-  {
-   "id": "a",
-   "type": "text",
-   "x": 0,
-   "y": 240,
-   "width": 890,
-   "height": 260,
-   "text": "## 🔴 Antes: um NAT para tudo\n```\nAZ-a: [App A] ──► [NAT] ──► internet\nAZ-b: [App B] ───────┘  cruza de AZ\nAZ-c: [App C] ───────┘  cruza de AZ\n```\nPaga transferência para chegar ao NAT em outra AZ, **mais** hora e GB processado do NAT.\nSe a AZ-a cair, B e C **perdem a saída**.",
-   "color": "1"
-  },
-  {
-   "id": "b",
-   "type": "text",
-   "x": 930,
-   "y": 240,
-   "width": 890,
-   "height": 260,
-   "text": "## 🟢 Depois: um NAT zonal por AZ\n```\nAZ-a: [App A] ──► [NAT a] ──► internet\nAZ-b: [App B] ──► [NAT b] ──► internet\nAZ-c: [App C] ──► [NAT c] ──► internet\n```\nTráfego fica na própria AZ e cada AZ sai sozinha.\n**Preço:** mais NATs cobrados por hora.",
-   "color": "4"
-  },
-  {
-   "id": "e1",
-   "type": "text",
-   "x": 0,
-   "y": 620,
-   "width": 580,
-   "height": 180,
-   "text": "### 1️⃣ Endpoints antes do NAT\nPara **S3** e **DynamoDB**, o **Gateway Endpoint** tira esse tráfego do NAT.\nO NAT cobra **processamento por GB**, venha de onde vier.",
-   "color": "4"
-  },
-  {
-   "id": "e2",
-   "type": "text",
-   "x": 620,
-   "y": 620,
-   "width": 580,
-   "height": 180,
-   "text": "### 2️⃣ Preferir a mesma AZ\nRoteamento consciente de zona entre serviços.\n⚠️ Exige capacidade **em cada AZ** e plano para quando a local falhar.",
-   "color": "3"
-  },
-  {
-   "id": "e3",
-   "type": "text",
-   "x": 1240,
-   "y": 620,
-   "width": 580,
-   "height": 180,
-   "text": "### 3️⃣ Balanceador entre zonas\nALB: *cross-zone* ligado no balanceador (pode desligar por *target group*).\nNLB: **desligado** por padrão.\n⚠️ Desligado + AZs desiguais = carga desigual.",
-   "color": "3"
-  },
-  {
-   "id": "calc",
-   "type": "text",
-   "x": 0,
-   "y": 880,
-   "width": 1820,
-   "height": 180,
-   "text": "## 🧮 Como estimar\n```\ncusto mensal entre AZs = GB trocados × (preço de saída + preço de entrada)\n```\nPegue o preço **na tabela da sua Região**. O valor de US$ 0,01/GB por sentido, comum em materiais de estudo, **não foi confirmado** nesta checagem.",
-   "color": "5"
-  },
-  {
-   "id": "peg",
-   "type": "text",
-   "x": 0,
-   "y": 1170,
-   "width": 890,
-   "height": 160,
-   "text": "## 🪤 Pegadinha\nJuntar tudo em **uma AZ** zera o tráfego entre elas e **zera também** a proteção contra queda de AZ.\n\"Mais barato\" na pergunta nunca autoriza ignorar o requisito de disponibilidade.",
-   "color": "1"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 930,
-   "y": 1170,
-   "width": 890,
-   "height": 160,
-   "text": "## 🧱 Limite\nReduzir tráfego não pode quebrar a capacidade de aguentar a perda de uma AZ. Meça antes: nem todo tráfego entre AZs é evitável ou relevante.",
-   "color": "2"
-  },
-  {
-   "id": "des",
-   "type": "text",
-   "x": 0,
-   "y": 1390,
-   "width": 1820,
-   "height": 240,
-   "text": "## 🎯 Desafio (responda antes de abrir)\n1. Uma instância privada baixa 5 TB por mês do S3 pela rota do NAT. Qual a primeira mudança?\n2. Com um NAT só, o que acontece se a AZ dele cair?\n\n> [!success]- Ver respostas\n> 1 Criar um Gateway Endpoint para o S3 e ajustar as rotas.\n> 2 As outras AZs que dependem dele perdem a saída por ele.",
-   "color": "6"
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 1670,
-   "width": 1820,
-   "height": 100,
-   "text": "📚 **Fontes:** [Preço da VPC](https://aws.amazon.com/vpc/pricing/) · [NAT](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html) · [Balanceadores](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)"
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "a",
-   "fromSide": "right",
-   "toNode": "b",
-   "toSide": "left",
-   "label": "refaz"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":140,"text":"# 💸 C1 · Custo do tráfego entre AZs\n**Cenário:** serviços em 3 AZs conversam muito entre si e saem para a internet. A fatura de transferência cresceu.\n**Pergunta-armadilha:** economizar tráfego custa qual resiliência?","color":"6"},
+		{"id":"a","type":"text","x":0,"y":240,"width":890,"height":260,"text":"## 🔴 Antes: um NAT para tudo\n```\nAZ-a: [App A] ──► [NAT] ──► internet\nAZ-b: [App B] ───────┘  cruza de AZ\nAZ-c: [App C] ───────┘  cruza de AZ\n```\nPaga transferência para chegar ao NAT em outra AZ, **mais** hora e GB processado do NAT.\nSe a AZ-a cair, B e C **perdem a saída**.","color":"1"},
+		{"id":"b","type":"text","x":930,"y":240,"width":890,"height":260,"text":"## 🟢 Depois: um NAT zonal por AZ\n```\nAZ-a: [App A] ──► [NAT a] ──► internet\nAZ-b: [App B] ──► [NAT b] ──► internet\nAZ-c: [App C] ──► [NAT c] ──► internet\n```\nTráfego fica na própria AZ e cada AZ sai sozinha.\n**Preço:** mais NATs cobrados por hora.","color":"4"},
+		{"id":"e1","type":"text","x":0,"y":620,"width":580,"height":180,"text":"### 1️⃣ Endpoints antes do NAT\nPara **S3** e **DynamoDB**, o **Gateway Endpoint** tira esse tráfego do NAT.\nO NAT cobra **processamento por GB**, venha de onde vier.","color":"4"},
+		{"id":"e2","type":"text","x":620,"y":620,"width":580,"height":180,"text":"### 2️⃣ Preferir a mesma AZ\nRoteamento consciente de zona entre serviços.\n⚠️ Exige capacidade **em cada AZ** e plano para quando a local falhar.","color":"3"},
+		{"id":"e3","type":"text","x":1240,"y":620,"width":580,"height":180,"text":"### 3️⃣ Balanceador entre zonas\nALB: *cross-zone* ligado no balanceador (pode desligar por *target group*).\nNLB: **desligado** por padrão.\n⚠️ Desligado + AZs desiguais = carga desigual.","color":"3"},
+		{"id":"calc","type":"text","x":0,"y":880,"width":1820,"height":180,"text":"## 🧮 Como estimar\n```\ncusto mensal entre AZs = GB trocados × (preço de saída + preço de entrada)\n```\nPegue o preço **na tabela da sua Região**. O valor de US$ 0,01/GB por sentido, comum em materiais de estudo, **não foi confirmado** nesta checagem.","color":"5"},
+		{"id":"peg","type":"text","x":0,"y":1170,"width":890,"height":160,"text":"## 🪤 Pegadinha\nJuntar tudo em **uma AZ** zera o tráfego entre elas e **zera também** a proteção contra queda de AZ.\n\"Mais barato\" na pergunta nunca autoriza ignorar o requisito de disponibilidade.","color":"1"},
+		{"id":"lim","type":"text","x":930,"y":1170,"width":890,"height":160,"text":"## 🧱 Limite\nReduzir tráfego não pode quebrar a capacidade de aguentar a perda de uma AZ. Meça antes: nem todo tráfego entre AZs é evitável ou relevante.","color":"2"},
+		{"id":"des","type":"text","x":0,"y":1390,"width":1820,"height":240,"text":"## 🎯 Desafio (responda antes de abrir)\n1. Uma instância privada baixa 5 TB por mês do S3 pela rota do NAT. Qual a primeira mudança?\n2. Com um NAT só, o que acontece se a AZ dele cair?\n\n> [!success]- Ver respostas\n> 1 Criar um Gateway Endpoint para o S3 e ajustar as rotas.\n> 2 As outras AZs que dependem dele perdem a saída por ele.","color":"6"},
+		{"id":"fon","type":"text","x":0,"y":1670,"width":1820,"height":100,"text":"📚 **Fontes:** [Preço da VPC](https://aws.amazon.com/vpc/pricing/) · [NAT](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-pricing.html) · [Balanceadores](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html)"}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"a","fromSide":"right","toNode":"b","toSide":"left","label":"refaz"}
+	]
 }
