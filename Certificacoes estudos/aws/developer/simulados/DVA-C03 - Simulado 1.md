@@ -23,16 +23,16 @@ questoes: 65
 - [ ] A. Reduzir o tamanho do lote para 1 mensagem e remover a DLQ, para que uma falha afete somente a própria invocação, aceitando o aumento no número de invocações.
 - [ ] B. Trocar a fila Standard por uma fila FIFO.
 - [ ] C. Aumentar o timeout da função para 15 minutos.
-- [ ] D. Habilitar `ReportBatchItemFailures` no event source mapping e retornar apenas os IDs das mensagens que falharam.
+- [x] D. Habilitar `ReportBatchItemFailures` no event source mapping e retornar apenas os IDs das mensagens que falharam.
 
 **Q2.** Um serviço de pedidos chama de forma síncrona um serviço de estoque. Em picos, o serviço de estoque fica lento e os pedidos falham. O desenvolvedor quer absorver os picos e manter o serviço de pedidos disponível, com a MENOR mudança de código. O que usar?
 - [ ] A. Aumentar o timeout do cliente HTTP do serviço de pedidos.
 - [ ] B. Colocar um Application Load Balancer com várias instâncias na frente do serviço de estoque, mantendo a chamada síncrona entre os dois serviços.
 - [ ] C. Publicar em um tópico Amazon SNS e fazer o estoque consultar o tópico periodicamente.
-- [ ] D. Publicar os pedidos em uma fila Amazon SQS e fazer o serviço de estoque consumir da fila.
+- [x] D. Publicar os pedidos em uma fila Amazon SQS e fazer o serviço de estoque consumir da fila.
 
 **Q3.** Uma aplicação recebe esporadicamente `ProvisionedThroughputExceededException` ao gravar no Amazon DynamoDB durante picos curtos. Qual é a prática recomendada no código?
-- [ ] A. Repetir a requisição com backoff exponencial e jitter.
+- [x] A. Repetir a requisição com backoff exponencial e jitter.
 - [ ] B. Repetir a requisição imediatamente, em um loop sem intervalo, até que a gravação tenha sucesso.
 - [ ] C. Desabilitar o retry automático do SDK para evitar sobrecarga e registrar cada falha no log.
 - [ ] D. Substituir as gravações por um `Scan` prévio da tabela, gravando apenas o que mudou.
@@ -40,18 +40,18 @@ questoes: 65
 **Q4.** Uma API REST do Amazon API Gateway invoca uma Lambda que leva cerca de 45 segundos para processar. Os clientes recebem erro 504. Qual mudança de arquitetura é a MAIS adequada?
 - [ ] A. Trocar a integração para MOCK.
 - [ ] B. Aumentar a memória da função para 10 GB e manter a chamada síncrona, para que o processamento sempre termine dentro do limite da integração.
-- [ ] C. Retornar `202 Accepted` imediatamente e processar o trabalho de forma assíncrona (por exemplo, via SQS ou Step Functions), expondo um endpoint de consulta de status.
+- [x] C. Retornar `202 Accepted` imediatamente e processar o trabalho de forma assíncrona (por exemplo, via SQS ou Step Functions), expondo um endpoint de consulta de status.
 - [ ] D. Habilitar o cache de 3.600 segundos no stage, para que o API Gateway responda enquanto a função ainda processa a requisição.
 
 **Q5.** Um stream do Amazon Kinesis Data Streams recebe eventos de sensores usando o tipo do sensor (3 valores possíveis) como *partition key*. Um shard recebe quase todo o tráfego e há `ProvisionedThroughputExceededException`. O que fazer?
 - [ ] A. Aumentar a retenção do stream para 7 dias, para que os registros rejeitados possam ser reprocessados depois.
-- [ ] B. Usar uma *partition key* de alta cardinalidade, como o ID do dispositivo.
+- [x] B. Usar uma *partition key* de alta cardinalidade, como o ID do dispositivo.
 - [ ] C. Trocar o stream por uma fila SQS Standard com consumidores separados para cada tipo de sensor.
 - [ ] D. Registrar o consumidor com *enhanced fan-out*, para aumentar o limite de gravação disponível no shard sobrecarregado.
 
 **Q6.** Uma tabela DynamoDB em modo provisionado recebe 100 leituras **eventualmente consistentes** por segundo de itens com 9 KB. Quantas RCUs são necessárias?
 - [ ] A. 225
-- [ ] B. 150
+- [x] B. 150
 - [ ] C. 300
 - [ ] D. 450
 
@@ -59,7 +59,7 @@ questoes: 65
 - [ ] A. 125
 - [ ] B. 63
 - [ ] C. 300
-- [ ] D. 150
+- [x] D. 150
 
 **Q8.** Uma tabela DynamoDB tem `orderId` como chave de partição. A aplicação precisa listar frequentemente todos os pedidos de um `customerId`, e hoje faz `Scan` com filtro, que é lento e caro. Qual solução é a MAIS eficiente?
 - [ ] A. Aumentar a capacidade de leitura da tabela.

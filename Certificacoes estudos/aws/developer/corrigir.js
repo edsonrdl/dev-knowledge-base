@@ -44,5 +44,5 @@ function corrigir(n) {
 }
 
 const numero = process.argv[2];
-if (/^[1-5]$/.test(numero)) corrigir(Number(numero));
-else console.log('Uso: node corrigir.js <1-5>');
+if (/^[1-6]$/.test(numero)) corrigir(Number(numero));
+else console.log('Uso: node corrigir.js <1-6>');

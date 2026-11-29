@@ -63,8 +63,21 @@ const bloco = (tipo, texto) => ({ object: 'block', type: tipo, [tipo]: { rich_te
 const titulo = (texto) => [{ type: 'text', text: { content: texto } }];
 const simples = (texto) => texto.replace(/<br\s*\/?>/gi, '\n').replace(/\*\*|`|\*/g, '');
 
+// Linhas viram parágrafos; trechos entre ``` viram um bloco de código.
+function blocosDoEnunciado(texto) {
+  return texto.split(/^```(\w*)\n([\s\S]*?)\n```$/m).reduce((blocos, parte, i, partes) => {
+    if (i % 3 === 0) {
+      blocos.push(...parte.split('\n').filter((l) => l.trim()).map((l) => bloco('paragraph', l)));
+    } else if (i % 3 === 2) {
+      const language = ['javascript', 'python', 'json', 'yaml'].includes(partes[i - 1]) ? partes[i - 1] : 'plain text';
+      blocos.push({ object: 'block', type: 'code', code: { language, rich_text: [{ type: 'text', text: { content: parte } }] } });
+    }
+    return blocos;
+  }, []);
+}
+
 function corpoDaQuestao(q) {
-  const blocos = q.enunciado.split('\n').filter((l) => l.trim()).map((l) => bloco('paragraph', l));
+  const blocos = blocosDoEnunciado(q.enunciado);
   if (q.corretas.length > 1) blocos.push(bloco('paragraph', `**Marque ${q.corretas.length} alternativas.**`));
   for (const o of q.opcoes) blocos.push(bloco('paragraph', `**${o.letra}.** ${o.texto}`));
   return blocos;
@@ -152,7 +165,7 @@ async function criarBancos(paginaId) {
 }
 
 async function main() {
-  const provas = [1, 2, 3, 4, 5].map((n) => ({
+  const provas = [1, 2, 3, 4, 5, 6].map((n) => ({
     n,
     questoes: parseSimulado(fs.readFileSync(path.join(PASTA, `DVA-C03 - Simulado ${n}.md`), 'utf8')),
   }));
