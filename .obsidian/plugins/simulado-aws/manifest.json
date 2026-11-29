@@ -1,9 +1,0 @@
-{
-  "id": "simulado-aws",
-  "name": "Simulado AWS",
-  "version": "1.0.0",
-  "minAppVersion": "1.4.0",
-  "description": "Resolve simulados escritos em Markdown: marque as alternativas, veja a nota e as justificativas no final.",
-  "author": "local",
-  "isDesktopOnly": false
-}

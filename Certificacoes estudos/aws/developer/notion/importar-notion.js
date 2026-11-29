@@ -5,21 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
-const Module = require('module');
-
-// Reaproveita o leitor de simulados do plugin do Obsidian.
-function carregarParser() {
-  const original = Module._load;
-  Module._load = function (nome, ...resto) {
-    if (nome === 'obsidian') return { Plugin: class {}, MarkdownRenderChild: class {} };
-    return original.call(this, nome, ...resto);
-  };
-  try {
-    return require('../../../../.obsidian/plugins/simulado-aws/main.js').parseSimulado;
-  } finally {
-    Module._load = original;
-  }
-}
+const { parseSimulado } = require('../leitor.js');
 
 const PASTA = path.join(__dirname, '..', 'simulados');
 let token = '';
@@ -166,10 +152,9 @@ async function criarBancos(paginaId) {
 }
 
 async function main() {
-  const parse = carregarParser();
   const provas = [1, 2, 3, 4, 5].map((n) => ({
     n,
-    questoes: parse(fs.readFileSync(path.join(PASTA, `DVA-C03 - Simulado ${n}.md`), 'utf8')),
+    questoes: parseSimulado(fs.readFileSync(path.join(PASTA, `DVA-C03 - Simulado ${n}.md`), 'utf8')),
   }));
 
   fs.writeFileSync(DIARIO, '');
