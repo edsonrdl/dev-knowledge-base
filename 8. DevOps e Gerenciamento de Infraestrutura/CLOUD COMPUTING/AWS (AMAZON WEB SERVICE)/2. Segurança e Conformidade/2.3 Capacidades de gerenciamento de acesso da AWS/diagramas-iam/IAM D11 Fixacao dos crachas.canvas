@@ -1,0 +1,420 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🧲 D11 · Fixação dos crachás\nOutros jeitos de **ver** a mesma ideia. No final, um **treino com respostas escondidas**.",
+   "color": "6"
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 0,
+   "y": 230,
+   "width": 1820,
+   "height": 80,
+   "text": "## 👀 Exemplo 1 · A linha do tempo de uma task no ECS",
+   "color": "3"
+  },
+  {
+   "id": "tl",
+   "type": "text",
+   "x": 0,
+   "y": 420,
+   "width": 1820,
+   "height": 370,
+   "text": "```\n  VOCÊ PEDE            PREPARAÇÃO                      EXECUÇÃO\n  \"rode a task\"        (seu código dormindo)           (seu código acordado)\n       │                       │                              │\n       ▼                       ▼                              ▼\n  🧑 você              👔 AGENTE                        👨‍🍳 SEU CÓDIGO\n  precisa de           task EXECUTION role              TASK role\n  iam:PassRole         📦 imagem  🔐 segredo            🗄️ S3  🛢️ DynamoDB\n\n                       falhou aqui?                   falhou aqui?\n                       a task NÃO SOBE                a task sobe, mas o APP dá erro\n```\n📓 Os **logs** do contêiner são enviados pelo agente (execution role no Fargate).",
+   "color": "2"
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 0,
+   "y": 900,
+   "width": 1820,
+   "height": 80,
+   "text": "## 👀 Exemplo 2 · Três cozinhas, quantos crachás?",
+   "color": "3"
+  },
+  {
+   "id": "ec2",
+   "type": "text",
+   "x": 0,
+   "y": 1090,
+   "width": 580,
+   "height": 310,
+   "text": "## 🖥️ EC2\n```\n┌─── máquina ────┐\n│ app A   app B  │\n│    🪪 UM       │\n└────────────────┘\n```\n**Role da instância** (instance profile). Os programas da máquina **compartilham** o crachá, se nada separar.",
+   "color": "5"
+  },
+  {
+   "id": "lam",
+   "type": "text",
+   "x": 620,
+   "y": 1090,
+   "width": 580,
+   "height": 310,
+   "text": "## ⚡ Lambda\n```\n┌── função ──────┐\n│  seu código    │\n│  🪪 execution  │\n└────────────────┘\n```\n**Uma role por função** é a boa prática: cada função com as suas portas.",
+   "color": "3"
+  },
+  {
+   "id": "ecs",
+   "type": "text",
+   "x": 1240,
+   "y": 1090,
+   "width": 580,
+   "height": 310,
+   "text": "## 🐳 ECS Fargate\n```\n👔 agente  🪪 task execution\n   │ prepara\n   ▼\n┌── task ────────┐\n│ código 🪪 task │\n└────────────────┘\n```\n**Dois crachás**, um para cada personagem.",
+   "color": "2"
+  },
+  {
+   "id": "h3",
+   "type": "text",
+   "x": 0,
+   "y": 1510,
+   "width": 1820,
+   "height": 80,
+   "text": "## 👀 Exemplo 3 · Duas portas diferentes: quem ENTRA × o que ela FAZ",
+   "color": "3"
+  },
+  {
+   "id": "in",
+   "type": "text",
+   "x": 0,
+   "y": 1700,
+   "width": 580,
+   "height": 160,
+   "text": "## 🚪 Quem pode CHAMAR a Lambda?\nEx.: o S3 avisa a função quando chega uma fatura.\nIsso é a **política baseada em recurso da própria função**.\n➡️ **não** é a execution role",
+   "color": "1"
+  },
+  {
+   "id": "fn3",
+   "type": "text",
+   "x": 620,
+   "y": 1700,
+   "width": 580,
+   "height": 160,
+   "text": "## ⚡ A função",
+   "color": "3"
+  },
+  {
+   "id": "outd",
+   "type": "text",
+   "x": 1240,
+   "y": 1700,
+   "width": 580,
+   "height": 160,
+   "text": "## 🗝️ O que a Lambda pode FAZER?\nEx.: ler a fatura e gravar no banco.\nIsso é a **execution role**.",
+   "color": "4"
+  },
+  {
+   "id": "sqs",
+   "type": "text",
+   "x": 0,
+   "y": 1970,
+   "width": 1820,
+   "height": 130,
+   "text": "### 📬 Exceção que confunde: Lambda lendo uma fila SQS\nAqui é o Lambda que **vai buscar** as mensagens, e usa a **execution role** para isso (`sqs:ReceiveMessage`, `sqs:DeleteMessage`, `sqs:GetQueueAttributes`).\n**Alguém empurra** para a função → política da função. **A função (o serviço) puxa** → execution role.",
+   "color": "5"
+  },
+  {
+   "id": "h4",
+   "type": "text",
+   "x": 0,
+   "y": 2210,
+   "width": 1820,
+   "height": 80,
+   "text": "## 🩺 Exemplo 4 · Do sintoma ao crachá (o \"pronto-socorro\")",
+   "color": "3"
+  },
+  {
+   "id": "s1",
+   "type": "text",
+   "x": 0,
+   "y": 2400,
+   "width": 580,
+   "height": 160,
+   "text": "## 📦 \"Não consegui baixar a imagem\"\nA task **nem sobe**.\n➡️ **task execution role**\nConfira também a **rede** até o ECR e o nome da imagem.",
+   "color": "2"
+  },
+  {
+   "id": "s2",
+   "type": "text",
+   "x": 620,
+   "y": 2400,
+   "width": 580,
+   "height": 160,
+   "text": "## 🔐 \"Não consegui buscar o segredo\"\nA task **nem sobe**.\n➡️ **task execution role** (`GetSecretValue`, e KMS)",
+   "color": "2"
+  },
+  {
+   "id": "s3",
+   "type": "text",
+   "x": 1240,
+   "y": 2400,
+   "width": 580,
+   "height": 160,
+   "text": "## 🗄️ App rodando: \"AccessDenied\" no S3\nA task **está de pé**.\n➡️ **task role** (e política do bucket e KMS)",
+   "color": "4"
+  },
+  {
+   "id": "s4",
+   "type": "text",
+   "x": 0,
+   "y": 2670,
+   "width": 580,
+   "height": 170,
+   "text": "## ⚡ Função: \"AccessDenied\" no DynamoDB\n➡️ **execution role** da função",
+   "color": "3"
+  },
+  {
+   "id": "s5",
+   "type": "text",
+   "x": 620,
+   "y": 2670,
+   "width": 580,
+   "height": 170,
+   "text": "## 🤝 No deploy: \"não autorizado: iam:PassRole\"\nO problema não está no crachá da aplicação.\n➡️ permissão de **quem está publicando**",
+   "color": "6"
+  },
+  {
+   "id": "s6",
+   "type": "text",
+   "x": 1240,
+   "y": 2670,
+   "width": 580,
+   "height": 170,
+   "text": "## 🕵️ Continua negando mesmo com a porta cadastrada\nProcure um **Deny** em outro lugar: política do recurso, **SCP**, boundary ou chave KMS.",
+   "color": "1"
+  },
+  {
+   "id": "h5",
+   "type": "text",
+   "x": 0,
+   "y": 2950,
+   "width": 1820,
+   "height": 160,
+   "text": "## 🧠 Três frases para decorar\n1. **A trust policy diz quem pega o crachá. A permission policy diz que portas ele abre.**\n2. **No ECS: agente prepara (execution), código trabalha (task).**\n3. **Só importa o crachá de quem está agindo agora.**",
+   "color": "6"
+  },
+  {
+   "id": "h6",
+   "type": "text",
+   "x": 0,
+   "y": 3220,
+   "width": 1820,
+   "height": 80,
+   "text": "## 🎯 Treino · responda **em voz alta, com o motivo**, antes de abrir",
+   "color": "3"
+  },
+  {
+   "id": "q1",
+   "type": "text",
+   "x": 0,
+   "y": 3410,
+   "width": 890,
+   "height": 150,
+   "text": "**1.** No Fargate, a task não sobe: falha ao puxar a imagem do ECR. Qual role revisar?",
+   "color": "5"
+  },
+  {
+   "id": "a1",
+   "type": "text",
+   "x": 930,
+   "y": 3410,
+   "width": 890,
+   "height": 150,
+   "text": "> [!success]- Resposta 1\n> A **task execution role**. É o agente que puxa a imagem, antes de o seu código existir. Confira também a rede e o nome da imagem.\n",
+   "color": "4"
+  },
+  {
+   "id": "q2",
+   "type": "text",
+   "x": 0,
+   "y": 3670,
+   "width": 890,
+   "height": 120,
+   "text": "**2.** O contêiner subiu e o código recebe AccessDenied ao gravar no DynamoDB.",
+   "color": "5"
+  },
+  {
+   "id": "a2",
+   "type": "text",
+   "x": 930,
+   "y": 3670,
+   "width": 890,
+   "height": 120,
+   "text": "> [!success]- Resposta 2\n> A **task role**: quem está agindo é o seu código.\n",
+   "color": "4"
+  },
+  {
+   "id": "q3",
+   "type": "text",
+   "x": 0,
+   "y": 3900,
+   "width": 890,
+   "height": 150,
+   "text": "**3.** Alguém colocou `dynamodb:PutItem` na task execution role. O app vai gravar?",
+   "color": "5"
+  },
+  {
+   "id": "a3",
+   "type": "text",
+   "x": 930,
+   "y": 3900,
+   "width": 890,
+   "height": 150,
+   "text": "> [!success]- Resposta 3\n> **Não** por essa permissão: o contêiner não usa a execution role. A permissão deve ir para a **task role**.\n",
+   "color": "4"
+  },
+  {
+   "id": "q4",
+   "type": "text",
+   "x": 0,
+   "y": 4160,
+   "width": 890,
+   "height": 120,
+   "text": "**4.** A Lambda lê o S3 e grava no DynamoDB. Quantas roles você cria para a função?",
+   "color": "5"
+  },
+  {
+   "id": "a4",
+   "type": "text",
+   "x": 930,
+   "y": 4160,
+   "width": 890,
+   "height": 120,
+   "text": "> [!success]- Resposta 4\n> **Uma**: a execution role, com as duas permissões (e as de log).\n",
+   "color": "4"
+  },
+  {
+   "id": "q5",
+   "type": "text",
+   "x": 0,
+   "y": 4390,
+   "width": 890,
+   "height": 150,
+   "text": "**5.** O desenvolvedor lê o bucket pelo notebook, mas a Lambda não lê.",
+   "color": "5"
+  },
+  {
+   "id": "a5",
+   "type": "text",
+   "x": 930,
+   "y": 4390,
+   "width": 890,
+   "height": 150,
+   "text": "> [!success]- Resposta 5\n> Cada um usa **um crachá**. Falta a porta na **execution role** da Lambda (confira também a política do bucket e o KMS).\n",
+   "color": "4"
+  },
+  {
+   "id": "q6",
+   "type": "text",
+   "x": 0,
+   "y": 4650,
+   "width": 890,
+   "height": 150,
+   "text": "**6.** A senha do banco foi trocada no Secrets Manager. O contêiner que já está rodando usa a nova?",
+   "color": "5"
+  },
+  {
+   "id": "a6",
+   "type": "text",
+   "x": 930,
+   "y": 4650,
+   "width": 890,
+   "height": 150,
+   "text": "> [!success]- Resposta 6\n> Não, se ela foi **injetada na inicialização**. É preciso uma **nova task** ou *force new deployment*. (Um código que busca o segredo em tempo de execução usaria a **task role**.)\n",
+   "color": "4"
+  },
+  {
+   "id": "q7",
+   "type": "text",
+   "x": 0,
+   "y": 4910,
+   "width": 890,
+   "height": 150,
+   "text": "**7.** Seu **código** passa a chamar o Secrets Manager por conta própria. Onde vai a permissão?",
+   "color": "5"
+  },
+  {
+   "id": "a7",
+   "type": "text",
+   "x": 930,
+   "y": 4910,
+   "width": 890,
+   "height": 150,
+   "text": "> [!success]- Resposta 7\n> Na **task role**: agora quem está agindo é o código. A regra não é \"segredo = execution role\", e sim **quem busca**.\n",
+   "color": "4"
+  },
+  {
+   "id": "q8",
+   "type": "text",
+   "x": 0,
+   "y": 5170,
+   "width": 890,
+   "height": 150,
+   "text": "**8.** O S3 deve acionar a Lambda quando chegar uma fatura. Basta mexer na execution role?",
+   "color": "5"
+  },
+  {
+   "id": "a8",
+   "type": "text",
+   "x": 930,
+   "y": 5170,
+   "width": 890,
+   "height": 150,
+   "text": "> [!success]- Resposta 8\n> **Não.** Quem autoriza o S3 a **chamar** a função é a **política da função**. A execution role cuida do que a função **faz** depois.\n",
+   "color": "4"
+  },
+  {
+   "id": "rev",
+   "type": "text",
+   "x": 0,
+   "y": 5430,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🔁 Como fixar de verdade\n**Hoje:** responda o treino. **Amanhã:** desenhe de memória o app das faturas nos dois serviços. **Em 3 dias:** explique em voz alta para alguém. **Em 7 dias:** refaça o treino. **Errou?** Volte à pergunta: *quem está agindo?*",
+   "color": "1"
+  },
+  {
+   "id": "nav",
+   "type": "text",
+   "x": 0,
+   "y": 5670,
+   "width": 1820,
+   "height": 70,
+   "text": "◀️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-iam/IAM D10 Faturas Lambda x ECS.canvas|D10 · O app das faturas]] · [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-iam/IAM D9 Crachas Lambda e ECS.canvas|D9 · Os crachás]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 5850,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 As permissões do ECS e o comportamento do segredo injetado seguem as fontes do D10. **De conhecimento geral:** a política baseada em recurso da função, as ações da fila SQS, o compartilhamento da role em EC2, o roteiro de sintomas e o plano de revisão."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "in",
+   "fromSide": "right",
+   "toNode": "fn3",
+   "toSide": "left",
+   "label": "entra"
+  },
+  {
+   "id": "e1",
+   "fromNode": "fn3",
+   "fromSide": "right",
+   "toNode": "outd",
+   "toSide": "left",
+   "label": "age"
+  }
+ ]
+}

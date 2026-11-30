@@ -1,0 +1,374 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🧾 D10 · O app das faturas: Lambda × ECS Fargate\nO **mesmo trabalho** (ler a fatura no S3 e gravar no DynamoDB) em dois serviços.\n❓ Pergunta-chave: **quem está agindo: o agente ou o meu código?**",
+   "color": "6"
+  },
+  {
+   "id": "h1",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 1820,
+   "height": 110,
+   "text": "## ⚡ CENÁRIO 1 · Lambda: **uma role só**\nA função é acionada, **lê** o arquivo no S3 e **grava** no DynamoDB. Quem faz: **o seu código**.",
+   "color": "3"
+  },
+  {
+   "id": "l_s3",
+   "type": "text",
+   "x": 0,
+   "y": 470,
+   "width": 580,
+   "height": 130,
+   "text": "## 🗄️ S3\nA **fatura** está aqui.",
+   "color": "4"
+  },
+  {
+   "id": "l_fn",
+   "type": "text",
+   "x": 620,
+   "y": 470,
+   "width": 580,
+   "height": 130,
+   "text": "## ⚡ Lambda\n🪪 **execution role**\n👨‍💻 seu código",
+   "color": "3"
+  },
+  {
+   "id": "l_db",
+   "type": "text",
+   "x": 1240,
+   "y": 470,
+   "width": 580,
+   "height": 130,
+   "text": "## 🛢️ DynamoDB\nO resultado é gravado aqui.",
+   "color": "4"
+  },
+  {
+   "id": "l_log",
+   "type": "text",
+   "x": 0,
+   "y": 710,
+   "width": 1820,
+   "height": 110,
+   "text": "### 📓 CloudWatch Logs\nOs logs da função também dependem de permissões **dessa mesma role**.",
+   "color": "5"
+  },
+  {
+   "id": "l1",
+   "type": "text",
+   "x": 0,
+   "y": 930,
+   "width": 580,
+   "height": 360,
+   "text": "## ① Trust policy\n```json\n{ \"Effect\": \"Allow\",\n  \"Principal\": {\n    \"Service\": \"lambda.amazonaws.com\" },\n  \"Action\": \"sts:AssumeRole\" }\n```\n\"O **Lambda** pode pegar este crachá.\"",
+   "color": "2"
+  },
+  {
+   "id": "l2",
+   "type": "text",
+   "x": 620,
+   "y": 930,
+   "width": 580,
+   "height": 360,
+   "text": "## ② Portas do crachá\n```json\n[\n { \"Effect\": \"Allow\",\n   \"Action\": \"s3:GetObject\",\n   \"Resource\": \"arn:...:faturas/*\" },\n { \"Effect\": \"Allow\",\n   \"Action\": \"dynamodb:PutItem\",\n   \"Resource\": \"arn:...:table/Faturas\" }\n]\n```\nUm bloco por serviço, cada um com **o seu recurso**.",
+   "color": "4"
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 1240,
+   "y": 930,
+   "width": 580,
+   "height": 360,
+   "text": "## ③ Logs e associação\nPara os logs, a política pronta **AWSLambdaBasicExecutionRole** tem:\n`logs:CreateLogGroup`\n`logs:CreateLogStream`\n`logs:PutLogEvents`\nDepois, associe a role à função no campo **Role**.",
+   "color": "5"
+  },
+  {
+   "id": "h2",
+   "type": "text",
+   "x": 0,
+   "y": 1400,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🐳 CENÁRIO 2 · O mesmo app no ECS Fargate: **duas roles**\nAgora há um contêiner, e **dois momentos** diferentes.",
+   "color": "3"
+  },
+  {
+   "id": "m1",
+   "type": "text",
+   "x": 0,
+   "y": 1620,
+   "width": 1820,
+   "height": 80,
+   "text": "## ⏳ MOMENTO 1 · A task está iniciando (seu código AINDA NÃO RODOU)",
+   "color": "2"
+  },
+  {
+   "id": "ag",
+   "type": "text",
+   "x": 0,
+   "y": 1810,
+   "width": 1820,
+   "height": 130,
+   "text": "## 👔 Agente do ECS / Fargate\n🪪 **task execution role** → campo `executionRoleArn`\n\"Eu **preparo o ambiente**.\"",
+   "color": "2"
+  },
+  {
+   "id": "ecr",
+   "type": "text",
+   "x": 0,
+   "y": 2050,
+   "width": 580,
+   "height": 110,
+   "text": "### 📦 ① Puxa a imagem\n**ECR**",
+   "color": "2"
+  },
+  {
+   "id": "sm",
+   "type": "text",
+   "x": 620,
+   "y": 2050,
+   "width": 580,
+   "height": 110,
+   "text": "### 🔐 ② Busca a senha do banco\n**Secrets Manager**",
+   "color": "2"
+  },
+  {
+   "id": "cw",
+   "type": "text",
+   "x": 1240,
+   "y": 2050,
+   "width": 580,
+   "height": 110,
+   "text": "### 📓 ③ Cria o log stream e envia logs\n**CloudWatch Logs**",
+   "color": "2"
+  },
+  {
+   "id": "m2",
+   "type": "text",
+   "x": 0,
+   "y": 2270,
+   "width": 1820,
+   "height": 80,
+   "text": "## ▶️ MOMENTO 2 · O contêiner está rodando",
+   "color": "4"
+  },
+  {
+   "id": "e_s3",
+   "type": "text",
+   "x": 0,
+   "y": 2460,
+   "width": 580,
+   "height": 130,
+   "text": "## 🗄️ S3\nA **fatura** está aqui.",
+   "color": "4"
+  },
+  {
+   "id": "e_app",
+   "type": "text",
+   "x": 620,
+   "y": 2460,
+   "width": 580,
+   "height": 130,
+   "text": "## 👨‍🍳 Seu código no contêiner\n🪪 **task role** → campo `taskRoleArn`\n\"Eu **faço o trabalho**.\"",
+   "color": "4"
+  },
+  {
+   "id": "e_db",
+   "type": "text",
+   "x": 1240,
+   "y": 2460,
+   "width": 580,
+   "height": 130,
+   "text": "## 🛢️ DynamoDB\nO resultado é gravado aqui.",
+   "color": "4"
+  },
+  {
+   "id": "td",
+   "type": "text",
+   "x": 0,
+   "y": 2700,
+   "width": 890,
+   "height": 330,
+   "text": "## 📄 Na task definition\n```json\n{\n  \"family\": \"processa-faturas\",\n  \"executionRoleArn\":\n    \"arn:aws:iam::123456789012:role/ExecucaoAgente\",\n  \"taskRoleArn\":\n    \"arn:aws:iam::123456789012:role/CodigoApp\"\n}\n```\nTrecho: uma definição real tem também os contêineres e outros campos.",
+   "color": "6"
+  },
+  {
+   "id": "tr",
+   "type": "text",
+   "x": 930,
+   "y": 2700,
+   "width": 890,
+   "height": 330,
+   "text": "## 📋 Trust policy das DUAS roles\n```json\n{ \"Effect\": \"Allow\",\n  \"Principal\": {\n    \"Service\": \"ecs-tasks.amazonaws.com\" },\n  \"Action\": \"sts:AssumeRole\" }\n```\nA **lista da portaria é igual**. O que muda são as **portas** de cada crachá e **quem** o usa.",
+   "color": "2"
+  },
+  {
+   "id": "r_ag",
+   "type": "text",
+   "x": 0,
+   "y": 3140,
+   "width": 890,
+   "height": 360,
+   "text": "## 👔 ExecucaoAgente\n**Imagem:**\n`ecr:GetAuthorizationToken`\n`ecr:BatchCheckLayerAvailability`\n`ecr:GetDownloadUrlForLayer`\n`ecr:BatchGetImage`\n**Logs:**\n`logs:CreateLogStream`\n`logs:PutLogEvents`\n☝️ Essas **6** são a política pronta **AmazonECSTaskExecutionRolePolicy**.\n➕ **Adicione você:** `secretsmanager:GetSecretValue` no segredo (e `kms:Decrypt` se a chave KMS for sua).",
+   "color": "2"
+  },
+  {
+   "id": "r_app",
+   "type": "text",
+   "x": 930,
+   "y": 3140,
+   "width": 890,
+   "height": 360,
+   "text": "## 👨‍🍳 CodigoApp\n`s3:GetObject`\nnas faturas\n\n`dynamodb:PutItem`\nna tabela\n\nSó o que **o seu código** faz.\n\n✂️ Evite `ecr:*` e `logs:*`: dão muito mais do que o agente precisa, como **apagar** coisas.",
+   "color": "4"
+  },
+  {
+   "id": "why",
+   "type": "text",
+   "x": 0,
+   "y": 3610,
+   "width": 1820,
+   "height": 80,
+   "text": "## 🧠 Por que separar? Menor privilégio. E se alguém INVADIR o seu código?",
+   "color": "6"
+  },
+  {
+   "id": "ok",
+   "type": "text",
+   "x": 0,
+   "y": 3800,
+   "width": 890,
+   "height": 130,
+   "text": "## ✅ Com duas roles\nO invasor usa o crachá **do código**: alcança **S3 e DynamoDB**, nos limites dele.\nPela documentação, as permissões da execution role **não ficam disponíveis para os contêineres**.",
+   "color": "4"
+  },
+  {
+   "id": "ruim",
+   "type": "text",
+   "x": 930,
+   "y": 3800,
+   "width": 890,
+   "height": 130,
+   "text": "## ❌ Com tudo em uma role só no código\nO invasor ganharia **tudo junto**: puxar imagens, **ler segredos** que ela alcance, mexer em logs, além de S3 e DynamoDB.",
+   "color": "1"
+  },
+  {
+   "id": "cuid",
+   "type": "text",
+   "x": 0,
+   "y": 4040,
+   "width": 1820,
+   "height": 130,
+   "text": "## ⚠️ O que a separação NÃO protege\nA senha do banco **injetada no contêiner** (variável de ambiente) já está **dentro** dele: quem invadir o código **consegue lê-la**, mesmo sem ter `secretsmanager:GetSecretValue`.\nEla é injetada **quando o contêiner inicia**. Se for trocada, o contêiner **não recebe a nova** sozinho: é preciso uma **nova task** (ou *force new deployment* no service).",
+   "color": "1"
+  },
+  {
+   "id": "tab",
+   "type": "text",
+   "x": 0,
+   "y": 4280,
+   "width": 1820,
+   "height": 210,
+   "text": "## 📊 Resumo\n| Situação | Serviço | Role | Onde configuro |\n|---|---|---|---|\n| Código lê S3 e grava DynamoDB | Lambda | **Execution role** | campo **Role** |\n| Agente puxa imagem, busca segredo, envia logs | ECS | **Task execution role** | `executionRoleArn` |\n| Código lê S3 e grava DynamoDB | ECS | **Task role** | `taskRoleArn` |",
+   "color": "5"
+  },
+  {
+   "id": "regra",
+   "type": "text",
+   "x": 0,
+   "y": 4600,
+   "width": 1820,
+   "height": 170,
+   "text": "# 🎯 Regra para não errar\n**É o agente do ECS?** ➡️ `executionRoleArn`\n**É o meu código no ECS?** ➡️ `taskRoleArn`\n**É o meu código na Lambda?** ➡️ campo **Role**",
+   "color": "6"
+  },
+  {
+   "id": "next",
+   "type": "text",
+   "x": 0,
+   "y": 4880,
+   "width": 1820,
+   "height": 100,
+   "text": "▶️ Agora **fixe** com mais exemplos e um treino: [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-iam/IAM D11 Fixacao dos crachas.canvas|D11 · Fixação dos crachás]]\n◀️ A metáfora: [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-iam/IAM D9 Crachas Lambda e ECS.canvas|D9 · Os crachás]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 5090,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Política da task execution role](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonECSTaskExecutionRolePolicy.html) · [Task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) · [Task role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) · [Segredos no contêiner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html) · [Política básica do Lambda](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSLambdaBasicExecutionRole.html)\nQue o invasor consegue ler o segredo já injetado é consequência de ele estar dentro do contêiner. Os ARNs são fictícios e abreviados."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "l_s3",
+   "fromSide": "right",
+   "toNode": "l_fn",
+   "toSide": "left",
+   "label": "① lê"
+  },
+  {
+   "id": "e1",
+   "fromNode": "l_fn",
+   "fromSide": "right",
+   "toNode": "l_db",
+   "toSide": "left",
+   "label": "② grava"
+  },
+  {
+   "id": "e2",
+   "fromNode": "l_fn",
+   "fromSide": "bottom",
+   "toNode": "l_log",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "ag",
+   "fromSide": "bottom",
+   "toNode": "ecr",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "ag",
+   "fromSide": "bottom",
+   "toNode": "sm",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "ag",
+   "fromSide": "bottom",
+   "toNode": "cw",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "fromNode": "e_s3",
+   "fromSide": "right",
+   "toNode": "e_app",
+   "toSide": "left",
+   "label": "④ lê"
+  },
+  {
+   "id": "e7",
+   "fromNode": "e_app",
+   "fromSide": "right",
+   "toNode": "e_db",
+   "toSide": "left",
+   "label": "⑤ grava"
+  }
+ ]
+}
