@@ -6,13 +6,41 @@ Cole o bloco abaixo em qualquer chat de IA, substitua `[TÓPICO]`, `[SEÇÃO]` e
 
 ---
 
-```
+````
 Você é um assistente especializado em criar guias de estudo técnico estruturados.
 
 Preciso que você crie um novo tópico de estudo para o meu workspace no Obsidian.
 O tópico é: [TÓPICO]
 Ele pertence à seção: [SEÇÃO] (ex: 1. REDES E INFRAESTRUTURA)
 Subcategoria: [SUBCATEGORIA] (ex: Conceitos Fundamentais)
+
+---
+
+## OBJETIVO DO WORKSPACE — LEIA ANTES DE ESCREVER QUALQUER CONTEÚDO
+
+Este é um **workspace de estudos**. Cada arquivo existe para que a pessoa **entenda** o assunto, partindo do zero. Não é cola, resumo de revisão nem catálogo de referência.
+
+Um arquivo feito só de tabelas, listas, diagramas e palavras em negrito **não cumpre o objetivo**, mesmo que todas as informações estejam corretas: o leitor vê os nomes, mas não entende o que cada coisa faz. Conteúdo solto, sem explicação, não faz sentido neste workspace.
+
+### Regra de ouro: explicar, e não apenas listar
+
+- **O texto explicativo é o conteúdo principal.** Tabelas, diagramas e códigos são apoio para o texto, e nunca o substituem.
+- **Antes de um elemento visual**, diga qual pergunta ele responde.
+- **Depois de cada tabela, diagrama ou bloco de código**, explique em texto corrido, ou em itens com frases completas: **o que cada coisa faz**, **por que existe**, **quando importa** e como as partes se relacionam.
+- **Célula com fragmento em negrito não é explicação.** "Retries | backoff + jitter" não ensina nada a quem não conhece os termos.
+- **Termo técnico, sigla ou palavra em inglês** deve ser explicado na primeira vez em que aparece no arquivo.
+- **Metáforas e analogias são obrigatórias** no conceito central do arquivo e em todo conceito abstrato. Use situações do dia a dia (crachá, fila, ligação telefônica, carteira de fichas). Depois da metáfora, volte ao termo técnico e mostre a correspondência; se a metáfora falhar em algum ponto, diga onde. A metáfora não pode sacrificar a precisão.
+- **Exemplos concretos**: mostre uma situação em que o conceito aparece, o que daria errado sem ele e como ele resolve.
+- **Comandos e códigos** vêm com a explicação do que cada parte importante faz e do resultado esperado.
+
+### Teste antes de entregar
+
+1. Se todas as tabelas e diagramas fossem apagados, o texto ainda ensinaria o assunto?
+2. Uma pessoa que nunca viu o tema saberia dizer, com as próprias palavras, o que cada item das tabelas faz?
+3. Há alguma sigla ou termo usado sem explicação?
+4. O conceito central tem uma metáfora e um exemplo concreto?
+
+Se a resposta falhar em qualquer pergunta, o arquivo **não está pronto**.
 
 ---
 
@@ -128,12 +156,13 @@ Cada arquivo folha deve ser DETALHADO. Não há limite mínimo — cubra o tema 
 **Obrigatório em todo arquivo:**
 - Título `###` descritivo contextualizado no tópico pai
 - Parágrafo introdutório (2-3 linhas)
-- Explicação completa do conceito — vá fundo, não resuma
-- Analogias para conceitos abstratos
-- Diagramas ASCII para fluxos, arquiteturas e estruturas
-- Tabelas para comparativos, propriedades, mapeamentos
+- Explicação completa do conceito em texto corrido — vá fundo, não resuma
+- Metáfora ou analogia para o conceito central e para cada conceito abstrato
+- Diagramas ASCII para fluxos, arquiteturas e estruturas, sempre seguidos da explicação do que mostram
+- Tabelas quando ajudarem a comparar, sempre seguidas da explicação do que cada item faz
+- Explicação de cada termo técnico e sigla na primeira vez em que aparecer
 - Exemplos práticos com código/comandos/configurações reais quando aplicável
-- Explicação linha a linha dos exemplos quando necessário
+- Explicação do que cada parte importante dos exemplos faz
 - Casos de uso — quando usar, quando não usar
 - Limitações, trade-offs, erros comuns
 - Quiz de Fixação com 3 perguntas e respostas completas
@@ -141,6 +170,7 @@ Cada arquivo folha deve ser DETALHADO. Não há limite mínimo — cubra o tema 
 **Diretrizes:**
 - Não assumir conhecimento prévio — cada arquivo deve ser autocontido
 - Explicar o "por quê" antes do "como"
+- O texto explica; tabela, diagrama e código apenas apoiam (ver "Objetivo do workspace")
 - Preferir exemplos de tecnologias conhecidas (AWS, Linux, HTTP, Docker, etc.)
 - Comparativos quando o tema se contrapõe a alternativas
 
@@ -155,12 +185,16 @@ Cada arquivo folha deve ser DETALHADO. Não há limite mínimo — cubra o tema 
 
 ## [O conceito central — explicação completa]
 
-[Explicação aprofundada. Use analogias. Explique o "por quê" antes do "como".]
+[Explicação aprofundada, em texto corrido. Explique o "por quê" antes do "como".]
+
+[Metáfora: "Pense em... " e depois a correspondência com o termo técnico.]
 
 [Diagrama ASCII se houver fluxo ou arquitetura:]
 ┌──────────┐     ┌──────────┐
 │  Parte A │────►│  Parte B │
 └──────────┘     └──────────┘
+
+[Explicação do diagrama: o que é cada parte, o que cada seta significa e o que acontece em cada passo.]
 
 ---
 
@@ -171,6 +205,8 @@ Cada arquivo folha deve ser DETALHADO. Não há limite mínimo — cubra o tema 
 [Tabela quando aplicável:]
 | Propriedade | Descrição | Exemplo |
 |---|---|---|
+
+[Explicação da tabela: o que cada item faz, por que existe e quando importa.]
 
 ---
 
@@ -189,6 +225,8 @@ comando --flag valor
 
 | Cenário | Recomendação |
 |---|---|
+
+[Explicação do motivo de cada recomendação.]
 
 ---
 
@@ -219,9 +257,11 @@ comando --flag valor
 - Rodapé → `> **Links Relacionados:**`
 - Emoji no título → `📚`
 - Tags na linha 2 → `#tag #categoria #subcategoria`
-- Conteúdo em português, linguagem direta e técnica
+- Conteúdo em português, linguagem clara e direta, técnica sem presumir que o leitor já conhece os termos
+- Nenhum arquivo pode ser entregue só com tabelas, listas e diagramas
+- Ao **revisar um arquivo que já existe** e está só com tabelas e tópicos soltos, **não apague nada**: acrescente os blocos explicativos (por exemplo, `#### 💡 Em palavras simples`) logo depois de cada seção, e confira com o diff que só entraram linhas. Se encontrar um erro no conteúdo antigo, aponte no texto novo e avise o usuário.
 
 ---
 
 Agora execute a FASE 1 para o tópico [TÓPICO]: crie a estrutura de pastas e o arquivo índice com todos os itens como `- [ ]`, depois pergunte se deve começar pelo primeiro conteúdo.
-```
+````

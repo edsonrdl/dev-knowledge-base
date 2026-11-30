@@ -9,6 +9,34 @@ Quando o usuário disser **"crie o tópico [Nome]"**, a IA deve seguir exatament
 
 ---
 
+## OBJETIVO DO WORKSPACE — LEIA ANTES DE ESCREVER QUALQUER CONTEÚDO
+
+Este é um **workspace de estudos**. Cada arquivo existe para que a pessoa **entenda** o assunto, partindo do zero. Não é cola, resumo de revisão nem catálogo de referência.
+
+Um arquivo feito só de tabelas, listas, diagramas e palavras em negrito **não cumpre o objetivo**, mesmo que todas as informações estejam corretas: o leitor vê os nomes, mas não entende o que cada coisa faz. Conteúdo solto, sem explicação, não faz sentido neste workspace.
+
+### Regra de ouro: explicar, e não apenas listar
+
+- **O texto explicativo é o conteúdo principal.** Tabelas, diagramas e códigos são apoio para o texto, e nunca o substituem.
+- **Antes de um elemento visual**, diga qual pergunta ele responde.
+- **Depois de cada tabela, diagrama ou bloco de código**, explique em texto corrido, ou em itens com frases completas: **o que cada coisa faz**, **por que existe**, **quando importa** e como as partes se relacionam.
+- **Célula com fragmento em negrito não é explicação.** "Retries | backoff + jitter" não ensina nada a quem não conhece os termos.
+- **Termo técnico, sigla ou palavra em inglês** deve ser explicado na primeira vez em que aparece no arquivo.
+- **Metáforas e analogias são obrigatórias** no conceito central do arquivo e em todo conceito abstrato. Use situações do dia a dia (crachá, fila, ligação telefônica, carteira de fichas). Depois da metáfora, volte ao termo técnico e mostre a correspondência; se a metáfora falhar em algum ponto, diga onde. A metáfora não pode sacrificar a precisão.
+- **Exemplos concretos**: mostre uma situação em que o conceito aparece, o que daria errado sem ele e como ele resolve.
+- **Comandos e códigos** vêm com a explicação do que cada parte importante faz e do resultado esperado.
+
+### Teste antes de entregar
+
+1. Se todas as tabelas e diagramas fossem apagados, o texto ainda ensinaria o assunto?
+2. Uma pessoa que nunca viu o tema saberia dizer, com as próprias palavras, o que cada item das tabelas faz?
+3. Há alguma sigla ou termo usado sem explicação?
+4. O conceito central tem uma metáfora e um exemplo concreto?
+
+Se a resposta falhar em qualquer pergunta, o arquivo **não está pronto**.
+
+---
+
 ## Hierarquia do Workspace
 
 ```
@@ -141,10 +169,11 @@ Cada arquivo folha deve ser **detalhado e didático**. Não há limite mínimo d
 |---|---|
 | **Título descritivo** (`###`) | Contextualiza o arquivo dentro do tópico pai |
 | **Parágrafo introdutório** | 2-3 linhas situando o conteúdo |
-| **Explicação principal** | Conceito explicado com clareza, sem superficialidade |
-| **Analogias** | Quando o conceito for abstrato, use analogia concreta |
-| **Diagramas ASCII** | Para fluxos, arquiteturas, comparativos visuais |
-| **Tabelas** | Para comparativos, listas de propriedades, mapeamentos |
+| **Explicação principal** | Texto corrido que ensina o conceito, sem superficialidade. É o conteúdo principal do arquivo |
+| **Metáforas e analogias** | Obrigatórias no conceito central e em cada conceito abstrato, com a volta ao termo técnico |
+| **Termos explicados** | Cada sigla e termo técnico é explicado na primeira vez em que aparece |
+| **Diagramas ASCII** | Para fluxos, arquiteturas e comparativos visuais, sempre seguidos da explicação do que mostram |
+| **Tabelas** | Quando ajudarem a comparar, sempre seguidas da explicação do que cada item faz |
 | **Exemplos práticos** | Código, comandos, configurações reais quando aplicável |
 | **Casos de uso / Quando usar** | Contexto de aplicação real |
 | **Erros comuns / Limitações** | O que não fazer, armadilhas, trade-offs |
@@ -157,6 +186,7 @@ Cada arquivo folha deve ser **detalhado e didático**. Não há limite mínimo d
 - **Exemplos reais** — preferir exemplos de tecnologias conhecidas (AWS, Linux, HTTP, etc.)
 - **Diagramas sempre que houver fluxo ou arquitetura** envolvida
 - **Comparativos** quando o tema se contrapõe a alternativas
+- **O texto explica; o visual apoia** — vale a regra de ouro da seção "Objetivo do workspace"
 
 ---
 
@@ -273,14 +303,17 @@ Para cada item `N.N.N.N.` no índice, criar um arquivo `.md` **detalhado** após
 
 ## [Seção principal — o conceito central]
 
-[Explicação completa e aprofundada. Não resumir — detalhar.
-Use analogias quando o conceito for abstrato.
+[Explicação completa e aprofundada, em texto corrido. Não resumir — detalhar.
 Explique o "por quê" antes do "como".]
+
+[Metáfora: "Pense em..." e depois a correspondência com o termo técnico.]
 
 [Diagrama ASCII se houver fluxo, arquitetura ou estrutura:]
 ```
 [diagrama]
 ```
+
+[Explicação do diagrama: o que é cada parte, o que cada seta significa e o que acontece em cada passo.]
 
 ---
 
@@ -292,6 +325,8 @@ Explique o "por quê" antes do "como".]
 
 | Propriedade | Valor | Descrição |
 |---|---|---|
+
+[Explicação da tabela: o que cada item faz, por que existe e quando importa.]
 
 ---
 
@@ -312,6 +347,8 @@ Explique o "por quê" antes do "como".]
 
 | Aspecto | Opção A | Opção B |
 |---|---|---|
+
+[Explicação das diferenças e de como escolher.]
 
 ---
 
@@ -453,6 +490,7 @@ Quando a pasta do tópico já tem arquivos soltos (rascunhos, relatórios colado
 3. **Arquivo grande com várias seções** → dividir em uma folha por seção, promovendo o primeiro `##` a título `###` e rebaixando os demais níveis.
 4. **Não duplicar** temas que já têm item próprio no Glossário geral; citar em `Links Relacionados`.
 5. **Marcar `[x]` só com link válido.** Folha migrada sem quiz e sem os demais elementos do padrão deve ser listada como pendente de revisão.
+6. **Conteúdo sem explicação:** Ao **revisar um arquivo que já existe** e está só com tabelas e tópicos soltos, **não apague nada**: acrescente os blocos explicativos (por exemplo, `#### 💡 Em palavras simples`) logo depois de cada seção, e confira com o diff que só entraram linhas. Se encontrar um erro no conteúdo antigo, aponte no texto novo e avise o usuário.
 
 ## Restrições de nome e caminho (Windows)
 
