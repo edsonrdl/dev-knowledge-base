@@ -1,0 +1,217 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🔑 S7 · AWS KMS (chaves de criptografia)\n**Pergunta:** onde ficam as chaves e **quem pode usá-las**?\n**Metáfora:** um **chaveiro-mestre guardado**: você pede que ele use a chave, mas ela não sai da sala.",
+   "color": "6"
+  },
+  {
+   "id": "why",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 1820,
+   "height": 130,
+   "text": "## ✉️ Envelope encryption: por que duas chaves?\nA chamada direta `Encrypt` aceita pouco dado (**até 4.096 bytes** com chave simétrica). Para arquivos grandes usa-se uma **data key**.\n**Metáfora:** você tranca o documento em uma caixa com uma chave pequena e depois **tranca essa chave** no cofre.",
+   "color": "3"
+  },
+  {
+   "id": "c1",
+   "type": "text",
+   "x": 0,
+   "y": 490,
+   "width": 425,
+   "height": 130,
+   "text": "## ① Pede uma data key\nSua aplicação chama `GenerateDataKey`.",
+   "color": "5"
+  },
+  {
+   "id": "c2",
+   "type": "text",
+   "x": 465,
+   "y": 490,
+   "width": 425,
+   "height": 130,
+   "text": "## ② KMS devolve DUAS cópias\n🔓 data key **em texto aberto**\n🔒 data key **cifrada** pela chave KMS",
+   "color": "6"
+  },
+  {
+   "id": "c3",
+   "type": "text",
+   "x": 930,
+   "y": 490,
+   "width": 425,
+   "height": 130,
+   "text": "## ③ Cifra os dados\n**Fora do KMS**, com a cópia aberta.",
+   "color": "4"
+  },
+  {
+   "id": "c4",
+   "type": "text",
+   "x": 1395,
+   "y": 490,
+   "width": 425,
+   "height": 130,
+   "text": "## ④ Guarda e descarta\nSalva **dados cifrados + data key cifrada** e apaga a cópia aberta da memória.",
+   "color": "4"
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 0,
+   "y": 730,
+   "width": 580,
+   "height": 110,
+   "text": "## ⑤ Para ler\nPega a **data key cifrada** guardada junto dos dados.",
+   "color": "5"
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 620,
+   "y": 730,
+   "width": 580,
+   "height": 110,
+   "text": "## ⑥ KMS decifra a data key\n**Se quem pede tiver permissão.**",
+   "color": "6"
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 1240,
+   "y": 730,
+   "width": 580,
+   "height": 110,
+   "text": "## ⑦ Abre os dados\nCom a data key aberta, de novo fora do KMS.",
+   "color": "4"
+  },
+  {
+   "id": "k1",
+   "type": "text",
+   "x": 0,
+   "y": 950,
+   "width": 580,
+   "height": 130,
+   "text": "## 👤 Customer managed key\n**Sua.** Você controla política, rotação e exclusão. Tem custo mensal e por uso.",
+   "color": "4"
+  },
+  {
+   "id": "k2",
+   "type": "text",
+   "x": 620,
+   "y": 950,
+   "width": 580,
+   "height": 130,
+   "text": "## 🏭 AWS managed key\nNa sua conta (`aws/serviço`). Você **não altera** nem apaga. Rotação anual obrigatória.",
+   "color": "2"
+  },
+  {
+   "id": "k3",
+   "type": "text",
+   "x": 1240,
+   "y": 950,
+   "width": 580,
+   "height": 130,
+   "text": "## ☁️ AWS owned key\nDa AWS. Você **não vê nem audita**. Sem custo."
+  },
+  {
+   "id": "pol",
+   "type": "text",
+   "x": 0,
+   "y": 1190,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🚪 Key policy: a fechadura principal\nToda chave tem uma. **Ninguém**, nem o root, usa a chave sem que ela permita. Uma política do IAM **sozinha não basta** se a key policy não abrir esse caminho. A key policy vale na **região** da chave.",
+   "color": "1"
+  },
+  {
+   "id": "rot",
+   "type": "text",
+   "x": 0,
+   "y": 1410,
+   "width": 890,
+   "height": 160,
+   "text": "## 🔄 Rotação\nTroca o **material** da chave; o **ID e o ARN não mudam**, e dados antigos continuam legíveis. Automática: chaves **simétricas** com material gerado pelo KMS; padrão **365 dias**. Não recifra seus dados.",
+   "color": "5"
+  },
+  {
+   "id": "del",
+   "type": "text",
+   "x": 930,
+   "y": 1410,
+   "width": 890,
+   "height": 160,
+   "text": "## 🗑️ Exclusão\nPeríodo de espera de **7 a 30 dias** (padrão 30). Durante a espera a chave **não funciona** e dá para cancelar. Depois é **irreversível**: o que depender dela pode ficar ilegível.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1680,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1680,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.7. AWS Key Management Service (KMS)|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1860,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Envelope encryption](https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html) · [Tipos de chave](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html) · [Key policies](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) · [Rotação](https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html) · [Exclusão](https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html)\nAs analogias são didáticas. O descarte da cópia aberta e a leitura passo a passo são a prática usual de envelope encryption."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "c1",
+   "fromSide": "right",
+   "toNode": "c2",
+   "toSide": "left"
+  },
+  {
+   "id": "e1",
+   "fromNode": "c2",
+   "fromSide": "right",
+   "toNode": "c3",
+   "toSide": "left"
+  },
+  {
+   "id": "e2",
+   "fromNode": "c3",
+   "fromSide": "right",
+   "toNode": "c4",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "d1",
+   "fromSide": "right",
+   "toNode": "d2",
+   "toSide": "left"
+  },
+  {
+   "id": "e4",
+   "fromNode": "d2",
+   "fromSide": "right",
+   "toNode": "d3",
+   "toSide": "left"
+  }
+ ]
+}

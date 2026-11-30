@@ -1,0 +1,206 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 120,
+   "text": "# 🏢 2.3.2 · Serviços de segurança — o mapa\nPense na segurança de um **prédio comercial**. Cada serviço faz **um trabalho diferente**. Antes de decorar nomes, pergunte: **ele define regra, barra, guarda, procura ou reúne?**",
+   "color": "6"
+  },
+  {
+   "id": "g",
+   "type": "text",
+   "x": 0,
+   "y": 230,
+   "width": 1820,
+   "height": 130,
+   "text": "## 📜 1. Definir os limites do condomínio\n**AWS Organizations**: organiza várias contas e impõe tetos do que elas podem fazer.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S1 Organizations.canvas|S1 · Organizations]]",
+   "color": "6"
+  },
+  {
+   "id": "sh",
+   "type": "text",
+   "x": 0,
+   "y": 470,
+   "width": 890,
+   "height": 130,
+   "text": "## 🌊 2a. Conter a multidão\n**Shield**: protege contra **DDoS** (enxurrada de tráfego).\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S2 Shield.canvas|S2 · Shield]]",
+   "color": "1"
+  },
+  {
+   "id": "waf",
+   "type": "text",
+   "x": 930,
+   "y": 470,
+   "width": 890,
+   "height": 130,
+   "text": "## 🚪 2b. Revistar na porta\n**WAF**: examina **pedidos web** e libera ou bloqueia.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S3 WAF.canvas|S3 · WAF]]",
+   "color": "1"
+  },
+  {
+   "id": "kms",
+   "type": "text",
+   "x": 0,
+   "y": 710,
+   "width": 580,
+   "height": 130,
+   "text": "## 🔑 3a. Chaveiro\n**KMS**: chaves de **criptografia**.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S7 KMS.canvas|S7 · KMS]]",
+   "color": "4"
+  },
+  {
+   "id": "sm",
+   "type": "text",
+   "x": 620,
+   "y": 710,
+   "width": 580,
+   "height": 130,
+   "text": "## 🗝️ 3b. Cofre de senhas\n**Secrets Manager**: guarda e troca **segredos**.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S8 Secrets Manager.canvas|S8 · Secrets Manager]]",
+   "color": "4"
+  },
+  {
+   "id": "acm",
+   "type": "text",
+   "x": 1240,
+   "y": 710,
+   "width": 580,
+   "height": 130,
+   "text": "## 📛 3c. Identidade do site\n**ACM**: **certificados** para conexões HTTPS.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S9 Certificate Manager.canvas|S9 · Certificate Manager]]",
+   "color": "4"
+  },
+  {
+   "id": "gd",
+   "type": "text",
+   "x": 0,
+   "y": 950,
+   "width": 890,
+   "height": 130,
+   "text": "## 📹 4a. Vigia das câmeras\n**GuardDuty**: percebe **comportamento suspeito**.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S4 GuardDuty.canvas|S4 · GuardDuty]]",
+   "color": "2"
+  },
+  {
+   "id": "ins",
+   "type": "text",
+   "x": 930,
+   "y": 950,
+   "width": 890,
+   "height": 130,
+   "text": "## 🔍 4b. Vistoria predial\n**Inspector**: procura **falhas conhecidas** e exposição de rede.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S6 Inspector.canvas|S6 · Inspector]]",
+   "color": "2"
+  },
+  {
+   "id": "hub",
+   "type": "text",
+   "x": 0,
+   "y": 1190,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🖥️ 5. Sala de controle\n**Security Hub**: **reúne e prioriza** os achados e verifica boas práticas.\n▶ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/diagramas-seguranca/S5 Security Hub.canvas|S5 · Security Hub]]",
+   "color": "5"
+  },
+  {
+   "id": "d1",
+   "type": "text",
+   "x": 0,
+   "y": 1430,
+   "width": 580,
+   "height": 150,
+   "text": "## ❓ \"Estão derrubando meu site com tráfego\"\n➡️ **Shield** (e WAF na camada web)",
+   "color": "3"
+  },
+  {
+   "id": "d2",
+   "type": "text",
+   "x": 620,
+   "y": 1430,
+   "width": 580,
+   "height": 150,
+   "text": "## ❓ \"Quero bloquear SQL injection\"\n➡️ **WAF**",
+   "color": "3"
+  },
+  {
+   "id": "d3",
+   "type": "text",
+   "x": 1240,
+   "y": 1430,
+   "width": 580,
+   "height": 150,
+   "text": "## ❓ \"Uma credencial está sendo usada de forma estranha\"\n➡️ **GuardDuty**",
+   "color": "3"
+  },
+  {
+   "id": "d4",
+   "type": "text",
+   "x": 0,
+   "y": 1690,
+   "width": 580,
+   "height": 150,
+   "text": "## ❓ \"Minhas imagens têm bibliotecas vulneráveis?\"\n➡️ **Inspector**",
+   "color": "3"
+  },
+  {
+   "id": "d5",
+   "type": "text",
+   "x": 620,
+   "y": 1690,
+   "width": 580,
+   "height": 150,
+   "text": "## ❓ \"Onde guardo a senha do banco?\"\n➡️ **Secrets Manager** (a criptografia usa **KMS**)",
+   "color": "3"
+  },
+  {
+   "id": "d6",
+   "type": "text",
+   "x": 1240,
+   "y": 1690,
+   "width": 580,
+   "height": 150,
+   "text": "## ❓ \"Nenhuma conta pode sair das regiões aprovadas\"\n➡️ **SCP** no **Organizations**",
+   "color": "3"
+  },
+  {
+   "id": "reg",
+   "type": "text",
+   "x": 0,
+   "y": 1950,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🧠 A diferença que mais confunde\n**Detectar não é bloquear.** GuardDuty, Inspector e Security Hub **produzem achados** (*findings*); a reação precisa ser configurada, por exemplo com **EventBridge**.\n**Shield e WAF** atuam sobre o tráfego. Nenhum serviço, sozinho, \"deixa a conta segura\".",
+   "color": "1"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "g",
+   "fromSide": "bottom",
+   "toNode": "sh",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "g",
+   "fromSide": "bottom",
+   "toNode": "waf",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "gd",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top",
+   "label": "achados"
+  },
+  {
+   "id": "e3",
+   "fromNode": "ins",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top",
+   "label": "achados"
+  }
+ ]
+}

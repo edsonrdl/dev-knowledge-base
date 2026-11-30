@@ -1,0 +1,196 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🔍 S6 · Amazon Inspector (vulnerabilidades)\n**Pergunta:** o que eu executo tem **falhas conhecidas** ou está **exposto** na rede sem querer?\n**Metáfora:** a **vistoria predial** permanente: procura fiação com defeito e portas que dão para a rua.",
+   "color": "6"
+  },
+  {
+   "id": "ec2",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 580,
+   "height": 80,
+   "text": "## 🖥️ Instâncias EC2",
+   "color": "5"
+  },
+  {
+   "id": "ecr",
+   "type": "text",
+   "x": 620,
+   "y": 250,
+   "width": 580,
+   "height": 80,
+   "text": "## 📦 Imagens de contêiner no ECR",
+   "color": "5"
+  },
+  {
+   "id": "lam",
+   "type": "text",
+   "x": 1240,
+   "y": 250,
+   "width": 580,
+   "height": 80,
+   "text": "## ⚡ Funções Lambda",
+   "color": "5"
+  },
+  {
+   "id": "ins",
+   "type": "text",
+   "x": 0,
+   "y": 440,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🔁 Inspector: descobre e verifica continuamente\nSem agendar varreduras. Ele **reavalia** quando há mudança, como um pacote instalado, uma correção aplicada ou uma **nova CVE** publicada.",
+   "color": "6"
+  },
+  {
+   "id": "cve",
+   "type": "text",
+   "x": 0,
+   "y": 660,
+   "width": 890,
+   "height": 130,
+   "text": "## 🐞 Vulnerabilidade de software\nUm pacote com falha conhecida.\n**CVE** = identificador público de uma vulnerabilidade.",
+   "color": "2"
+  },
+  {
+   "id": "net",
+   "type": "text",
+   "x": 930,
+   "y": 660,
+   "width": 890,
+   "height": 130,
+   "text": "## 🌐 Exposição de rede não intencional\nUm caminho de rede que **não deveria** estar aberto.",
+   "color": "2"
+  },
+  {
+   "id": "score",
+   "type": "text",
+   "x": 0,
+   "y": 900,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🎯 O que corrigir primeiro: Inspector score\nParte da nota **CVSS** e **ajusta ao seu ambiente**. Ex.: a nota pode cair se não houver caminho aberto até a internet.",
+   "color": "3"
+  },
+  {
+   "id": "fix",
+   "type": "text",
+   "x": 0,
+   "y": 1120,
+   "width": 580,
+   "height": 130,
+   "text": "## 🔧 Você corrige\nAtualiza o pacote, recria a imagem ou fecha o acesso.",
+   "color": "4"
+  },
+  {
+   "id": "close",
+   "type": "text",
+   "x": 620,
+   "y": 1120,
+   "width": 580,
+   "height": 130,
+   "text": "## ✅ O achado se encerra\nQuando o Inspector vê que o problema foi resolvido.",
+   "color": "4"
+  },
+  {
+   "id": "out",
+   "type": "text",
+   "x": 1240,
+   "y": 1120,
+   "width": 580,
+   "height": 130,
+   "text": "## 📮 Saídas\nEventBridge, Security Hub CSPM (se ativado) e relatórios CSV ou JSON.",
+   "color": "5"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1360,
+   "width": 1820,
+   "height": 160,
+   "text": "## 🪤 Inspector × GuardDuty\n**Inspector:** \"a porta **tem defeito**?\" (falha que **pode** ser explorada)\n**GuardDuty:** \"**tem alguém** forçando a porta?\" (comportamento suspeito)\nO Inspector aponta o problema; **não aplica a correção sozinho**.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1630,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1630,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.6. Amazon Inspector|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1810,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [O que é o Inspector](https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html)\nAs analogias, os exemplos de correção e a comparação com o GuardDuty são didáticos."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "ec2",
+   "fromSide": "bottom",
+   "toNode": "ins",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "ecr",
+   "fromSide": "bottom",
+   "toNode": "ins",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "lam",
+   "fromSide": "bottom",
+   "toNode": "ins",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "ins",
+   "fromSide": "bottom",
+   "toNode": "cve",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "ins",
+   "fromSide": "bottom",
+   "toNode": "net",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "fix",
+   "fromSide": "right",
+   "toNode": "close",
+   "toSide": "left",
+   "label": "verificado"
+  }
+ ]
+}

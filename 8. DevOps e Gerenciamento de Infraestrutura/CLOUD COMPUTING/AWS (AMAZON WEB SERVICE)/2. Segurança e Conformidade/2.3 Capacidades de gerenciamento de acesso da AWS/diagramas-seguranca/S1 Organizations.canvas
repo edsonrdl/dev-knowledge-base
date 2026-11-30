@@ -1,0 +1,240 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🏘️ S1 · AWS Organizations\n**Pergunta que responde:** como administro **muitas contas** e coloco limites em todas?\n**Metáfora:** um **condomínio**: várias casas (contas), uma administração e regras gerais.",
+   "color": "6"
+  },
+  {
+   "id": "root",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🌳 Root\nO topo da árvore. Existe **um só**, criado automaticamente.",
+   "color": "6"
+  },
+  {
+   "id": "mgmt",
+   "type": "text",
+   "x": 0,
+   "y": 470,
+   "width": 580,
+   "height": 160,
+   "text": "## 🏛️ Management account\nA conta que **criou** a organização. **Paga** as cobranças e não pode ser trocada por outra.\nRecomendação: não coloque cargas de trabalho nela.",
+   "color": "1"
+  },
+  {
+   "id": "ou1",
+   "type": "text",
+   "x": 620,
+   "y": 470,
+   "width": 580,
+   "height": 160,
+   "text": "## 📁 OU \"Produção\"\n**OU** = pasta de contas. Pode conter outras OUs.",
+   "color": "5"
+  },
+  {
+   "id": "ou2",
+   "type": "text",
+   "x": 1240,
+   "y": 470,
+   "width": 580,
+   "height": 160,
+   "text": "## 📁 OU \"Desenvolvimento\"\nCada grupo pode receber limites diferentes.",
+   "color": "5"
+  },
+  {
+   "id": "a1",
+   "type": "text",
+   "x": 0,
+   "y": 740,
+   "width": 580,
+   "height": 110,
+   "text": "### 💳 Conta membro: loja\nUma conta membro pertence a **uma** organização por vez.",
+   "color": "4"
+  },
+  {
+   "id": "a2",
+   "type": "text",
+   "x": 620,
+   "y": 740,
+   "width": 580,
+   "height": 110,
+   "text": "### 💳 Conta membro: pagamentos",
+   "color": "4"
+  },
+  {
+   "id": "a3",
+   "type": "text",
+   "x": 1240,
+   "y": 740,
+   "width": 580,
+   "height": 110,
+   "text": "### 🧪 Conta membro: testes",
+   "color": "4"
+  },
+  {
+   "id": "scp",
+   "type": "text",
+   "x": 0,
+   "y": 960,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🚧 SCP = o teto do condomínio\nUma **Service Control Policy** define o **máximo** que as identidades das contas podem fazer. **Ela não concede nada.**\nÉ a regra \"ninguém faz obra depois das 22h\": não dá a ninguém o direito de fazer obra; só limita.",
+   "color": "2"
+  },
+  {
+   "id": "i1",
+   "type": "text",
+   "x": 0,
+   "y": 1200,
+   "width": 580,
+   "height": 130,
+   "text": "## 🪪 IAM permite\nA identidade tem um `Allow`",
+   "color": "5"
+  },
+  {
+   "id": "i2",
+   "type": "text",
+   "x": 620,
+   "y": 1200,
+   "width": 580,
+   "height": 130,
+   "text": "## 🚧 SCP permite\nO teto também deixa",
+   "color": "2"
+  },
+  {
+   "id": "i3",
+   "type": "text",
+   "x": 1240,
+   "y": 1200,
+   "width": 580,
+   "height": 130,
+   "text": "## ✅ Resultado\nA ação só passa se **os dois** deixarem (e nenhum outro controle negar).",
+   "color": "4"
+  },
+  {
+   "id": "r1",
+   "type": "text",
+   "x": 0,
+   "y": 1440,
+   "width": 890,
+   "height": 130,
+   "text": "## ✅ A SCP afeta\nUsuários e roles das **contas membro**, **incluindo o root** dessas contas.",
+   "color": "4"
+  },
+  {
+   "id": "r2",
+   "type": "text",
+   "x": 930,
+   "y": 1440,
+   "width": 890,
+   "height": 130,
+   "text": "## ❌ A SCP não afeta\nUsuários e roles da **management account**.\n**Service-linked roles** (roles ligadas a serviços da AWS).",
+   "color": "1"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1680,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🪤 Pegadinhas\nSCP **não dá** permissão. Anexar uma SCP nova direto no **Root** sem testar é arriscado. Não remova a `FullAWSAccess` sem substituí-la. SCPs exigem o modo **All features**; o modo só de faturamento consolidado não aplica essas políticas.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1920,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1920,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.1. AWS Organizations|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 2100,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Conceitos](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html) · [SCPs](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html)\nAs analogias e os nomes das contas são ilustrativos."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "root",
+   "fromSide": "bottom",
+   "toNode": "mgmt",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "root",
+   "fromSide": "bottom",
+   "toNode": "ou1",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "root",
+   "fromSide": "bottom",
+   "toNode": "ou2",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "ou1",
+   "fromSide": "bottom",
+   "toNode": "a1",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "ou1",
+   "fromSide": "bottom",
+   "toNode": "a2",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "ou2",
+   "fromSide": "bottom",
+   "toNode": "a3",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "fromNode": "i1",
+   "fromSide": "right",
+   "toNode": "i2",
+   "toSide": "left",
+   "label": "e"
+  },
+  {
+   "id": "e7",
+   "fromNode": "i2",
+   "fromSide": "right",
+   "toNode": "i3",
+   "toSide": "left"
+  }
+ ]
+}

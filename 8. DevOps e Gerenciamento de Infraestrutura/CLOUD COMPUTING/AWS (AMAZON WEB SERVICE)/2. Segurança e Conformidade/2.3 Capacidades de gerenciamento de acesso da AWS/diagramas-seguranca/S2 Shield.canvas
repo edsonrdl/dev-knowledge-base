@@ -1,0 +1,179 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🌊 S2 · AWS Shield\n**Pergunta:** como aguentar uma **enxurrada de tráfego** feita para derrubar meu sistema (**DDoS**)?\n**Metáfora:** milhares de pessoas entopem a porta da loja **sem querer comprar**, e os clientes de verdade não entram.",
+   "color": "6"
+  },
+  {
+   "id": "atk",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 580,
+   "height": 110,
+   "text": "## 🤖 Atacante\nUsa **muitas máquinas** ao mesmo tempo.",
+   "color": "1"
+  },
+  {
+   "id": "shield",
+   "type": "text",
+   "x": 620,
+   "y": 250,
+   "width": 580,
+   "height": 110,
+   "text": "## 🛡️ Shield\nDetecta e reduz o impacto do ataque.",
+   "color": "2"
+  },
+  {
+   "id": "app",
+   "type": "text",
+   "x": 1240,
+   "y": 250,
+   "width": 580,
+   "height": 110,
+   "text": "## 🖥️ Sua aplicação\nPrecisa continuar atendendo os usuários legítimos.",
+   "color": "4"
+  },
+  {
+   "id": "l3",
+   "type": "text",
+   "x": 0,
+   "y": 470,
+   "width": 580,
+   "height": 130,
+   "text": "### Camada 3 · rede\nAtaques de **volume**: enchem o \"cano\".",
+   "color": "5"
+  },
+  {
+   "id": "l4",
+   "type": "text",
+   "x": 620,
+   "y": 470,
+   "width": 580,
+   "height": 130,
+   "text": "### Camada 4 · transporte\nAbusam do protocolo, como o **SYN flood**: pedidos de conexão que nunca se completam.",
+   "color": "5"
+  },
+  {
+   "id": "l7",
+   "type": "text",
+   "x": 1240,
+   "y": 470,
+   "width": 580,
+   "height": 130,
+   "text": "### Camada 7 · aplicação\n**Enxurrada de pedidos web** que parecem normais.",
+   "color": "5"
+  },
+  {
+   "id": "std",
+   "type": "text",
+   "x": 0,
+   "y": 710,
+   "width": 890,
+   "height": 130,
+   "text": "## 🆓 Shield Standard\n**Automático e sem custo adicional** para quem usa a AWS.\nVocê não precisa ativar.",
+   "color": "4"
+  },
+  {
+   "id": "adv",
+   "type": "text",
+   "x": 930,
+   "y": 710,
+   "width": 890,
+   "height": 130,
+   "text": "## 💼 Shield Advanced (assinatura paga)\nProteção ampliada **somente nos recursos que você indicar** (direto ou via Firewall Manager). **Não protege tudo sozinho.**",
+   "color": "6"
+  },
+  {
+   "id": "res",
+   "type": "text",
+   "x": 0,
+   "y": 950,
+   "width": 890,
+   "height": 160,
+   "text": "## 🎯 Recursos que o Advanced protege\nCloudFront · zonas do Route 53 · aceleradores padrão do Global Accelerator · Elastic IPs · load balancers (ALB, CLB e NLB, este por Elastic IP)",
+   "color": "5"
+  },
+  {
+   "id": "extra",
+   "type": "text",
+   "x": 930,
+   "y": 950,
+   "width": 890,
+   "height": 160,
+   "text": "## ➕ Extras do Advanced\nApoio da equipe **SRT** (exige plano de suporte Business ou Enterprise) · **créditos** para parte de picos de cobrança causados por DDoS · mitigação automática na camada 7 · métricas e relatórios",
+   "color": "5"
+  },
+  {
+   "id": "arq",
+   "type": "text",
+   "x": 0,
+   "y": 1220,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🏗️ O Shield não substitui a arquitetura\nEntregar pelo CloudFront, escalar a aplicação e **limitar a taxa de pedidos no WAF** ajudam a resistir.",
+   "color": "3"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1440,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🪤 Pegadinha\n\"Assinei o Advanced, então tudo está protegido.\" ❌ É preciso **cadastrar os recursos**. Preço e condições: consulte a página de preços.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1660,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1660,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.2. AWS Shield (Standard e Advanced)|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1840,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Como o Shield funciona](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html) · [Shield Advanced](https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html)\nAs analogias e as recomendações de arquitetura são didáticas."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "atk",
+   "fromSide": "right",
+   "toNode": "shield",
+   "toSide": "left",
+   "label": "tráfego malicioso"
+  },
+  {
+   "id": "e1",
+   "fromNode": "shield",
+   "fromSide": "right",
+   "toNode": "app",
+   "toSide": "left",
+   "label": "reduz o impacto"
+  }
+ ]
+}

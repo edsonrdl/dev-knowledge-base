@@ -1,0 +1,183 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 📛 S9 · AWS Certificate Manager (ACM)\n**Pergunta:** como ter **HTTPS** sem cuidar de certificados na mão?\n**Metáfora:** o certificado é o **documento de identidade do site**, com validade; o ACM cuida da emissão e da renovação.",
+   "color": "6"
+  },
+  {
+   "id": "user",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 580,
+   "height": 150,
+   "text": "## 🧑 Navegador\nQuer saber se está falando com o site certo e **cifrar** a conversa.",
+   "color": "5"
+  },
+  {
+   "id": "svc",
+   "type": "text",
+   "x": 620,
+   "y": 250,
+   "width": 580,
+   "height": 150,
+   "text": "## 🌐 CloudFront, load balancer ou API Gateway\nApresenta o certificado.",
+   "color": "6"
+  },
+  {
+   "id": "acm",
+   "type": "text",
+   "x": 1240,
+   "y": 250,
+   "width": 580,
+   "height": 150,
+   "text": "## 📛 ACM\nCria, guarda e renova certificados e suas chaves.",
+   "color": "4"
+  },
+  {
+   "id": "v1",
+   "type": "text",
+   "x": 0,
+   "y": 510,
+   "width": 580,
+   "height": 110,
+   "text": "## ① Pedir\nVocê informa o **domínio**.",
+   "color": "3"
+  },
+  {
+   "id": "v2",
+   "type": "text",
+   "x": 620,
+   "y": 510,
+   "width": 580,
+   "height": 110,
+   "text": "## ② Provar que o domínio é seu\nPor **DNS** (um registro) ou por **e-mail**.",
+   "color": "3"
+  },
+  {
+   "id": "v3",
+   "type": "text",
+   "x": 1240,
+   "y": 510,
+   "width": 580,
+   "height": 110,
+   "text": "## ③ Emitido\nAgora pode ser **associado** a um serviço integrado.",
+   "color": "4"
+  },
+  {
+   "id": "ok",
+   "type": "text",
+   "x": 0,
+   "y": 730,
+   "width": 890,
+   "height": 130,
+   "text": "## 🔄 Renovação automática: elegíveis\nCertificados do ACM **em uso** em um serviço integrado, ou **exportados** desde a emissão ou a última renovação. Com validação por **DNS**, é automática; o ARN não muda.",
+   "color": "4"
+  },
+  {
+   "id": "nok",
+   "type": "text",
+   "x": 930,
+   "y": 730,
+   "width": 890,
+   "height": 130,
+   "text": "## 🚫 Não renovam sozinhos\n**Importados** · já **vencidos** · emitidos direto pela API da Private CA (`IssueCertificate`) · emitidos via ACME pelo ACM.",
+   "color": "1"
+  },
+  {
+   "id": "reg",
+   "type": "text",
+   "x": 0,
+   "y": 970,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🌎 Regra de região\nCertificado do ACM é **regional** e não é copiado entre regiões.\nPara **CloudFront**, peça ou importe em **us-east-1 (Norte da Virgínia)**.",
+   "color": "1"
+  },
+  {
+   "id": "ec2",
+   "type": "text",
+   "x": 0,
+   "y": 1210,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🖥️ E em uma EC2?\nPara certificado público em EC2, a documentação recomenda o protocolo **ACME**; associar um certificado gerenciado pelo ACM direto à instância exige **Nitro Enclave**. As regras de exportação mudaram: confira a documentação atual.",
+   "color": "3"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1450,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🪤 Pegadinhas\nHTTPS **cifra o caminho** e identifica o site; **não** garante que a aplicação seja segura. Acompanhe o vencimento dos certificados **importados**. Não há cobrança adicional pelos certificados SSL/TLS gerenciados pelo ACM (confira as exceções na página de preços).",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1690,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1690,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.9. AWS Certificate Manager|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1870,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [O que é o ACM](https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html) · [Renovação](https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html) · [Serviços integrados](https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html)\nA validação por e-mail vem de conhecimento geral. As analogias são didáticas."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "user",
+   "fromSide": "right",
+   "toNode": "svc",
+   "toSide": "left",
+   "label": "HTTPS"
+  },
+  {
+   "id": "e1",
+   "fromNode": "acm",
+   "fromSide": "right",
+   "toNode": "svc",
+   "toSide": "left",
+   "label": "fornece o certificado"
+  },
+  {
+   "id": "e2",
+   "fromNode": "v1",
+   "fromSide": "right",
+   "toNode": "v2",
+   "toSide": "left"
+  },
+  {
+   "id": "e3",
+   "fromNode": "v2",
+   "fromSide": "right",
+   "toNode": "v3",
+   "toSide": "left"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 📹 S4 · Amazon GuardDuty (detecção de ameaças)\n**Pergunta:** há **algo suspeito acontecendo** na minha conta?\n**Metáfora:** o **vigia das câmeras**, que reconhece comportamento estranho e **avisa**.",
+   "color": "6"
+  },
+  {
+   "id": "ct",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 580,
+   "height": 110,
+   "text": "## 🧾 CloudTrail\nEventos de **gerenciamento**: quem mudou o quê.",
+   "color": "5"
+  },
+  {
+   "id": "vpc",
+   "type": "text",
+   "x": 620,
+   "y": 250,
+   "width": 580,
+   "height": 110,
+   "text": "## 🌐 VPC Flow Logs\nConexões de rede das **EC2**.",
+   "color": "5"
+  },
+  {
+   "id": "dns",
+   "type": "text",
+   "x": 1240,
+   "y": 250,
+   "width": 580,
+   "height": 110,
+   "text": "## 🔤 Consultas DNS\nVia **Route 53 Resolver** (o DNS padrão da AWS).",
+   "color": "5"
+  },
+  {
+   "id": "gd",
+   "type": "text",
+   "x": 0,
+   "y": 470,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🧠 GuardDuty analisa\nCombina **inteligência de ameaças** e **aprendizado de máquina**.\nEssas três são as **fontes fundamentais**: ele as consome sem você montar a coleta.",
+   "color": "6"
+  },
+  {
+   "id": "find",
+   "type": "text",
+   "x": 0,
+   "y": 710,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🚨 Finding (achado)\nUm relatório: **o que** parece suspeito, em **qual recurso**, com que gravidade.",
+   "color": "2"
+  },
+  {
+   "id": "eb",
+   "type": "text",
+   "x": 0,
+   "y": 930,
+   "width": 580,
+   "height": 130,
+   "text": "## 📮 EventBridge\nRecebe o achado e aciona quem reage.",
+   "color": "4"
+  },
+  {
+   "id": "act",
+   "type": "text",
+   "x": 620,
+   "y": 930,
+   "width": 580,
+   "height": 130,
+   "text": "## 🤖 Sua automação\nEx.: avisar a equipe ou isolar uma instância. **É você quem configura.**",
+   "color": "4"
+  },
+  {
+   "id": "hub",
+   "type": "text",
+   "x": 1240,
+   "y": 930,
+   "width": 580,
+   "height": 130,
+   "text": "## 🖥️ Security Hub e Detective\nPara reunir e investigar.",
+   "color": "5"
+  },
+  {
+   "id": "plans",
+   "type": "text",
+   "x": 0,
+   "y": 1170,
+   "width": 1820,
+   "height": 130,
+   "text": "## ➕ Planos de proteção opcionais (exemplos)\nS3 · EKS · RDS · Lambda · Runtime Monitoring · Malware Protection (EC2, S3, Backup) · AI Protection\nNa primeira ativação, a documentação informa que os planos são ligados no período de teste, **exceto o Runtime Monitoring**.",
+   "color": "3"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1410,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🪤 Pegadinhas\nA documentação descreve **detecção e achados**: não trate o GuardDuty como bloqueio.\nCom DNS **personalizado** (como um resolvedor externo), a fonte DNS **não enxerga** as consultas.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1650,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1650,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.4. Amazon GuardDuty|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1830,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [O que é](https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html) · [Fontes de dados](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_data-sources.html)\nAs analogias e o exemplo de isolamento são didáticos."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "ct",
+   "fromSide": "bottom",
+   "toNode": "gd",
+   "toSide": "top"
+  },
+  {
+   "id": "e1",
+   "fromNode": "vpc",
+   "fromSide": "bottom",
+   "toNode": "gd",
+   "toSide": "top"
+  },
+  {
+   "id": "e2",
+   "fromNode": "dns",
+   "fromSide": "bottom",
+   "toNode": "gd",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "gd",
+   "fromSide": "bottom",
+   "toNode": "find",
+   "toSide": "top",
+   "label": "gera"
+  },
+  {
+   "id": "e4",
+   "fromNode": "find",
+   "fromSide": "bottom",
+   "toNode": "eb",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "find",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top"
+  },
+  {
+   "id": "e6",
+   "fromNode": "eb",
+   "fromSide": "right",
+   "toNode": "act",
+   "toSide": "left",
+   "label": "aciona"
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🚪 S3 · AWS WAF (firewall de aplicação web)\n**Pergunta:** quais **pedidos HTTP(S)** podem chegar à minha aplicação?\n**Metáfora:** o **segurança na porta**, com uma lista de regras, olha cada visitante.",
+   "color": "6"
+  },
+  {
+   "id": "req",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 580,
+   "height": 130,
+   "text": "## 📨 Pedido web\nIP, país, endereço, cabeçalhos, corpo...",
+   "color": "5"
+  },
+  {
+   "id": "acl",
+   "type": "text",
+   "x": 620,
+   "y": 250,
+   "width": 580,
+   "height": 130,
+   "text": "## 📋 Web ACL\nNo console novo: **protection pack**.\nÉ o conjunto de regras ligado ao recurso.",
+   "color": "6"
+  },
+  {
+   "id": "app",
+   "type": "text",
+   "x": 1240,
+   "y": 250,
+   "width": 580,
+   "height": 130,
+   "text": "## 🖥️ Recurso protegido\nSó recebe o que passar.",
+   "color": "4"
+  },
+  {
+   "id": "rule",
+   "type": "text",
+   "x": 0,
+   "y": 490,
+   "width": 580,
+   "height": 160,
+   "text": "## 🧩 Regra\n**O que procurar** + **o que fazer**.\nEx.: IP, país, texto ou padrão, tamanho, sinais de **SQL injection** ou **script malicioso**, excesso de pedidos.",
+   "color": "2"
+  },
+  {
+   "id": "group",
+   "type": "text",
+   "x": 620,
+   "y": 490,
+   "width": 580,
+   "height": 160,
+   "text": "## 📦 Grupo de regras\nConjunto **reutilizável**. Há grupos prontos da AWS (*Managed Rules*) e do Marketplace.",
+   "color": "2"
+  },
+  {
+   "id": "wcu",
+   "type": "text",
+   "x": 1240,
+   "y": 490,
+   "width": 580,
+   "height": 160,
+   "text": "## ⚖️ WCU\n\"Peso\" das regras: mede a capacidade que elas consomem.",
+   "color": "2"
+  },
+  {
+   "id": "al",
+   "type": "text",
+   "x": 0,
+   "y": 760,
+   "width": 332,
+   "height": 130,
+   "text": "### ✅ Allow\nDeixa passar",
+   "color": "4"
+  },
+  {
+   "id": "bl",
+   "type": "text",
+   "x": 372,
+   "y": 760,
+   "width": 332,
+   "height": 130,
+   "text": "### ⛔ Block\nBarra",
+   "color": "1"
+  },
+  {
+   "id": "ct",
+   "type": "text",
+   "x": 744,
+   "y": 760,
+   "width": 332,
+   "height": 130,
+   "text": "### 🔢 Count\nSó **conta**, não decide",
+   "color": "3"
+  },
+  {
+   "id": "cap",
+   "type": "text",
+   "x": 1116,
+   "y": 760,
+   "width": 332,
+   "height": 130,
+   "text": "### 🧠 CAPTCHA\nDesafio para a pessoa",
+   "color": "5"
+  },
+  {
+   "id": "ch",
+   "type": "text",
+   "x": 1488,
+   "y": 760,
+   "width": 332,
+   "height": 130,
+   "text": "### 🕵️ Challenge\nVerificação silenciosa do navegador",
+   "color": "5"
+  },
+  {
+   "id": "ord",
+   "type": "text",
+   "x": 0,
+   "y": 1000,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🔄 Ordem de avaliação\nAs regras têm **prioridade numérica**. De forma simplificada: são avaliadas em ordem; **Allow ou Block encerram** a decisão; **Count continua** para a próxima.\nSe nenhuma regra decidir, vale a **ação padrão** da web ACL (permitir ou bloquear).",
+   "color": "3"
+  },
+  {
+   "id": "safe",
+   "type": "text",
+   "x": 0,
+   "y": 1240,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🧪 Implantação segura\n1. Regra nova em **Count** → 2. Observe o que ela **pegaria** → 3. Ajuste falsos positivos → 4. Mude para **Block**.",
+   "color": "4"
+  },
+  {
+   "id": "res",
+   "type": "text",
+   "x": 0,
+   "y": 1460,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🎯 Onde pode ser ligado (exemplos)\nCloudFront · API Gateway · Application Load Balancer · AppSync · Cognito · App Runner · Amplify · Verified Access",
+   "color": "5"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1680,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🪤 Pegadinhas\nO WAF olha **tráfego web**, não substitui security groups. Ele reduz ataques, mas **não corrige o código vulnerável**.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1900,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1900,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.3. AWS WAF|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 2080,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Como o WAF funciona](https://docs.aws.amazon.com/waf/latest/developerguide/how-aws-waf-works.html) · [Web ACL](https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html)\nA regra de que Allow e Block encerram a avaliação e Count continua vem de conhecimento geral. As analogias são didáticas."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "req",
+   "fromSide": "right",
+   "toNode": "acl",
+   "toSide": "left",
+   "label": "examinado"
+  },
+  {
+   "id": "e1",
+   "fromNode": "acl",
+   "fromSide": "right",
+   "toNode": "app",
+   "toSide": "left",
+   "label": "se permitido"
+  },
+  {
+   "id": "e2",
+   "fromNode": "acl",
+   "fromSide": "bottom",
+   "toNode": "rule",
+   "toSide": "top"
+  }
+ ]
+}

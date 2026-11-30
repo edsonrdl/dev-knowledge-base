@@ -1,0 +1,197 @@
+{
+ "nodes": [
+  {
+   "id": "t",
+   "type": "text",
+   "x": 0,
+   "y": 0,
+   "width": 1820,
+   "height": 140,
+   "text": "# 🖥️ S5 · Security Hub\n**Pergunta:** com tantos alertas, **como está a segurança** e o que atacar primeiro?\n**Metáfora:** a **sala de controle** que reúne os avisos de vários vigias.",
+   "color": "6"
+  },
+  {
+   "id": "warn",
+   "type": "text",
+   "x": 0,
+   "y": 250,
+   "width": 1820,
+   "height": 160,
+   "text": "## ⚠️ Atenção ao nome: são DOIS produtos\n**AWS Security Hub CSPM** = verifica a **postura** (boas práticas e conformidade).\n**AWS Security Hub** = solução **unificada** que correlaciona sinais e prioriza riscos.\nMaterial antigo costuma chamar de \"Security Hub\" o que hoje é o **CSPM**.",
+   "color": "1"
+  },
+  {
+   "id": "cfg",
+   "type": "text",
+   "x": 0,
+   "y": 520,
+   "width": 580,
+   "height": 180,
+   "text": "## ⚙️ AWS Config\nRegistra a configuração dos recursos.",
+   "color": "5"
+  },
+  {
+   "id": "cspm",
+   "type": "text",
+   "x": 620,
+   "y": 520,
+   "width": 580,
+   "height": 180,
+   "text": "## 📏 Security Hub CSPM\nRoda **controles** de padrões como FSBP, CIS, PCI DSS e NIST e reúne achados.\nFormato dos achados: **ASFF**.\nA maioria dos controles **precisa do AWS Config** ativado.",
+   "color": "2"
+  },
+  {
+   "id": "prod",
+   "type": "text",
+   "x": 1240,
+   "y": 520,
+   "width": 580,
+   "height": 180,
+   "text": "## 🔌 Outros produtos\nGuardDuty, Inspector, Macie e parceiros enviam achados.",
+   "color": "5"
+  },
+  {
+   "id": "gd",
+   "type": "text",
+   "x": 0,
+   "y": 810,
+   "width": 425,
+   "height": 110,
+   "text": "### 📹 GuardDuty\nameaças",
+   "color": "4"
+  },
+  {
+   "id": "ins",
+   "type": "text",
+   "x": 465,
+   "y": 810,
+   "width": 425,
+   "height": 110,
+   "text": "### 🔍 Inspector\nvulnerabilidades",
+   "color": "4"
+  },
+  {
+   "id": "mac",
+   "type": "text",
+   "x": 930,
+   "y": 810,
+   "width": 425,
+   "height": 110,
+   "text": "### 🧐 Macie\ndados sensíveis",
+   "color": "4"
+  },
+  {
+   "id": "aa",
+   "type": "text",
+   "x": 1395,
+   "y": 810,
+   "width": 425,
+   "height": 110,
+   "text": "### 🔑 Access Analyzer\nacessos",
+   "color": "4"
+  },
+  {
+   "id": "hub",
+   "type": "text",
+   "x": 0,
+   "y": 1030,
+   "width": 1820,
+   "height": 130,
+   "text": "## 🧩 AWS Security Hub (unificado)\n**Relaciona** os sinais, mostra **exposições** (combinações perigosas), caminhos de ataque, acessos não usados e se integra a ferramentas de chamados.\nFormato dos achados: **OCSF**.",
+   "color": "6"
+  },
+  {
+   "id": "act",
+   "type": "text",
+   "x": 0,
+   "y": 1270,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🤖 Reagir\n**Regras de automação** e **EventBridge** encaminham, atualizam ou disparam correções. As correções precisam ser configuradas.",
+   "color": "4"
+  },
+  {
+   "id": "trap",
+   "type": "text",
+   "x": 0,
+   "y": 1490,
+   "width": 1820,
+   "height": 110,
+   "text": "## 🪤 Pegadinhas\nO CSPM trabalha **por região** e só considera achados gerados **depois** de ativado. Ele **reúne e avalia**; não é o antivírus nem o firewall.",
+   "color": "1"
+  },
+  {
+   "id": "volta",
+   "type": "text",
+   "x": 0,
+   "y": 1710,
+   "width": 890,
+   "height": 70,
+   "text": "🗺️ [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2 Seguranca Mapa.canvas|Voltar ao mapa dos serviços de segurança]]"
+  },
+  {
+   "id": "nota",
+   "type": "text",
+   "x": 930,
+   "y": 1710,
+   "width": 890,
+   "height": 70,
+   "text": "📄 [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.2. Serviços de segurança/2.3.2.5. AWS Security Hub|Nota completa]]"
+  },
+  {
+   "id": "fon",
+   "type": "text",
+   "x": 0,
+   "y": 1890,
+   "width": 1820,
+   "height": 100,
+   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html) · [AWS Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub-v2.html)\nAs analogias são didáticas. Para provas, confira qual nome o guia do exame usa."
+  }
+ ],
+ "edges": [
+  {
+   "id": "e0",
+   "fromNode": "cfg",
+   "fromSide": "right",
+   "toNode": "cspm",
+   "toSide": "left",
+   "label": "dados"
+  },
+  {
+   "id": "e1",
+   "fromNode": "prod",
+   "fromSide": "right",
+   "toNode": "cspm",
+   "toSide": "left",
+   "label": "achados"
+  },
+  {
+   "id": "e2",
+   "fromNode": "gd",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top"
+  },
+  {
+   "id": "e3",
+   "fromNode": "ins",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top"
+  },
+  {
+   "id": "e4",
+   "fromNode": "mac",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top"
+  },
+  {
+   "id": "e5",
+   "fromNode": "aa",
+   "fromSide": "bottom",
+   "toNode": "hub",
+   "toSide": "top"
+  }
+ ]
+}
