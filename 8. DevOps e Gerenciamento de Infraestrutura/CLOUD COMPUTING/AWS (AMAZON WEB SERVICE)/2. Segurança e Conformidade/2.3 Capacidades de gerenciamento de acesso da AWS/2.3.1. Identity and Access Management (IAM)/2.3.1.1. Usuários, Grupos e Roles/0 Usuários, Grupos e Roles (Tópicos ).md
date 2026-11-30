@@ -5,7 +5,7 @@
 > O IAM decide quem pode fazer o quê na AWS. Este guia cobre as identidades (usuários, grupos e roles): o que é cada uma, como as roles entregam credenciais temporárias e como escolher a identidade certa para pessoas, aplicações e automações.
 
 > [!note] Andamento
-> O item 1.1.1.1 já segue o padrão explicativo. Os demais foram migrados da nota original e estão com **revisão pendente**.
+> Os itens 1.1.1.1 e 2.1.1.1 já seguem o padrão explicativo. Os demais foram migrados da nota original e estão com **revisão pendente**.
 
 ---
 
