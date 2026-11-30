@@ -682,12 +682,12 @@ status: completo-v1
 
 ### Domínio 2 — Security
 - **2.1.1 Federação de identidade** → [[0 Amazon Cognito (Tópicos )|Amazon Cognito (federação social/SAML/OIDC)]] · [[2.3.1.4. IAM Identity Center (SSO)|Identity Center]]
-- **2.1.2 Controle de acesso, tokens, MFA** → [[0 Amazon Cognito (Tópicos )|Amazon Cognito (tokens JWT, MFA)]] · [[2.3.1.1. Usuários, Grupos e Roles|Usuários/Grupos/Roles]] · [[2.3.1.3. Multi-Factor Authentication (MFA)|MFA]]
-- **2.1.3 Acesso programático** → [[2.3.1.1. Usuários, Grupos e Roles|Usuários/Roles]] · [[0 Amazon Cognito (Tópicos )|Cognito identity pools (credenciais temporárias)]]
+- **2.1.2 Controle de acesso, tokens, MFA** → [[0 Amazon Cognito (Tópicos )|Amazon Cognito (tokens JWT, MFA)]] · [[0 Usuários, Grupos e Roles (Tópicos )|Usuários/Grupos/Roles]] · [[2.3.1.3. Multi-Factor Authentication (MFA)|MFA]]
+- **2.1.3 Acesso programático** → [[0 Usuários, Grupos e Roles (Tópicos )|Usuários/Roles]] · [[0 Amazon Cognito (Tópicos )|Cognito identity pools (credenciais temporárias)]]
 - **2.1.4 Presigned URLs (novo)** → [[0 Amazon S3 (Tópicos )|S3]] · [[0 Amazon S3 Presigned URLs (Tópicos )|Presigned URLs]]
 - **2.1.5 Chamadas autenticadas** → [[2.3.1.2. Políticas (Policies)|Políticas]] · [[0 AWS SDKs, CLI e SigV4 (Tópicos )|AWS SDKs, CLI e SigV4 (credential chain, AssumeRole, SigV4)]]
 - **2.1.6 Permissões para principals e recursos** → [[2.3.1.2. Políticas (Policies)|Políticas]]
-- **2.1.7 Assumir uma role (STS)** → [[2.3.1.1. Usuários, Grupos e Roles|Roles]] · [[2.3.1.2. Políticas (Policies)|Políticas (trust)]]
+- **2.1.7 Assumir uma role (STS)** → [[0 Usuários, Grupos e Roles (Tópicos )|Roles]] · [[2.3.1.2. Políticas (Policies)|Políticas (trust)]]
 - **2.2.1 Repouso e trânsito** → [[2.3.2.7. AWS Key Management Service (KMS)|KMS]] · [[2.3.2.9. AWS Certificate Manager|ACM]]
 - **2.2.2 Certificados** → [[2.3.2.9. AWS Certificate Manager|ACM]]
 - **2.2.3 Client-side vs Server-side** → [[0 Amazon S3 (Tópicos )|S3]] · [[2.3.2.7. AWS Key Management Service (KMS)|KMS]]

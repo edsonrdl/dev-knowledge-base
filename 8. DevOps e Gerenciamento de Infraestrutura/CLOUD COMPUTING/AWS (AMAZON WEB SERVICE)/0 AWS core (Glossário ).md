@@ -76,7 +76,7 @@ O objetivo deste material é ir além da superfície e entender como os componen
 
 ### 2.3 Capacidades de gerenciamento de acesso da AWS
 - **2.3.1. Identity and Access Management (IAM)**
-  - [x] [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.1. Identity and Access Management (IAM)/2.3.1.1. Usuários, Grupos e Roles|2.3.1.1. Usuários, Grupos e Roles]]
+  - [x] [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.1. Identity and Access Management (IAM)/2.3.1.1. Usuários, Grupos e Roles/0 Usuários, Grupos e Roles (Tópicos )|2.3.1.1. Usuários, Grupos e Roles]]
   - [x] [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.1. Identity and Access Management (IAM)/2.3.1.2. Políticas (Policies)|2.3.1.2. Políticas (Policies)]]
   - [x] [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.1. Identity and Access Management (IAM)/2.3.1.3. Multi-Factor Authentication (MFA)|2.3.1.3. Multi-Factor Authentication (MFA)]]
   - [x] [[8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/2. Segurança e Conformidade/2.3 Capacidades de gerenciamento de acesso da AWS/2.3.1. Identity and Access Management (IAM)/2.3.1.4. IAM Identity Center (SSO)|2.3.1.4. IAM Identity Center (SSO)]]
