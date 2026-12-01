@@ -1,315 +1,39 @@
 {
- "nodes": [
-  {
-   "id": "t",
-   "type": "text",
-   "x": 0,
-   "y": 0,
-   "width": 1820,
-   "height": 120,
-   "text": "# 🪪 D9 · Os crachás: Lambda e ECS\nUma pergunta resolve quase tudo: **quem está com o crachá na mão neste momento?**",
-   "color": "6"
-  },
-  {
-   "id": "role",
-   "type": "text",
-   "x": 0,
-   "y": 230,
-   "width": 580,
-   "height": 180,
-   "text": "## 🪪 Role = crachá temporário\nNão pertence a uma pessoa fixa. Quem está autorizado **retira**, usa por um tempo e ele **vence**.\nCada um que retira recebe a **sua própria credencial temporária**.",
-   "color": "5"
-  },
-  {
-   "id": "trust",
-   "type": "text",
-   "x": 620,
-   "y": 230,
-   "width": 580,
-   "height": 180,
-   "text": "## 📋 Trust policy = lista da portaria\nDiz **quem pode retirar** aquele crachá.\nEx.: \"só o serviço **Lambda**\" ou \"só as **tasks do ECS**\" (`ecs-tasks.amazonaws.com`).",
-   "color": "2"
-  },
-  {
-   "id": "perm",
-   "type": "text",
-   "x": 1240,
-   "y": 230,
-   "width": 580,
-   "height": 180,
-   "text": "## 🚪 Permission policy = portas do crachá\nDiz **quais portas ele abre**: quais ações, em quais recursos.\nSem a porta cadastrada, **não abre**.",
-   "color": "4"
-  },
-  {
-   "id": "lt",
-   "type": "text",
-   "x": 0,
-   "y": 520,
-   "width": 1820,
-   "height": 110,
-   "text": "## ⚡ Cena 1 · Lambda e as faturas\n\"No meu computador eu leio o bucket de faturas, mas a função Lambda recebe **AccessDenied**.\"",
-   "color": "3"
-  },
-  {
-   "id": "dev",
-   "type": "text",
-   "x": 0,
-   "y": 740,
-   "width": 580,
-   "height": 130,
-   "text": "## 🧑‍💻 Desenvolvedor\nUsa o **crachá dele**.\nPorta do bucket de faturas: ✅ cadastrada",
-   "color": "5"
-  },
-  {
-   "id": "fn",
-   "type": "text",
-   "x": 620,
-   "y": 740,
-   "width": 580,
-   "height": 130,
-   "text": "## 🤖 Função Lambda (seu código)\nUsa **outro crachá**: a **execution role**.\nPorta do bucket de faturas: ❌ não cadastrada",
-   "color": "2"
-  },
-  {
-   "id": "s3",
-   "type": "text",
-   "x": 1240,
-   "y": 740,
-   "width": 580,
-   "height": 130,
-   "text": "## 🗄️ Bucket de faturas\nSó importa o crachá de **quem está pedindo agora**.\nO acesso do desenvolvedor **não passa** para a função.",
-   "color": "4"
-  },
-  {
-   "id": "fix",
-   "type": "text",
-   "x": 0,
-   "y": 980,
-   "width": 1820,
-   "height": 130,
-   "text": "## 🔧 Correção\nCadastre a porta no **crachá da Lambda**: permita na execution role apenas a leitura (`s3:GetObject`) naquele bucket.\nSe continuar negando, verifique a **política do bucket**, a **chave KMS** e as políticas da organização.",
-   "color": "4"
-  },
-  {
-   "id": "et",
-   "type": "text",
-   "x": 0,
-   "y": 1220,
-   "width": 1820,
-   "height": 110,
-   "text": "## 🍽️ Cena 2 · ECS: o restaurante\nSão **personagens diferentes**, com tarefas diferentes. Por isso há **crachás diferentes**.",
-   "color": "3"
-  },
-  {
-   "id": "ger",
-   "type": "text",
-   "x": 0,
-   "y": 1440,
-   "width": 890,
-   "height": 130,
-   "text": "## 👔 Gerente de operações = agente do ECS ou Fargate\nCrachá: **task execution role**\nPrepara tudo **para** o cozinheiro trabalhar.",
-   "color": "2"
-  },
-  {
-   "id": "coz",
-   "type": "text",
-   "x": 930,
-   "y": 1440,
-   "width": 890,
-   "height": 130,
-   "text": "## 👨‍🍳 Cozinheiro = seu código no contêiner\nCrachá: **task role**\nÉ quem faz o trabalho do negócio.",
-   "color": "4"
-  },
-  {
-   "id": "ecr",
-   "type": "text",
-   "x": 0,
-   "y": 1680,
-   "width": 332,
-   "height": 170,
-   "text": "### 📦 Fornecedor\nBaixa a **imagem** de um repositório privado no **ECR**.",
-   "color": "2"
-  },
-  {
-   "id": "logs",
-   "type": "text",
-   "x": 372,
-   "y": 1680,
-   "width": 332,
-   "height": 170,
-   "text": "### 📓 Caderno de registro\nEnvia os logs ao **CloudWatch Logs** (driver `awslogs`).",
-   "color": "2"
-  },
-  {
-   "id": "sec",
-   "type": "text",
-   "x": 744,
-   "y": 1680,
-   "width": 332,
-   "height": 170,
-   "text": "### 🔐 Cofre\nBusca **segredos e parâmetros** citados na task definition.",
-   "color": "2"
-  },
-  {
-   "id": "ddb",
-   "type": "text",
-   "x": 1116,
-   "y": 1680,
-   "width": 332,
-   "height": 170,
-   "text": "### 🥫 Despensa\nLê e grava no **DynamoDB**.",
-   "color": "4"
-  },
-  {
-   "id": "s3b",
-   "type": "text",
-   "x": 1488,
-   "y": 1680,
-   "width": 332,
-   "height": 170,
-   "text": "### ❄️ Câmara fria\nLê e grava no **S3** e chama outros serviços.",
-   "color": "4"
-  },
-  {
-   "id": "iso",
-   "type": "text",
-   "x": 0,
-   "y": 1960,
-   "width": 1820,
-   "height": 130,
-   "text": "## 🚧 Um não usa o crachá do outro\nPela documentação, as permissões da **task execution role** não ficam disponíveis para os contêineres, e o agente não usa as da **task role**.\nBaixar a imagem falhou? Olhe a **execution role**. Seu código levou AccessDenied no DynamoDB? Olhe a **task role**.",
-   "color": "1"
-  },
-  {
-   "id": "zel",
-   "type": "text",
-   "x": 0,
-   "y": 2200,
-   "width": 1820,
-   "height": 160,
-   "text": "## 🧰 Terceiro crachá: só no ECS em **EC2**\n**Role da instância** (*container instance role*): usada pelo **agente do ECS e pelo Docker** na máquina EC2.\nNa metáfora, é o crachá da **equipe do prédio onde a cozinha funciona**.\n⚠️ Em EC2, um contêiner pode chegar às credenciais da instância pelo serviço de metadados **se isso não for bloqueado**.",
-   "color": "5"
-  },
-  {
-   "id": "trap",
-   "type": "text",
-   "x": 0,
-   "y": 2470,
-   "width": 1820,
-   "height": 180,
-   "text": "## 🪤 A armadilha do nome \"execution role\"\n**Não é o mesmo papel nos dois serviços!**\n**Lambda** → *execution role* = permissões da **função** (do seu código)\n**ECS** → *task role* = permissões do **seu código** ← é a parecida com a do Lambda\n**ECS** → *task execution role* = permissões do **agente** que prepara a task",
-   "color": "1"
-  },
-  {
-   "id": "q1",
-   "type": "text",
-   "x": 0,
-   "y": 2760,
-   "width": 580,
-   "height": 130,
-   "text": "## ❓ É o agente preparando a task?\n(imagem, logs, segredos da definição)\n➡️ **task execution role**",
-   "color": "2"
-  },
-  {
-   "id": "q2",
-   "type": "text",
-   "x": 620,
-   "y": 2760,
-   "width": 580,
-   "height": 130,
-   "text": "## ❓ É o seu código no ECS?\n(DynamoDB, S3, SQS...)\n➡️ **task role**",
-   "color": "4"
-  },
-  {
-   "id": "q3",
-   "type": "text",
-   "x": 1240,
-   "y": 2760,
-   "width": 580,
-   "height": 130,
-   "text": "## ❓ É a sua função Lambda?\n(o que o código e a função precisam)\n➡️ **execution role**",
-   "color": "3"
-  },
-  {
-   "id": "pass",
-   "type": "text",
-   "x": 0,
-   "y": 3000,
-   "width": 1820,
-   "height": 130,
-   "text": "## 🤝 Quem entrega o crachá ao serviço?\nQuem cria ou configura a função ou a task informa **qual role** usar, e para isso precisa da permissão **`iam:PassRole`**.\nÉ o gerente de RH autorizado a **entregar aquele crachá** a um prestador. Veja o caso C5.",
-   "color": "6"
-  },
-  {
-   "id": "lim",
-   "type": "text",
-   "x": 0,
-   "y": 3240,
-   "width": 1820,
-   "height": 130,
-   "text": "## ⚠️ Onde a metáfora falha\nUm crachá físico fica com **uma pessoa por vez**. Uma role não é um objeto único: cada uso gera **credenciais próprias**, e várias execuções podem acontecer ao mesmo tempo.\nNo Lambda há mais de um \"personagem\" nos bastidores: o serviço assume a role para executar a função, e algumas permissões dela servem a tarefas do próprio serviço, como enviar logs."
-  },
-  {
-   "id": "fon",
-   "type": "text",
-   "x": 0,
-   "y": 3480,
-   "width": 1820,
-   "height": 100,
-   "text": "📚 **Fontes (consultadas em 30/11/2026):** [Execution role do Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) · [Task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) · [Task role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) · [Role da instância](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/instance_IAM_role.html) · [PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)\nAs analogias são didáticas. A credencial própria por uso e os bastidores do Lambda vêm de conhecimento geral."
-  }
- ],
- "edges": [
-  {
-   "id": "e0",
-   "fromNode": "dev",
-   "fromSide": "bottom",
-   "toNode": "fix",
-   "toSide": "top",
-   "label": "abre ✅"
-  },
-  {
-   "id": "e1",
-   "fromNode": "fn",
-   "fromSide": "bottom",
-   "toNode": "fix",
-   "toSide": "top",
-   "label": "AccessDenied ❌"
-  },
-  {
-   "id": "e2",
-   "fromNode": "ger",
-   "fromSide": "bottom",
-   "toNode": "ecr",
-   "toSide": "top"
-  },
-  {
-   "id": "e3",
-   "fromNode": "ger",
-   "fromSide": "bottom",
-   "toNode": "logs",
-   "toSide": "top"
-  },
-  {
-   "id": "e4",
-   "fromNode": "ger",
-   "fromSide": "bottom",
-   "toNode": "sec",
-   "toSide": "top"
-  },
-  {
-   "id": "e5",
-   "fromNode": "coz",
-   "fromSide": "bottom",
-   "toNode": "ddb",
-   "toSide": "top"
-  },
-  {
-   "id": "e6",
-   "fromNode": "coz",
-   "fromSide": "bottom",
-   "toNode": "s3b",
-   "toSide": "top"
-  }
- ]
+	"nodes":[
+		{"id":"t","type":"text","x":0,"y":0,"width":1820,"height":120,"text":"# 🪪 D9 · Os crachás: Lambda e ECS\nUma pergunta resolve quase tudo: **quem está com o crachá na mão neste momento?**","color":"6"},
+		{"id":"role","type":"text","x":0,"y":230,"width":580,"height":180,"text":"## 🪪 Role = crachá temporário\nNão pertence a uma pessoa fixa. Quem está autorizado **retira**, usa por um tempo e ele **vence**.\nCada um que retira recebe a **sua própria credencial temporária**.","color":"5"},
+		{"id":"trust","type":"text","x":620,"y":230,"width":580,"height":180,"text":"## 📋 Trust policy = lista da portaria\nDiz **quem pode retirar** aquele crachá.\nEx.: \"só o serviço **Lambda**\" ou \"só as **tasks do ECS**\" (`ecs-tasks.amazonaws.com`).","color":"2"},
+		{"id":"perm","type":"text","x":1240,"y":230,"width":580,"height":180,"text":"## 🚪 Permission policy = portas do crachá\nDiz **quais portas ele abre**: quais ações, em quais recursos.\nSem a porta cadastrada, **não abre**.","color":"4"},
+		{"id":"lt","type":"text","x":0,"y":520,"width":1820,"height":110,"text":"## ⚡ Cena 1 · Lambda e as faturas\n\"No meu computador eu leio o bucket de faturas, mas a função Lambda recebe **AccessDenied**.\"","color":"3"},
+		{"id":"dev","type":"text","x":0,"y":740,"width":580,"height":130,"text":"## 🧑‍💻 Desenvolvedor\nUsa o **crachá dele**.\nPorta do bucket de faturas: ✅ cadastrada","color":"5"},
+		{"id":"fn","type":"text","x":620,"y":740,"width":580,"height":130,"text":"## 🤖 Função Lambda (seu código)\nUsa **outro crachá**: a **execution role**.\nPorta do bucket de faturas: ❌ não cadastrada","color":"2"},
+		{"id":"s3","type":"text","x":1240,"y":740,"width":580,"height":130,"text":"## 🗄️ Bucket de faturas\nSó importa o crachá de **quem está pedindo agora**.\nO acesso do desenvolvedor **não passa** para a função.","color":"4"},
+		{"id":"fix","type":"text","x":0,"y":980,"width":1820,"height":130,"text":"## 🔧 Correção\nCadastre a porta no **crachá da Lambda**: permita na execution role apenas a leitura (`s3:GetObject`) naquele bucket.\nSe continuar negando, verifique a **política do bucket**, a **chave KMS** e as políticas da organização.","color":"4"},
+		{"id":"et","type":"text","x":0,"y":1220,"width":1820,"height":110,"text":"## 🍽️ Cena 2 · ECS: o restaurante\nSão **personagens diferentes**, com tarefas diferentes. Por isso há **crachás diferentes**.","color":"3"},
+		{"id":"ger","type":"text","x":0,"y":1440,"width":890,"height":130,"text":"## 👔 Gerente de operações = agente do ECS ou Fargate\nCrachá: **task execution role**\nPrepara tudo **para** o cozinheiro trabalhar.","color":"2"},
+		{"id":"coz","type":"text","x":930,"y":1440,"width":890,"height":130,"text":"## 👨‍🍳 Cozinheiro = seu código no contêiner\nCrachá: **task role**\nÉ quem faz o trabalho do negócio.","color":"4"},
+		{"id":"ecr","type":"text","x":0,"y":1680,"width":332,"height":170,"text":"### 📦 Fornecedor\nBaixa a **imagem** de um repositório privado no **ECR**.","color":"2"},
+		{"id":"logs","type":"text","x":372,"y":1680,"width":332,"height":170,"text":"### 📓 Caderno de registro\nEnvia os logs ao **CloudWatch Logs** (driver `awslogs`).","color":"2"},
+		{"id":"sec","type":"text","x":744,"y":1680,"width":332,"height":170,"text":"### 🔐 Cofre\nBusca **segredos e parâmetros** citados na task definition.","color":"2"},
+		{"id":"ddb","type":"text","x":1116,"y":1680,"width":332,"height":170,"text":"### 🥫 Despensa\nLê e grava no **DynamoDB**.","color":"4"},
+		{"id":"s3b","type":"text","x":1488,"y":1680,"width":332,"height":170,"text":"### ❄️ Câmara fria\nLê e grava no **S3** e chama outros serviços.","color":"4"},
+		{"id":"iso","type":"text","x":0,"y":1960,"width":1820,"height":130,"text":"## 🚧 Um não usa o crachá do outro\nPela documentação, as permissões da **task execution role** não ficam disponíveis para os contêineres, e o agente não usa as da **task role**.\nBaixar a imagem falhou? Olhe a **execution role**. Seu código levou AccessDenied no DynamoDB? Olhe a **task role**.","color":"1"},
+		{"id":"zel","type":"text","x":0,"y":2200,"width":1820,"height":160,"text":"## 🧰 Terceiro crachá: só no ECS em **EC2**\n**Role da instância** (*container instance role*): usada pelo **agente do ECS e pelo Docker** na máquina EC2.\nNa metáfora, é o crachá da **equipe do prédio onde a cozinha funciona**.\n⚠️ Em EC2, um contêiner pode chegar às credenciais da instância pelo serviço de metadados **se isso não for bloqueado**.","color":"5"},
+		{"id":"trap","type":"text","x":0,"y":2470,"width":1820,"height":180,"text":"## 🪤 A armadilha do nome \"execution role\"\n**Não é o mesmo papel nos dois serviços!**\n**Lambda** → *execution role* = permissões da **função** (do seu código)\n**ECS** → *task role* = permissões do **seu código** ← é a parecida com a do Lambda\n**ECS** → *task execution role* = permissões do **agente** que prepara a task","color":"1"},
+		{"id":"q1","type":"text","x":0,"y":2760,"width":580,"height":130,"text":"## ❓ É o agente preparando a task?\n(imagem, logs, segredos da definição)\n➡️ **task execution role**","color":"2"},
+		{"id":"q2","type":"text","x":620,"y":2760,"width":580,"height":130,"text":"## ❓ É o seu código no ECS?\n(DynamoDB, S3, SQS...)\n➡️ **task role**","color":"4"},
+		{"id":"q3","type":"text","x":1240,"y":2760,"width":580,"height":130,"text":"## ❓ É a sua função Lambda?\n(o que o código e a função precisam)\n➡️ **execution role**","color":"3"},
+		{"id":"pass","type":"text","x":0,"y":3000,"width":1820,"height":130,"text":"## 🤝 Quem entrega o crachá ao serviço?\nQuem cria ou configura a função ou a task informa **qual role** usar, e para isso precisa da permissão **`iam:PassRole`**.\nÉ o gerente de RH autorizado a **entregar aquele crachá** a um prestador. Veja o caso C5.","color":"6"},
+		{"id":"lim","type":"text","x":0,"y":3240,"width":1820,"height":130,"text":"## ⚠️ Onde a metáfora falha\nUm crachá físico fica com **uma pessoa por vez**. Uma role não é um objeto único: cada uso gera **credenciais próprias**, e várias execuções podem acontecer ao mesmo tempo.\nNo Lambda há mais de um \"personagem\" nos bastidores: o serviço assume a role para executar a função, e algumas permissões dela servem a tarefas do próprio serviço, como enviar logs."},
+		{"id":"fon","type":"text","x":0,"y":3480,"width":1820,"height":100,"text":"📚 **Fontes (consultadas em 30/11/2026):** [Execution role do Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) · [Task execution role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html) · [Task role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) · [Role da instância](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/instance_IAM_role.html) · [PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)\nAs analogias são didáticas. A credencial própria por uso e os bastidores do Lambda vêm de conhecimento geral."}
+	],
+	"edges":[
+		{"id":"e0","fromNode":"dev","fromSide":"bottom","toNode":"fix","toSide":"top","label":"abre ✅"},
+		{"id":"e1","fromNode":"fn","fromSide":"bottom","toNode":"fix","toSide":"top","label":"AccessDenied ❌"},
+		{"id":"e2","fromNode":"ger","fromSide":"bottom","toNode":"ecr","toSide":"top"},
+		{"id":"e3","fromNode":"ger","fromSide":"bottom","toNode":"logs","toSide":"top"},
+		{"id":"e4","fromNode":"ger","fromSide":"bottom","toNode":"sec","toSide":"top"},
+		{"id":"e5","fromNode":"coz","fromSide":"bottom","toNode":"ddb","toSide":"top"},
+		{"id":"e6","fromNode":"coz","fromSide":"bottom","toNode":"s3b","toSide":"top"}
+	]
 }
