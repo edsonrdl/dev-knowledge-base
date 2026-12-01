@@ -1,6 +1,7 @@
 'use strict';
 // Corrige as caixas marcadas no próprio arquivo do simulado.
-//   node corrigir.js 1
+//   node corrigir.js 1        (Developer)
+//   node corrigir.js saa 1    (Architect)
 const fs = require('fs');
 const path = require('path');
 const { parseSimulado } = require('./leitor.js');
@@ -19,8 +20,13 @@ function lerMarcacoes(md) {
   return marcadas;
 }
 
-function corrigir(n) {
-  const md = fs.readFileSync(path.join(__dirname, 'simulados', `DVA-C03 - Simulado ${n}.md`), 'utf8');
+function corrigir(n, saa) {
+  const md = fs.readFileSync(
+    saa
+      ? path.join(__dirname, '..', 'architect', 'simulados', `SAA-C03 - Simulado ${n}.md`)
+      : path.join(__dirname, 'simulados', `DVA-C03 - Simulado ${n}.md`),
+    'utf8',
+  );
   const questoes = parseSimulado(md);
   const marcadas = lerMarcacoes(md);
   const dominios = {};
@@ -34,15 +40,16 @@ function corrigir(n) {
     d[1]++;
     if (ok) { acertos++; d[0]++; }
     else if (!m.length) brancas.push(q.n);
-    else erradas.push(`Q${q.n} (skill ${q.skill}): marcou ${m.join(', ')} | correta ${q.corretas.join(', ')}`);
+    else erradas.push(`Q${q.n} (${saa ? 'task' : 'skill'} ${q.skill}): marcou ${m.join(', ')} | correta ${q.corretas.join(', ')}`);
   }
-  console.log(`Simulado ${n}: ${acertos}/${questoes.length} (${Math.round((acertos / questoes.length) * 100)}%)`);
+  console.log(`${saa ? 'SAA-C03' : 'DVA-C03'} Simulado ${n}: ${acertos}/${questoes.length} (${Math.round((acertos / questoes.length) * 100)}%)`);
   for (const [d, [a, t]] of Object.entries(dominios)) console.log(`  Domínio ${d}: ${a}/${t}`);
   console.log(`Em branco (${brancas.length}): ${brancas.join(', ') || 'nenhuma'}`);
   console.log(`Erradas (${erradas.length}):`);
   erradas.forEach((l) => console.log(`  ${l}`));
 }
 
-const numero = process.argv[2];
-if (/^[1-6]$/.test(numero)) corrigir(Number(numero));
-else console.log('Uso: node corrigir.js <1-6>');
+const saa = String(process.argv[2]).toLowerCase() === 'saa';
+const numero = process.argv[saa ? 3 : 2];
+if (/^[1-6]$/.test(numero)) corrigir(Number(numero), saa);
+else console.log('Uso: node corrigir.js <1-6>  |  node corrigir.js saa <1-6>');

@@ -10,7 +10,8 @@ verificado-em: 2026-11-04
 |---|---|---|---|
 | **Developer Associate (DVA-C03)** | [[DVA-C03 - Glossario]] | [[DVA-C03 - Prompts de Questoes]] | ✅ v1 completo |
 | **Solutions Architect Associate (SAA-C03)** | [[SAA-C03 - Glossario]] | [[SAA-C03 - Prompts de Questoes]] | ✅ v1 completo e conferido |
-| **Simulados Developer (DVA-C03)** | [[DVA-C03 - Simulado 1]] · [[DVA-C03 - Simulado 2]] · [[DVA-C03 - Simulado 3]] | 65 questões cada, gabarito no final | ✅ (04/11/2026) |
+| **Simulados Developer (DVA-C03)** | [[DVA-C03 - Simulado 1]] · [[DVA-C03 - Simulado 2]] · [[DVA-C03 - Simulado 3]] · [[DVA-C03 - Simulado 4]] · [[DVA-C03 - Simulado 5]] · [[DVA-C03 - Simulado 6]] | 65 questões cada, domínios misturados, gabarito no final | ✅ (01/12/2026) |
+| **Simulados Architect (SAA-C03)** | [[SAA-C03 - Simulado 1]] · [[SAA-C03 - Simulado 2]] · [[SAA-C03 - Simulado 3]] · [[SAA-C03 - Simulado 4]] · [[SAA-C03 - Simulado 5]] · [[SAA-C03 - Simulado 6]] | 65 questões cada (19/17/16/13), gabarito no final | ✅ (01/12/2026) |
 | Fontes e links de validação | [[Referencias e Fontes]] | | ✅ |
 | Nota anterior (resumo informal) | [[Conteúdo de estudos Architect – Associate]] | | existente |
 
@@ -42,7 +43,7 @@ Certificacoes estudos/aws/
 | **1 — Developer** | Glossário + prompts + referências (DVA-C03) | ✅ |
 | **2 — Architect** | Glossário + prompts (SAA-C03), números conferidos | ✅ |
 | **3 — Banco de questões** | Gerar e salvar lotes por domínio (pasta `questoes/`), validadas na doc | ⏳ |
-| **4 — Simulados** | 3 simulados por certificação + análise de erros | ⏳ |
+| **4 — Simulados** | 3+ simulados por certificação + análise de erros | ✅ simulados criados · ⏳ análise de erros |
 
 > **Decisão de escopo:** esta pasta **não** terá notas filhas nem seguirá a hierarquia pai/filho do restante do repositório. Ela é só **orientação/glossário de referência**: *o que cai* (domínio → task → skill), *como cai* (estilo das perguntas, palavras-gatilho, pegadinhas) e *links* para validar. O **conteúdo técnico detalhado** dos serviços mora nas outras camadas (ex.: `8. DevOps e Gerenciamento de Infraestrutura/CLOUD COMPUTING/AWS (AMAZON WEB SERVICE)/`). Aqui não se duplica explicação de serviço.
 
