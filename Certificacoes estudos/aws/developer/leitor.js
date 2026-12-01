@@ -1,6 +1,6 @@
 'use strict';
 // Lê o markdown de um simulado: questões, alternativas e gabarito.
-// Usado por corrigir.js e por notion/importar-notion.js.
+// Usado por corrigir.js.
 
 function parseSimulado(md) {
   const linhas = md.split(/\r?\n/);
