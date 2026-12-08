@@ -238,3 +238,7 @@
 4.3.2.3. animation-timing-function
 
 4.3.3. Exemplos Práticos: Criando animações básicas.
+
+5. Boas práticas e acabamento moderno :
+
+5.1. [[3. Desenvolvimento Front-End/Linguagens e Tecnologias Base/Css/Boas Práticas e Acabamento Moderno/0 Boas Práticas e Acabamento Moderno (Glossário )|Boas Práticas e Acabamento Moderno]]

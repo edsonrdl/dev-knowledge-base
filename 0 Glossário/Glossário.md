@@ -72,6 +72,8 @@
 - [ ] Usabilidade
 - [ ] UI Design
 - [ ] UX Design
+- [ ] [[4. Design e Experiência do Usuário/Princípios de Design/Estilos Visuais de Design/0 Estilos Visuais de Design (Glossário )|Estilos Visuais de Design]]
+- [ ] [[4. Design e Experiência do Usuário/Princípios de Design/Fundos e Texturas/0 Fundos e Texturas (Glossário )|Fundos e Texturas]]
 
 ### Ferramentas de Design
 
