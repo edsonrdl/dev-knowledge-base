@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAM em animação — o prédio da AWS</title>
+<style>
+:root{--bg:#0f1420;--card:#1a2233;--line:#33415c;--txt:#e8edf7;--mut:#9fb0cc;--acc:#ffb02e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+h1{font-size:21px;margin:0 0 2px}
+.sub{color:var(--mut);margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);border-color:var(--acc);color:#171200;font-weight:600}
+#box{position:relative;width:100%;overflow:hidden;background:#131a29;border:1px solid var(--line);border-radius:12px}
+#stage{position:absolute;left:0;top:0;width:1000px;height:470px;transform-origin:0 0}
+#stage svg{position:absolute;inset:0}
+.node{position:absolute;width:184px;min-height:92px;margin:-46px 0 0 -92px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;transition:opacity .4s,transform .4s,border-color .4s,box-shadow .4s;opacity:.45}
+.node b{display:block;font-size:14px;line-height:1.25}
+.node i{display:block;font-style:normal;font-size:26px;line-height:1.2}
+.node small{display:block;color:var(--mut);font-size:12px;line-height:1.3}
+.node.hi{opacity:1;border-color:var(--acc);box-shadow:0 0 22px #ffb02e55;transform:scale(1.06)}
+.node.ok{opacity:1;border-color:#3ddc97;box-shadow:0 0 22px #3ddc9755}
+.node.no{opacity:1;border-color:#ff5d6c;box-shadow:0 0 22px #ff5d6c55;animation:treme .4s}
+@keyframes treme{25%{translate:-7px}75%{translate:7px}}
+.tag{position:absolute;transform:translate(-50%,-50%);background:#0f1420;border:1px solid var(--line);border-radius:20px;padding:1px 9px;font-size:12px;white-space:nowrap;z-index:2}
+#tok{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:3;box-shadow:0 4px 18px #000a;opacity:0}
+#cap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;min-height:150px}
+#cap h2{margin:0 0 4px;font-size:17px}
+#cap p{margin:4px 0}
+#cap .met{color:#ffd58a}
+code{background:#0b0f18;border-radius:5px;padding:1px 5px;font-size:13px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#pos{color:var(--mut);margin-left:auto;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:18px}
+.panel h2{margin:0 0 6px;font-size:18px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:6px;margin:8px 0}
+.sw label{display:block;background:#131a29;border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer}
+.gates{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.gate{flex:1;min-width:140px;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;opacity:.4;transition:.3s;font-size:13px}
+.gate.ok{opacity:1;border-color:#3ddc97}
+.gate.no{opacity:1;border-color:#ff5d6c;background:#ff5d6c22}
+#res{font-size:16px;font-weight:600;min-height:48px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.q{margin:10px 0}
+.q button{margin:4px 6px 0 0}
+.q .r{display:block;color:var(--mut);min-height:22px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🏢 IAM em animação — o prédio da AWS</h1>
+<p class="sub">A AWS é um prédio. O IAM é a portaria: decide <b>quem</b> entra e <b>o que</b> cada um pode fazer. Use ▶ ou as setas do teclado.</p>
+<nav id="nav"></nav>
+<div id="box"><div id="stage"><svg id="svg" viewBox="0 0 1000 470"></svg><div id="nodes"></div><div id="tok"></div></div></div>
+<div id="cap"></div>
+<div class="ctl">
+  <button id="prev">⏮ Voltar</button>
+  <button id="play">▶ Tocar</button>
+  <button id="next">Avançar ⏭</button>
+  <button id="speed">Velocidade: normal</button>
+  <span id="pos"></span>
+</div>
+
+<div class="panel">
+<h2>🧪 Simulador: a porta abre ou não?</h2>
+<p>Pedido: <code>s3:GetObject</code> no arquivo <code>relatorio.pdf</code>. Marque as regras que existem e aperte <b>Fazer o pedido</b>.</p>
+<div class="sw">
+<label><input type="checkbox" id="c_id" checked> O IAM user tem <b>Allow</b></label>
+<label><input type="checkbox" id="c_res"> O bucket (política do recurso) libera <b>esse user</b></label>
+<label><input type="checkbox" id="c_deny"> Alguma política tem <b>Deny</b> explícito</label>
+<label><input type="checkbox" id="c_scp"> A SCP da organização <b>não</b> permite S3</label>
+<label><input type="checkbox" id="c_pb"> Há um limite de permissões que <b>não</b> inclui S3</label>
+<label><input type="checkbox" id="c_cross"> O bucket está em <b>outra conta</b></label>
+</div>
+<button id="run">🚪 Fazer o pedido</button>
+<div class="gates" id="gates"></div>
+<div id="res"></div>
+<small style="color:var(--mut)">Simplificado: ficam de fora políticas de sessão, RCPs e exceções (chaves KMS e a confiança de uma role exigem permissão no próprio recurso).</small>
+</div>
+
+<div class="panel">
+<h2>🗺️ Colinha: cada peça em uma frase</h2>
+<table>
+<tr><th>Peça</th><th>No prédio</th><th>Na prática</th></tr>
+<tr><td>Usuário root</td><td>Dono da escritura</td><td>Pode tudo. MFA ligado, sem access key, só para o que exige root.</td></tr>
+<tr><td>IAM User</td><td>Crachá fixo de uma pessoa</td><td>Senha e/ou access key de longa duração.</td></tr>
+<tr><td>Grupo</td><td>Departamento</td><td>Junta users para dar a mesma permissão. Não faz login.</td></tr>
+<tr><td>Policy</td><td>Lista de regras da portaria</td><td>JSON com Effect, Action, Resource e Condition.</td></tr>
+<tr><td>Role</td><td>Crachá de visitante no cabide</td><td>Sem senha. Alguém veste e recebe credencial temporária.</td></tr>
+<tr><td>Trust policy</td><td>"Quem pode vestir"</td><td>Fica na role. Diz o Principal.</td></tr>
+<tr><td>Permission policy</td><td>"Que portas o crachá abre"</td><td>Anexada à role.</td></tr>
+<tr><td>STS</td><td>Balcão que imprime o crachá com validade</td><td><code>AssumeRole</code> devolve 3 valores que expiram.</td></tr>
+<tr><td>PassRole</td><td>Autorização para entregar o crachá a um robô</td><td><code>iam:PassRole</code> em quem cria o recurso.</td></tr>
+<tr><td>MFA</td><td>Segunda tranca</td><td>Algo que você sabe + algo que você tem.</td></tr>
+<tr><td>Identity Center</td><td>Recepção central</td><td>Um login para várias contas, com credenciais temporárias.</td></tr>
+<tr><td>SCP</td><td>Regra do condomínio</td><td>Teto por conta no Organizations. Não concede nada.</td></tr>
+<tr><td>Permissions boundary</td><td>Teto do crachá</td><td>Limita uma identidade. Não concede nada.</td></tr>
+</table>
+</div>
+
+<div class="panel"><h2>🧠 Teste rápido: qual peça eu uso?</h2><div id="quiz"></div></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+/* cada cena: nodes {id:[x,y,emoji,nome,legenda]}; passos: t título, x texto, m metáfora,
+   hi destaque, ok verde, no vermelho, a setas [de,para,rótulo], tk [de,para,emoji] */
+const C=[
+{n:"1. O prédio",nodes:{
+ root:[130,90,"👑","Usuário root","e-mail que criou a conta"],
+ iam:[500,90,"🛎️","IAM (portaria)","global e sem custo"],
+ eu:[130,330,"🙋","Quem pede","pessoa ou programa"],
+ s3:[870,200,"🗄️","S3","arquivos"],ec2:[870,330,"🖥️","EC2","servidores"],db:[610,400,"📚","DynamoDB","banco de dados"]},
+ s:[
+ {t:"A conta é um prédio",x:"Cada serviço (S3, EC2, DynamoDB) é uma sala. Nada é aberto por padrão.",hi:["s3","ec2","db"]},
+ {t:"Todo pedido passa pela portaria",x:"Clique no console, comando na CLI ou código com SDK: tudo vira uma chamada de API, e o IAM confere <b>quem é</b> (autenticação) e <b>o que pode</b> (autorização).",hi:["eu","iam"],a:[["eu","iam","pedido"]],tk:["eu","iam","✉️"]},
+ {t:"Passou? A porta abre",x:"Se alguma regra permite e nenhuma proíbe, o pedido chega ao serviço.",hi:["iam"],ok:["s3"],a:[["iam","s3","permitido"]],tk:["iam","s3","✉️"]},
+ {t:"O dono da escritura: root",x:"O root pode tudo na conta. Por isso: ligue o MFA, não crie access key para ele e não use no dia a dia.",m:"É a escritura do prédio guardada no cofre, não a chave que você leva no bolso.",hi:["root"]}]},
+{n:"2. Users e grupos",nodes:{
+ ana:[140,110,"👩","Ana","IAM User"],beto:[140,340,"🧑","Beto","IAM User"],
+ g:[500,225,"👥","Grupo Devs","não faz login"],
+ p:[500,60,"📜","Policy","ler o bucket de código"],
+ s3:[870,225,"🗄️","Bucket de código","S3"]},
+ s:[
+ {t:"IAM User: crachá fixo",x:"Um user representa uma pessoa (ou um sistema antigo). Ele nasce <b>sem permissão nenhuma</b>.",hi:["ana","beto"]},
+ {t:"Dois jeitos de se identificar",x:"<b>Senha</b> → console no navegador. <b>Access key</b> (ID + segredo) → CLI e SDK. São de longa duração: se vazarem, continuam valendo até você desativar.",hi:["ana"],a:[["ana","s3","ainda barrada"]],tk:["ana","g","🔑"]},
+ {t:"Grupo: o departamento",x:"Em vez de dar permissão um por um, coloque os users no grupo.",hi:["g"],a:[["ana","g","membro"],["beto","g","membro"]]},
+ {t:"A permissão vai no grupo",x:"A policy anexada ao grupo vale para todos os membros. Saiu do grupo, perdeu a permissão.",hi:["p","g"],a:[["p","g","anexada"],["ana","g",""],["beto","g",""]]},
+ {t:"Agora a porta abre",x:"Ana pede o arquivo; o IAM soma as regras dela com as dos grupos dela.",m:"Cuidado: grupo não entra dentro de grupo, e grupo não é uma identidade que se possa citar como <code>Principal</code> numa política.",hi:["ana","g"],ok:["s3"],a:[["ana","g",""],["g","s3","permitido"]],tk:["ana","s3","👩"]}]},
+{n:"3. Policies",nodes:{
+ p:[500,100,"📜","Policy (JSON)","a lista da portaria"],
+ ef:[120,300,"🚦","Effect","Allow ou Deny"],
+ ac:[370,300,"🔧","Action","o que fazer"],
+ re:[630,300,"🎯","Resource","em qual coisa (ARN)"],
+ co:[880,300,"⏰","Condition","em que situação"]},
+ s:[
+ {t:"Policy: a regra escrita",x:"<code>{\"Effect\":\"Allow\",\"Action\":\"s3:GetObject\",\"Resource\":\"arn:aws:s3:::fotos/*\"}</code>",m:"Leia como frase: <b>Permitir</b> <b>baixar arquivo</b> <b>de tudo dentro de fotos</b>.",hi:["p"]},
+ {t:"As quatro perguntas",x:"<b>Effect</b>: deixa ou proíbe? <b>Action</b>: qual operação? <b>Resource</b>: em qual recurso? <b>Condition</b> (opcional): só de certo IP, só com MFA, só em certa região.",hi:["ef","ac","re","co"],a:[["p","ef",""],["p","ac",""],["p","re",""],["p","co",""]]},
+ {t:"Onde a policy mora",x:"<b>Baseada em identidade</b>: presa em user, grupo ou role (\"o que EU posso\"). <b>Baseada em recurso</b>: presa no bucket, fila etc., e tem <code>Principal</code> (\"quem pode mexer em MIM\").",hi:["p"]},
+ {t:"Quem escreveu",x:"<b>Gerenciada pela AWS</b> (pronta, ampla), <b>gerenciada por você</b> (reutilizável, o mais indicado) e <b>inline</b> (colada em uma única identidade). Regra de ouro: <b>menor privilégio</b>.",hi:["p"]}]},
+{n:"4. Roles e STS",nodes:{
+ who:[120,240,"🙋","Quem veste","user, serviço ou outra conta"],
+ sts:[410,240,"🖨️","STS","imprime o crachá"],
+ role:[410,70,"🪪","Role LeitorFotos","sem senha, sem dono"],
+ tr:[130,70,"🤝","Trust policy","quem pode vestir"],
+ pp:[700,70,"📜","Permission policy","o que o crachá abre"],
+ cr:[700,240,"⏳","Credencial temporária","key + secret + token"],
+ s3:[880,390,"🗄️","S3","fotos"]},
+ s:[
+ {t:"Role: crachá pendurado no cabide",x:"A role não é uma pessoa. Não tem senha nem access key. Ela fica esperando alguém vestir.",hi:["role"]},
+ {t:"Duas políticas, duas perguntas",x:"<b>Trust policy</b>: quem pode vestir? <b>Permission policy</b>: vestido, pode fazer o quê? É aqui que quase todo mundo se confunde.",hi:["tr","pp"],a:[["tr","role","quem?"],["pp","role","o quê?"]]},
+ {t:"Pedido de crachá",x:"Quem quer vestir chama <code>sts:AssumeRole</code>. O STS confere a trust policy (e, se for o caso, se quem pede tem permissão para assumir).",hi:["who","sts","tr"],a:[["who","sts","AssumeRole"],["tr","sts","confere"]],tk:["who","sts","🙋"]},
+ {t:"Sai um crachá com validade",x:"O STS devolve access key, secret e <b>session token</b>. Vencem sozinhos (por padrão em 1 hora; dá para configurar).",hi:["sts","cr"],a:[["sts","cr","emite"]],tk:["sts","cr","🪪"]},
+ {t:"Usando o crachá",x:"Enquanto vestido, valem <b>só as permissões da role</b>: as que você tinha antes ficam de lado até a sessão acabar.",m:"Vestiu o colete de manutenção: entra na casa de máquinas, mas com ele você não é mais \"a pessoa do financeiro\".",hi:["cr","pp"],ok:["s3"],a:[["cr","s3","permitido"]],tk:["cr","s3","🪪"]},
+ {t:"O tempo acabou",x:"A credencial expira. Nada para apagar, nada esquecido valendo para sempre.",no:["cr"],a:[["cr","s3","expirada"]]}]},
+{n:"5. Serviços usam roles",nodes:{
+ dev:[110,230,"👩‍💻","Dev","cria os recursos"],
+ ec2:[390,70,"🖥️","EC2","instance profile"],
+ lam:[390,230,"⚡","Lambda","execution role"],
+ ecs:[390,390,"📦","ECS tarefa","dois crachás"],
+ s3:[860,70,"🗄️","S3","arquivos"],
+ db:[860,230,"📚","DynamoDB","dados"],
+ ecr:[680,390,"🧰","ECR, logs, segredos","preparar a tarefa"]},
+ s:[
+ {t:"Programa também precisa de crachá",x:"Nunca grave access key no código ou no servidor. Dê uma <b>role</b> ao serviço.",hi:["ec2","lam","ecs"]},
+ {t:"PassRole: entregar o crachá ao robô",x:"Para criar uma Lambda com a role X, a pessoa precisa de <code>iam:PassRole</code> sobre X. Assim ninguém entrega a um robô um crachá mais forte do que foi autorizado a entregar.",hi:["dev","lam"],a:[["dev","lam","PassRole"]],tk:["dev","lam","🪪"]},
+ {t:"EC2: instance profile",x:"A role vai na instância por um <b>instance profile</b>. O código pega a credencial temporária no serviço de metadados (IMDS), e o SDK faz isso sozinho.",hi:["ec2"],ok:["s3"],a:[["ec2","s3","role da instância"]],tk:["ec2","s3","🪪"]},
+ {t:"Lambda: execution role",x:"A função veste a execution role a cada execução e acessa o que ela permitir, inclusive gravar logs.",hi:["lam"],ok:["db"],a:[["lam","db","execution role"]],tk:["lam","db","🪪"]},
+ {t:"ECS: o crachá de quem PREPARA",x:"<b>Task execution role</b>: usada pelo ECS para baixar a imagem, buscar segredos e mandar logs, antes e durante a tarefa.",m:"É o ajudante que monta o palco.",hi:["ecs","ecr"],a:[["ecs","ecr","execution role"]],tk:["ecs","ecr","🧑‍🔧"]},
+ {t:"ECS: o crachá do SEU CÓDIGO",x:"<b>Task role</b>: usada pelo código dentro do contêiner para chamar S3, DynamoDB etc.",m:"É o artista que se apresenta no palco.",hi:["ecs"],ok:["s3"],a:[["ecs","s3","task role"]],tk:["ecs","s3","🎤"]}]},
+{n:"6. Outra conta",nodes:{
+ u:[130,240,"👩","Ana","conta A"],
+ pa:[130,70,"📜","Policy da Ana","pode assumir a role de B"],
+ sts:[450,240,"🖨️","STS","troca o crachá"],
+ r:[700,240,"🪪","Role Auditoria","conta B"],
+ tr:[700,70,"🤝","Trust da role","confia na conta A"],
+ s3:[880,390,"🗄️","Dados","conta B"]},
+ s:[
+ {t:"Duas contas, dois prédios",x:"Ana mora no prédio A e precisa entrar no B. Não crie um segundo user para ela.",hi:["u","s3"]},
+ {t:"Os dois lados precisam concordar",x:"A conta B confia na conta A (trust). A conta A permite que Ana chame <code>sts:AssumeRole</code> naquela role.",m:"O prédio B autoriza a visita, e o seu chefe autoriza você a ir.",hi:["pa","tr"],a:[["pa","u","lado A"],["tr","r","lado B"]]},
+ {t:"Troca de crachá",x:"Ana assume a role e recebe credencial temporária da conta B. Se terceiros (outra empresa) forem assumir, use <code>ExternalId</code> na trust.",hi:["u","sts","r"],a:[["u","sts","AssumeRole"],["sts","r","sessão"]],tk:["u","r","👩"]},
+ {t:"Acesso liberado em B",x:"Com o crachá de B, Ana lê os dados. No registro (CloudTrail) fica quem assumiu a role.",ok:["s3"],hi:["r"],a:[["r","s3","permitido"]],tk:["r","s3","🪪"]}]},
+{n:"7. Gente de verdade",nodes:{
+ p:[120,230,"🧑‍💼","Funcionários","um login só"],
+ idp:[120,60,"🏛️","Diretório da empresa","Entra ID, Okta etc."],
+ ic:[450,230,"🛎️","IAM Identity Center","recepção central"],
+ mfa:[450,60,"📱","MFA","segunda tranca"],
+ a:[840,80,"🏢","Conta Dev","permission set"],
+ b:[840,230,"🏢","Conta Teste","permission set"],
+ c:[840,390,"🏢","Conta Produção","somente leitura"]},
+ s:[
+ {t:"Muitas pessoas, muitas contas",x:"Criar IAM user em cada conta vira bagunça. Para humanos, a AWS recomenda <b>federação</b> com credenciais temporárias, normalmente via <b>IAM Identity Center</b>.",hi:["p","ic"]},
+ {t:"Login único",x:"A pessoa entra uma vez, com o usuário do diretório da empresa (ou o do próprio Identity Center).",hi:["p","idp","ic"],a:[["p","ic","entra"],["idp","ic","confirma quem é"]],tk:["p","ic","🧑‍💼"]},
+ {t:"MFA: senha não basta",x:"Além da senha (algo que você sabe), um celular ou chave de segurança (algo que você tem). Ligue sempre, principalmente no root.",hi:["mfa","ic"],a:[["mfa","ic","código ou toque"]]},
+ {t:"Permission sets",x:"Você define um conjunto de permissões e escolhe quem o recebe em qual conta. Por baixo, o Identity Center cria roles nas contas.",hi:["a","b","c"],a:[["ic","a",""],["ic","b",""],["ic","c",""]],tk:["ic","c","🪪"]}]},
+{n:"8. Quem ganha a briga?",nodes:{
+ req:[100,240,"✉️","Pedido","quem, o quê, onde"],
+ d:[310,240,"⛔","Tem Deny?","explícito"],
+ scp:[540,240,"🏘️","Tetos","SCP e boundary"],
+ al:[770,240,"✅","Tem Allow?","identidade ou recurso"],
+ ok:[900,80,"🚪","Entra","permitido"],
+ no:[540,410,"🧱","Barrado","AccessDenied"]},
+ s:[
+ {t:"Começa tudo negado",x:"Sem nenhuma regra, a resposta é não. Isso é a <b>negação implícita</b>.",hi:["req"],no:["no"],a:[["req","no","sem regra"]]},
+ {t:"1º: existe Deny explícito?",x:"Um <code>Deny</code> em qualquer política encerra a conversa. Nenhum Allow vence um Deny.",m:"Placa \"PROIBIDO\" na porta vale mais que qualquer crachá.",hi:["d"],no:["no"],a:[["req","d",""],["d","no","tem Deny"]],tk:["d","no","✉️"]},
+ {t:"2º: cabe nos tetos?",x:"<b>SCP</b> (limite da conta na organização) e <b>permissions boundary</b> (limite de uma identidade) <b>não dão</b> permissão. Só dizem até onde ela pode ir.",m:"O crachá pode dizer \"10º andar\", mas o elevador do condomínio só vai até o 8º.",hi:["scp"],a:[["req","d",""],["d","scp","sem Deny"],["scp","no","fora do teto"]],tk:["d","scp","✉️"]},
+ {t:"3º: alguém permite?",x:"Na mesma conta, basta a política da identidade <b>ou</b> a do recurso permitir. Entre contas diferentes, precisa das <b>duas</b>.",hi:["al"],ok:["ok"],a:[["scp","al","dentro"],["al","ok","tem Allow"],["al","no","ninguém permitiu"]],tk:["al","ok","✉️"]}]},
+{n:"9. Vigiar e limpar",nodes:{
+ iam:[500,230,"🛎️","Sua conta","users, roles, policies"],
+ cr:[150,80,"📋","Credential report","senhas, chaves, MFA"],
+ la:[850,80,"🕒","Last accessed","o que foi usado"],
+ aa:[150,380,"🔍","Access Analyzer","acesso externo e sobra"],
+ sim:[850,380,"🧪","Policy Simulator","testar antes"],
+ ct:[500,410,"🎥","CloudTrail","quem fez o quê"]},
+ s:[
+ {t:"Permissão sobrando é risco",x:"Com o tempo, a conta acumula chaves velhas e permissões que ninguém usa. Estas ferramentas ajudam a enxugar.",hi:["iam"]},
+ {t:"Inventário",x:"<b>Credential report</b>: planilha com todos os users e o estado de senha, chaves e MFA. <b>Last accessed information</b>: quais serviços uma identidade de fato usou.",hi:["cr","la"],a:[["iam","cr",""],["iam","la",""]]},
+ {t:"Análise e teste",x:"<b>IAM Access Analyzer</b>: aponta recursos acessíveis de fora e acessos não usados, e valida políticas. <b>Policy Simulator</b>: testa uma política sem executar a ação.",hi:["aa","sim"],a:[["iam","aa",""],["iam","sim",""]]},
+ {t:"A câmera do prédio",x:"<b>CloudTrail</b> registra as chamadas de API: quem, quando, de onde e o que tentou.",hi:["ct"],a:[["iam","ct","registro"]],tk:["iam","ct","🎬"]}]}
+];
+
+let c=0,i=0,timer=null,vel=1;
+const pos=(n,id)=>n[id];
+function fit(){const k=$("#box").clientWidth/1000;$("#stage").style.transform=`scale(${k})`;$("#box").style.height=470*k+"px"}
+addEventListener("resize",fit);
+
+function cena(){
+  $("#nodes").innerHTML=Object.entries(C[c].nodes).map(([id,[x,y,e,n,s]])=>`<div class="node" id="n_${id}" style="left:${x}px;top:${y}px"><i>${e}</i><b>${n}</b><small>${s}</small></div>`).join("");
+  document.querySelectorAll("#nav button").forEach((b,k)=>b.classList.toggle("on",k===c));
+}
+/* encurta a linha para parar na borda do cartão */
+function corta(a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.min(100/Math.abs(dx||1e-9),56/Math.abs(dy||1e-9));return [a[0]+dx*t,a[1]+dy*t]}
+function passo(){
+  const sc=C[c],p=sc.s[i],n=sc.nodes;
+  document.querySelectorAll(".node").forEach(el=>{const id=el.id.slice(2);
+    el.className="node"+((p.no||[]).includes(id)?" no":(p.ok||[]).includes(id)?" ok":(p.hi||[]).includes(id)?" hi":"")});
+  let s='<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb02e"/></marker></defs>',tags="";
+  (p.a||[]).forEach(([f,t,r])=>{const A=corta(pos(n,f),pos(n,t)),B=corta(pos(n,t),pos(n,f));
+    s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#ffb02e" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#m)"><animate attributeName="stroke-dashoffset" from="26" to="0" dur="0.9s" repeatCount="indefinite"/></line>`;
+    if(r)tags+=`<div class="tag" style="left:${(A[0]+B[0])/2}px;top:${(A[1]+B[1])/2-(Math.abs(A[1]-B[1])<20&&A[1]>100?60:0)}px">${r}</div>`});
+  $("#svg").innerHTML=s;
+  document.querySelectorAll(".tag").forEach(e=>e.remove());
+  $("#stage").insertAdjacentHTML("beforeend",tags);
+  const k=$("#tok");k.getAnimations().forEach(a=>a.cancel());k.style.opacity=0;
+  if(p.tk){const [f,t,e]=p.tk,A=corta(pos(n,f),pos(n,t)),B=corta(pos(n,t),pos(n,f));k.textContent=e;
+    k.animate([{translate:`${A[0]}px ${A[1]}px`,opacity:1},{translate:`${B[0]}px ${B[1]}px`,opacity:1}],{duration:1600/vel,fill:"forwards",easing:"ease-in-out"})}
+  $("#cap").innerHTML=`<h2>${p.t}</h2><p>${p.x}</p>${p.m?`<p class="met">💡 ${p.m}</p>`:""}`;
+  $("#pos").textContent=`Cena ${c+1} de ${C.length} · passo ${i+1} de ${sc.s.length}`;
+}
+function ir(nc,ni=0){if(nc!==c){c=nc;cena()}i=ni;passo()}
+function avancar(){if(i<C[c].s.length-1)ir(c,i+1);else if(c<C.length-1)ir(c+1);else parar()}
+function voltar(){if(i>0)ir(c,i-1);else if(c>0)ir(c-1,C[c-1].s.length-1)}
+function parar(){clearTimeout(timer);timer=null;$("#play").textContent="▶ Tocar";$("#play").classList.remove("on")}
+function ciclo(){const txt=$("#cap").textContent.length;timer=setTimeout(()=>{avancar();if(timer)ciclo()},(2500+txt*45)/vel)}
+$("#play").onclick=()=>{if(timer)return parar();$("#play").textContent="⏸ Pausar";$("#play").classList.add("on");ciclo()};
+$("#next").onclick=()=>{parar();avancar()};
+$("#prev").onclick=()=>{parar();voltar()};
+$("#speed").onclick=e=>{vel=vel===1?1.6:vel===1.6?0.6:1;e.target.textContent="Velocidade: "+(vel===1?"normal":vel>1?"rápida":"lenta")};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"){parar();avancar()}if(e.key==="ArrowLeft"){parar();voltar()}});
+C.forEach((sc,k)=>{const b=document.createElement("button");b.textContent=sc.n;b.onclick=()=>{parar();ir(k)};$("#nav").appendChild(b)});
+
+/* simulador */
+function avaliar(v){
+  const g=[["1. Há Deny explícito?",!v.deny,v.deny?"Sim: fim.":"Não."],
+    ["2. A SCP permite?",!v.scp,v.scp?"Não permite.":"Permite."],
+    ["3. Cabe no limite?",!v.pb||(v.res&&!v.cross),v.pb?(v.res&&!v.cross?"O bucket libera o user direto: o limite não barra.":"S3 fora do limite."):"Sem bloqueio."]];
+  let allow,why;
+  if(v.cross){allow=v.id&&v.res;why=allow?"Os dois lados permitem.":"Entre contas, precisa do Allow dos dois lados."}
+  else{allow=v.id||v.res;why=allow?"Pelo menos um lado permite.":"Ninguém permitiu (negação implícita)."}
+  g.push(["4. Alguém permite?",allow,why]);
+  return g;
+}
+let rodada=0;
+$("#run").onclick=async()=>{
+  const v={};["id","res","deny","scp","pb","cross"].forEach(k=>v[k]=$("#c_"+k).checked);
+  const g=avaliar(v),eu=++rodada;
+  $("#gates").innerHTML=g.map(x=>`<div class="gate"><b>${x[0]}</b><br><span></span></div>`).join("");
+  $("#res").textContent="Conferindo…";
+  for(let k=0;k<g.length;k++){
+    await new Promise(r=>setTimeout(r,650));if(eu!==rodada)return;
+    const el=$("#gates").children[k];el.classList.add(g[k][1]?"ok":"no");el.querySelector("span").textContent=g[k][2];
+    if(!g[k][1]){$("#res").textContent="🧱 AccessDenied: "+g[k][0].slice(3)+" → "+g[k][2];return}
+  }
+  $("#res").textContent="🚪 Permitido: o arquivo é entregue.";
+};
+$("#gates").innerHTML="";
+
+/* quiz */
+const Q=[
+ ["Um código na EC2 precisa ler um bucket.",["Access key no arquivo","Role na instância","Usuário root"],1,"Role: credencial temporária, sem segredo gravado."],
+ ["50 pessoas precisam acessar 4 contas.",["IAM Identity Center","200 IAM users","Um user compartilhado"],0,"Um login, permissões por conta, credenciais temporárias."],
+ ["Ninguém da conta de testes pode usar uma certa região, nem o admin dela.",["Policy no grupo","SCP","Trust policy"],1,"SCP é teto da conta inteira (não vale para a conta de gerenciamento da organização)."],
+ ["O seu código no ECS precisa gravar no DynamoDB.",["Task execution role","Task role","PassRole no contêiner"],1,"Task role é do seu código; execution role é de quem prepara a tarefa."],
+ ["Dizer QUEM pode vestir uma role.",["Permission policy","Trust policy","Boundary"],1,"A trust policy tem o Principal."]];
+Q.forEach(([p,ops,certa,exp],k)=>{const d=document.createElement("div");d.className="q";d.innerHTML=`<b>${k+1}. ${p}</b><br>`;
+  const r=document.createElement("span");r.className="r";
+  ops.forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;b.onclick=()=>r.textContent=j===certa?"✅ "+exp:"❌ Tente outra.";d.appendChild(b)});
+  d.appendChild(r);$("#quiz").appendChild(d)});
+
+/* abrir direto numa cena: arquivo.html#4.3 */
+const h=location.hash.slice(1).split(".").map(Number);
+c=(h[0]||1)-1;cena();i=(h[1]||1)-1;fit();passo();
+
+/* conferência automática: arquivo.html?check */
+if(location.search==="?check"){const bad=[];let total=0;
+  C.forEach((sc,k)=>sc.s.forEach((p,j)=>{total++;try{ir(k,j)}catch(e){bad.push(k+1+"."+(j+1)+" "+e.message)}
+    document.querySelectorAll(".node,.tag").forEach(el=>{const x=el.offsetLeft+(el.classList.contains("tag")?-el.offsetWidth/2:0),y=el.offsetTop+(el.classList.contains("tag")?-el.offsetHeight/2:0);
+      if(x<0||y<0||x+el.offsetWidth>1000||y+el.offsetHeight>470)bad.push(k+1+"."+(j+1)+" fora: "+el.textContent.slice(0,30))})}));
+  const casos=[[{id:1},true],[{},false],[{id:1,deny:1},false],[{id:1,cross:1},false],[{id:1,res:1,cross:1},true],[{res:1},true],[{id:1,scp:1},false],[{id:1,pb:1},false]];
+  casos.forEach(([v,esp],k)=>{if(avaliar(v).every(x=>x[1])!==esp)bad.push("simulador caso "+k)});
+  document.body.innerHTML=`<pre id="chk">passos=${total} problemas=${bad.length}\n${[...new Set(bad)].join("\n")}</pre>`}
+</script>
+</body>
+</html>
