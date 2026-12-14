@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 600px; background: #eef0f5; font: 20px/1.4 "Segoe UI", sans-serif; color: #16181d; padding: 32px 40px; }
+  h2 { font-size: 28px; margin-bottom: 14px; }
+  h2 span { font: 19px Consolas, monospace; color: #555b66; margin-left: 12px; }
+  .linha { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: 34px; }
+  .c { height: 150px; border-radius: 22px; display: grid; place-content: center; text-align: center; font-weight: 600; border: 8px solid; }
+  .branco { background: #ffffff; }
+  .azul   { background: #bfd6ff; }
+  .forte  { background: #2b59ff; color: #fff; }
+  .escuro { background: #1c1c1f; color: #fff; }
+  .antes .c { border-color: #d9d9d9; }
+  .depois .c { border-color: rgb(0 0 0 / .1); }
+  .depois .forte, .depois .escuro { border-color: rgb(255 255 255 / .2); }
+  .x { color: #c0262d; } .ok { color: #16794a; }
+  small { color: #555b66; font-size: 18px; }
+</style>
+<h2 class="x">✗ Antes <span>border-color: #d9d9d9</span></h2>
+<div class="linha antes">
+  <div class="c branco">branco</div><div class="c azul">azul claro</div><div class="c forte">azul forte</div><div class="c escuro">escuro</div>
+</div>
+<h2 class="ok">✓ Depois <span>preto a 10% no claro · branco a 20% no escuro</span></h2>
+<div class="linha depois">
+  <div class="c branco">branco</div><div class="c azul">azul claro</div><div class="c forte">azul forte</div><div class="c escuro">escuro</div>
+</div>
+<small>Bordas engrossadas para 8px só para dar para enxergar. No projeto, costuma-se usar 1px.</small>
