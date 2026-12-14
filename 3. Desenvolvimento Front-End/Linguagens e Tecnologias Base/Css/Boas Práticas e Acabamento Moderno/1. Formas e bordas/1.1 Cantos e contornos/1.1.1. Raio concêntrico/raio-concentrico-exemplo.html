@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 540px; background: #eef0f5; font: 20px/1.4 "Segoe UI", sans-serif; color: #16181d; padding: 40px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  h2 { font-size: 30px; margin-bottom: 6px; }
+  p { color: #555b66; margin-bottom: 24px; }
+  code { font: 19px Consolas, monospace; background: #fff; padding: 2px 8px; border-radius: 6px; }
+  .fora { --r: 56px; --pad: 28px; background: #2b59ff; padding: var(--pad); border-radius: var(--r); height: 300px; }
+  .dentro { background: #fff; height: 100%; display: grid; place-content: center; text-align: center; font-weight: 600; }
+  .antes .dentro  { border-radius: var(--r); }
+  .depois .dentro { border-radius: max(0px, calc(var(--r) - var(--pad))); }
+  .legenda { margin-top: 24px; text-align: center; }
+  .x { color: #c0262d; } .ok { color: #16794a; }
+</style>
+<div class="cols">
+  <section class="antes">
+    <h2 class="x">✗ Antes</h2>
+    <p>Mesmo raio dentro e fora</p>
+    <div class="fora"><div class="dentro">raio interno: 56px</div></div>
+    <div class="legenda">A moldura azul <b>engorda nos cantos</b></div>
+  </section>
+  <section class="depois">
+    <h2 class="ok">✓ Depois</h2>
+    <p>Raio interno = externo − espaço</p>
+    <div class="fora"><div class="dentro">raio interno: 56 − 28 = 28px</div></div>
+    <div class="legenda">A moldura tem <b>a mesma largura</b> em toda a volta</div>
+  </section>
+</div>

@@ -10,7 +10,7 @@
 
 ### 1.1 Cantos e contornos
 - **1.1.1. Raio concêntrico**
-  - [ ] 1.1.1.1. Raio concêntrico — o raio interno que acompanha o externo
+  - [x] [[3. Desenvolvimento Front-End/Linguagens e Tecnologias Base/Css/Boas Práticas e Acabamento Moderno/1. Formas e bordas/1.1 Cantos e contornos/1.1.1. Raio concêntrico/1.1.1.1. Raio concêntrico — o raio interno que acompanha o externo|1.1.1.1. Raio concêntrico — o raio interno que acompanha o externo]]
 - **1.1.2. Borda transparente**
   - [ ] 1.1.2.1. Borda transparente — contornos que se adaptam ao fundo
 
