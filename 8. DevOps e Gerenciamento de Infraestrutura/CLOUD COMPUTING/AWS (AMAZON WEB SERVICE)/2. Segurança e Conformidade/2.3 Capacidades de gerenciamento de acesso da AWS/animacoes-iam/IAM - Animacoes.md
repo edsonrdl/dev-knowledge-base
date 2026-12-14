@@ -60,6 +60,20 @@ A portaria pergunta sempre na mesma ordem: **tem Deny?** → **cabe no teto?** �
 
 > 💡 Sem olhar: um Allow de administrador vence um Deny explícito?
 
+## 6. Roles de serviço
+
+É a mesma ideia do crachá, mas quem veste é um **serviço da AWS**. Você só **entrega** o crachá (PassRole).
+
+![[iam-roles-de-servico.svg]]
+
+> 💡 Sem olhar: no ECS, qual role o seu código usa?
+
+## 7. Lambda: quem pode chamar x o que ela pode fazer
+
+![[iam-lambda-entrada-saida.svg]]
+
+> 💡 Sem olhar: o S3 não consegue disparar a função. Onde está faltando a permissão?
+
 ## Respostas
 
 1. **Resource** é o campo da policy que diz o alvo; **ARN** é o formato do endereço escrito nele.
@@ -67,3 +81,5 @@ A portaria pergunta sempre na mesma ordem: **tem Deny?** → **cabe no teto?** �
 3. O ARN do **bucket**, sem `/*`.
 4. O **STS**, quando alguém chama `sts:AssumeRole` (ou quando um serviço assume a role por você).
 5. **Não.** O Deny explícito encerra a conversa.
+6. A **task role**. A task execution role é de quem prepara a tarefa.
+7. Na **policy baseada em recurso da função**, não na execution role.
