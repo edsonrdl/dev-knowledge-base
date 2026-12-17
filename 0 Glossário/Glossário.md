@@ -205,11 +205,11 @@
 
 ### Controle de Versão
 
-- [ ] Git
+- [x] [[8. DevOps e Gerenciamento de Infraestrutura/CONTROLER DE VERSÃO/1.1. GIT/0 Git (Glossário )|Git]]
 - [ ] GitHub
 - [ ] GitLab
 - [ ] Bitbucket
-- [ ] GitFlow
+- [x] [[8. DevOps e Gerenciamento de Infraestrutura/CONTROLER DE VERSÃO/1.1. GIT/6. Fluxo de branches (GitFlow)|GitFlow]]
 
 ### Virtualização e Contêineres
 
