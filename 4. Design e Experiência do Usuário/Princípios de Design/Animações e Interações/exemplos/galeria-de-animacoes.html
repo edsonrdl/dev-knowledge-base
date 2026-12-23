@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galeria de animações</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#f6f3ec;color:#1b1b1b;padding:24px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+section{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 12px #0001}
+h2{font-size:14px;margin:0 0 8px}small{color:#777;font-weight:400}
+.d{position:relative;height:240px;overflow:hidden;border-radius:10px;background:#181512;color:#e8c77a;display:grid;place-items:center;user-select:none;touch-action:none}
+canvas{display:block}
+.sc{position:absolute;inset:0;overflow:auto;touch-action:auto}
+.abs{position:absolute}
+button{border:0;border-radius:99px;padding:12px 22px;background:#c9a04a;color:#181512;font-weight:700;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Galeria de animações</h1>
+<p>Passe o mouse (ou o dedo), role dentro dos quadros e clique. A numeração é a do índice.</p>
+<main id="m"></main>
+<script>
+const G='#c9a04a', reduz=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function card(n,nome,dica){
+  const s=document.createElement('section');
+  s.innerHTML=`<h2>${n} ${nome} <small>— ${dica}</small></h2><div class="d"></div>`;
+  m.append(s);return s.lastChild;
+}
+const html=(d,h)=>{d.innerHTML=h;return d};
+const pos=(e,el)=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};
+const loop=f=>{let t=0;(function q(){f(t++);requestAnimationFrame(q)})()};
+function cv(d){const c=document.createElement('canvas');c.width=d.clientWidth;c.height=240;d.append(c);return[c,c.getContext('2d')]}
+function scroller(d,alt,h,f){
+  html(d,`<div class="sc"><div style="height:${alt}px"><div style="position:sticky;top:0;height:240px;display:grid;place-items:center;overflow:hidden">${h}</div></div></div>`);
+  const s=d.firstChild;const u=()=>f(s.scrollTop/(alt-240),s);s.onscroll=u;u();
+}
+function frasco(c='#c9a04a',w=90){return `<svg width="${w}" viewBox="0 0 100 140"><rect x="38" y="4" width="24" height="22" rx="3" fill="${c}"/><rect x="30" y="28" width="40" height="12" rx="2" fill="${c}"/><rect x="12" y="44" width="76" height="92" rx="14" fill="${c}" opacity=".55" stroke="${c}" stroke-width="3"/><text x="50" y="102" text-anchor="middle" font-size="34" font-family="serif" fill="#fff">N</text></svg>`}
+function foto(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#5b2b3a');g.addColorStop(1,'#d9a85a');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.textAlign='center';x.font='64px serif';x.fillText('NARA',w/2,h/2+22);return c}
+
+let d;
+// 1.1.1.1 vista explodida
+d=card('1.1.1.1','Vista explodida','role');
+scroller(d,700,`<div id="a" class="abs" style="top:40px;width:36px;height:30px;background:${G};border-radius:4px"></div><div id="b" class="abs" style="top:76px;width:60px;height:14px;background:#a9822f"></div><div id="c" class="abs" style="top:96px;width:100px;height:110px;border:3px solid ${G};border-radius:18px;background:#c9a04a44"></div>`,(p,s)=>{const q=s.querySelectorAll('.abs');q[0].style.transform=`translateY(${-p*32}px) rotate(${p*25}deg)`;q[1].style.transform=`translateX(${p*90}px)`;q[2].style.transform=`translateY(${p*20}px) scale(${1-p*.1})`});
+// 1.1.1.2 scroll que enche
+d=card('1.1.1.2','Scroll que enche','role');
+scroller(d,700,`<div class="abs" style="bottom:0;left:0;right:0;height:0;background:linear-gradient(#e8c77a,#9a7428)"></div><b class="abs" style="font-size:40px;mix-blend-mode:difference;color:#fff">0%</b>`,(p,s)=>{s.querySelector('.abs').style.height=p*100+'%';s.querySelector('b').textContent=Math.round(p*100)+'%'});
+// 1.1.1.3 reveal
+d=card('1.1.1.3','Revelar ao rolar','role');
+html(d,`<div class="sc"><p style="margin:90px 0;text-align:center">role para baixo ↓</p>${[1,2,3,4].map(i=>`<div class="rv" style="height:90px;margin:14px 30px;border-radius:10px;background:#c9a04a;opacity:0;transform:translateY(40px);transition:.6s"></div>`).join('')}</div>`);
+const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.style.opacity=e.isIntersecting?1:0;e.target.style.transform=e.isIntersecting?'none':'translateY(40px)'}),{root:d.firstChild,threshold:.3});d.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// 1.1.1.4 paralaxe camadas
+d=card('1.1.1.4','Paralaxe em camadas','role');
+scroller(d,700,`<div class="abs" style="font-size:120px;opacity:.15">✦ ✦ ✦</div><div class="abs">${frasco()}</div><div class="abs" style="font-size:44px;letter-spacing:8px;color:#fff">NARA</div>`,(p,s)=>s.querySelectorAll('.abs').forEach((e,i)=>e.style.transform=`translateY(${(.5-p)*[60,200,460][i]}px)`));
+// 1.1.1.5 horizontal
+d=card('1.1.1.5','Rolagem horizontal','role');
+scroller(d,900,`<div class="abs" style="left:0;display:flex;gap:16px;padding:0 20px">${[1,2,3,4,5].map(i=>`<div style="width:150px;height:180px;border-radius:12px;background:#2a241d;display:grid;place-items:center">${frasco(G,60)}</div>`).join('')}</div>`,(p,s)=>{const f=s.querySelector('.abs');f.style.transform=`translateX(${-p*Math.max(0,f.scrollWidth-s.clientWidth)}px)`});
+// 2.1.1.1 lanterna
+d=card('2.1.1.1','Modo lanterna','mova');
+html(d,`<div>${frasco(G,110)}<p>Coleção noturna</p></div><div class="abs" style="inset:0"></div>`);
+const luz=(x,y)=>d.lastChild.style.background=`radial-gradient(circle at ${x}px ${y}px,transparent 40px,#000f 100px)`;luz(80,80);d.onpointermove=e=>luz(...pos(e,d));
+// 2.1.1.2 distorção líquida
+(()=>{const d=card('2.1.1.2','Distorção líquida','mova');const[c,x]=cv(d),img=foto(c.width,240);let mx=-999,f=0;d.onpointermove=e=>{mx=pos(e,d)[1];f=1};
+loop(t=>{f*=.97;x.clearRect(0,0,c.width,240);for(let y=0;y<240;y+=3){const o=Math.sin(y/10+t/6)*18*f*Math.exp(-(((y-mx)/45)**2));x.drawImage(img,0,y,c.width,3,o,y,c.width,3)}})})();
+// 2.1.1.3 rastro
+d=card('2.1.1.3','Rastro de fotos','mova');d.textContent='mova aqui';let ul=[0,0];
+d.onpointermove=e=>{const[x,y]=pos(e,d);if(Math.hypot(x-ul[0],y-ul[1])<45)return;ul=[x,y];const i=document.createElement('div');i.className='abs';i.style.cssText=`left:${x-30}px;top:${y-38}px;width:60px;height:76px;border-radius:8px;background:#2a241d;display:grid;place-items:center;pointer-events:none`;i.innerHTML=frasco(G,36);d.append(i);i.animate([{opacity:1,transform:'scale(1) rotate(-8deg)'},{opacity:0,transform:'scale(.5) translateY(40px) rotate(8deg)'}],900).onfinish=()=>i.remove()};
+// 2.1.1.4 partículas
+(()=>{const d=card('2.1.1.4','Retrato de partículas','mova');const[c,x]=cv(d),W=c.width;x.font='190px serif';x.textAlign='center';x.fillText('N',W/2,190);const px=x.getImageData(0,0,W,240).data,ps=[];for(let y=0;y<240;y+=4)for(let i=0;i<W;i+=4)if(px[(y*W+i)*4+3]>128)ps.push({x:Math.random()*W,y:Math.random()*240,hx:i,hy:y,vx:0,vy:0});let mx=-999,my=-999;d.onpointermove=e=>[mx,my]=pos(e,d);d.onpointerleave=()=>mx=-999;
+loop(()=>{x.clearRect(0,0,W,240);x.fillStyle=G;for(const p of ps){const dx=p.x-mx,dy=p.y-my,q=Math.hypot(dx,dy);if(q<50){p.vx+=dx/q*3;p.vy+=dy/q*3}p.vx=(p.vx+(p.hx-p.x)*.03)*.86;p.vy=(p.vy+(p.hy-p.y)*.03)*.86;p.x+=p.vx;p.y+=p.vy;x.fillRect(p.x,p.y,2.5,2.5)}})})();
+// 2.2.1.1 venom
+(()=>{const d=card('2.2.1.1','Botão venom','mova');html(d,`<svg width="0" height="0"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -10"/></filter></svg><div class="abs" style="inset:0;filter:url(#goo)">${'<i class="abs" style="border-radius:50%;background:#c9a04a;left:0;top:0"></i>'.repeat(7)}<div class="abs" style="left:calc(50% - 60px);top:100px;width:120px;height:42px;border-radius:30px;background:#c9a04a"></div></div><b class="abs" style="color:#181512">Comprar</b>`);const bs=[...d.querySelectorAll('i')];const centro=()=>[d.clientWidth/2,121];let t=centro();const p=bs.map(()=>centro());d.onpointermove=e=>t=pos(e,d);d.onpointerleave=()=>t=centro();
+loop(()=>bs.forEach((b,i)=>{const a=i?p[i-1]:t,s=34-i*3;p[i][0]+=(a[0]-p[i][0])*.22;p[i][1]+=(a[1]-p[i][1])*.22;b.style.cssText+=`;width:${s}px;height:${s}px;transform:translate(${p[i][0]-s/2}px,${p[i][1]-s/2}px)`}))})();
+// 2.2.1.2 magnético
+d=card('2.2.1.2','Botão magnético','mova');html(d,'<button style="transition:transform .2s">Ver ofertas</button>');d.onpointermove=e=>{const[x,y,w,h]=pos(e,d);d.firstChild.style.transform=`translate(${(x-w/2)*.35}px,${(y-h/2)*.35}px)`};d.onpointerleave=()=>d.firstChild.style.transform='';
+// 2.2.1.3 tilt
+d=card('2.2.1.3','Cartão inclinado','mova');html(d,`<div style="width:150px;height:200px;border-radius:14px;background:linear-gradient(135deg,#3a3027,#6b5427);display:grid;place-items:center;transition:transform .15s;box-shadow:0 20px 30px #0008">${frasco()}</div>`);d.onpointermove=e=>{const[x,y,w,h]=pos(e,d);d.firstChild.style.transform=`perspective(600px) rotateY(${(x/w-.5)*40}deg) rotateX(${(.5-y/h)*40}deg)`};d.onpointerleave=()=>d.firstChild.style.transform='';
+// 2.2.1.4 paralaxe 3D
+d=card('2.2.1.4','Paralaxe 3D','mova');html(d,`<div class="abs" style="font-size:90px;opacity:.2">❀ ❀ ❀</div><div class="abs" style="width:150px;height:150px;border-radius:50%;background:#5b2b3a"></div><div class="abs">${frasco()}</div>`);d.onpointermove=e=>{const[x,y,w,h]=pos(e,d);[...d.children].forEach((c,i)=>c.style.transform=`translate(${(x/w-.5)*[-20,12,45][i]}px,${(y/h-.5)*[-12,8,30][i]}px)`)};
+// 3.1.1.1 antes e depois
+d=card('3.1.1.1','Antes e depois','arraste a linha');html(d,`<div>${frasco(G,120)}</div><div class="abs" style="inset:0;background:#f6f3ec;display:grid;place-items:center;clip-path:inset(0 50% 0 0)"><svg width="120" viewBox="0 0 100 140" fill="none" stroke="#333" stroke-dasharray="4 3"><rect x="38" y="4" width="24" height="22"/><rect x="30" y="28" width="40" height="12"/><rect x="12" y="44" width="76" height="92" rx="14"/></svg></div><input type="range" class="abs" style="bottom:8px;width:100%;margin:0" value="50">`);d.querySelector('input').oninput=e=>{d.children[1].style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`};
+// 3.1.1.2 vidro
+d=card('3.1.1.2','Vidro estilhaçado','clique');
+const vidro=()=>{html(d,'<b style="font-size:24px">Outra página: ofertas ✨</b>');const N=4,M=3;for(let i=0;i<N;i++)for(let j=0;j<M;j++)for(const t of[0,1]){const x=i*100/N,y=j*100/M,X=x+100/N,Y=y+100/M,s=document.createElement('div');s.className='abs sh';s.style.cssText=`inset:0;background:linear-gradient(135deg,#f6f3ec,#e4d6b4);color:#181512;display:grid;place-items:center;font-size:24px;clip-path:polygon(${t?`${X}% ${y}%,${X}% ${Y}%,${x}% ${Y}%`:`${x}% ${y}%,${X}% ${y}%,${x}% ${Y}%`});transform-origin:${x}% ${y}%`;s.textContent='Clique para quebrar';d.append(s)}};vidro();
+d.onclick=()=>{const s=d.querySelectorAll('.sh');if(!s.length)return vidro();s.forEach(p=>{p.classList.remove('sh');p.animate([{},{transform:`translate(${Math.random()*160-80}px,320px) rotate(${Math.random()*80-40}deg)`,opacity:0}],{duration:700+Math.random()*600,easing:'ease-in',fill:'forwards'})})};
+// 3.1.1.3 fly to cart
+d=card('3.1.1.3','Voar para a sacola','clique');html(d,`<b class="abs" style="right:16px;top:12px;font-size:20px">👜 <span>0</span></b><div>${frasco(G,70)}<br><button>Adicionar</button></div>`);d.querySelector('button').onclick=()=>{const f=document.createElement('div');f.className='abs';f.style.cssText=`left:${d.clientWidth/2-18}px;top:60px`;f.innerHTML=frasco(G,36);d.append(f);f.animate([{},{transform:`translate(${d.clientWidth/2-40}px,-55px) scale(.3)`}],{duration:700,easing:'ease-in'}).onfinish=()=>{f.remove();const n=d.querySelector('span');n.textContent=+n.textContent+1}};
+// 4.1.1.1 marquee
+d=card('4.1.1.1','Faixa infinita','automática');html(d,`<div class="abs" style="left:0;white-space:nowrap;font-size:30px">${'PERFUMES ✦ PROMOÇÕES ✦ PRESENTES ✦ '.repeat(2)}</div>`);reduz||d.firstChild.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:9000,iterations:Infinity});
+// 4.1.1.2 máquina de escrever
+d=card('4.1.1.2','Máquina de escrever','automática');const fr='Seu perfume favorito está aqui.';loop(t=>{d.textContent=fr.slice(0,Math.floor(t/5)%(fr.length+25))+'|'});
+// 4.1.1.3 cascata
+d=card('4.1.1.3','Letras em cascata','automática');html(d,`<div style="font-size:34px;letter-spacing:6px">${[...'ELEGÂNCIA'].map(l=>`<span style="display:inline-block">${l}</span>`).join('')}</div>`);reduz||d.querySelectorAll('span').forEach((s,i)=>s.animate([{opacity:0,transform:'translateY(30px)',offset:0},{opacity:1,transform:'none',offset:.25},{opacity:1,offset:.9},{opacity:0}],{duration:3500,delay:i*90,iterations:Infinity,fill:'backwards'}));
+// 4.1.1.4 shimmer
+d=card('4.1.1.4','Brilho metálico','automática');html(d,`<b style="font:64px serif;background:linear-gradient(110deg,#8a6a22 35%,#fff6d6 50%,#8a6a22 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">NARA</b>`);reduz||d.firstChild.animate([{backgroundPosition:'100% 0'},{backgroundPosition:'-50% 0'}],{duration:2200,iterations:Infinity});
+// 4.1.1.5 blob
+d=card('4.1.1.5','Forma que se transforma','automática');html(d,`<div class="abs" style="width:170px;height:170px;background:#5b2b3a"></div><div class="abs">${frasco()}</div>`);reduz||d.firstChild.animate([{borderRadius:'60% 40% 30% 70%/60% 30% 70% 40%'},{borderRadius:'30% 70% 70% 30%/50% 60% 40% 50%',transform:'rotate(60deg)'}],{duration:4000,iterations:Infinity,direction:'alternate'});
+// 4.1.1.6 contador
+d=card('4.1.1.6','Número que conta','automática');loop(t=>{d.innerHTML=`<b style="font-size:60px">${Math.min(40,Math.floor((t%240)/3))}% OFF</b>`});
+</script>
+</body>
+</html>
